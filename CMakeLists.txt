@@ -4,7 +4,16 @@ project(oop_semester_homework CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-include_directories(src src/App src/Menu src/Menu/HomeMenu src/MenuManager)
+include_directories(
+    src
+    src/App
+    src/Menu
+    src/Menu/HomeMenu
+    src/Menu/StudentLogin
+    src/MenuManager
+    src/Interaction
+    src/InteractionManager
+)
 
 file(GLOB_RECURSE SOURCES 
     "src/*.cpp"

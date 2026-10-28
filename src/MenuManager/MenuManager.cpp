@@ -10,3 +10,6 @@ void MenuManager::ShowMenu()
     menu->Init();
     menu->Show();
 }
+
+template void MenuManager::ShowMenu<HomeMenu>();
+template void MenuManager::ShowMenu<StudentLogin>();

@@ -2,5 +2,7 @@
 
 bool App::Run()
 {
+    MenuManager::GetInstance().ShowMenu<HomeMenu>();
+
     return true;
 }

@@ -1,0 +1,14 @@
+cmake_minimum_required(VERSION 3.15)
+project(oop_semester_homework CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+include_directories(src src/App src/Menu src/Menu/HomeMenu src/MenuManager)
+
+file(GLOB_RECURSE SOURCES 
+    "src/*.cpp"
+    "src/*.h"
+)
+
+add_executable(oop_semester_homework ${SOURCES})

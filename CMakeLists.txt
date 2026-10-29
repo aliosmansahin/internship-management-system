@@ -13,6 +13,7 @@ include_directories(
     src/MenuManager
     src/Interaction
     src/InteractionManager
+    src/SessionManager
 )
 
 file(GLOB_RECURSE SOURCES 

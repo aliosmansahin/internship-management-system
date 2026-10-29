@@ -10,13 +10,11 @@
 class InteractionManager
 {
 public:
-	InteractionManager();
-	InteractionManager(bool hasPrev);
+	InteractionManager() = default;
+	~InteractionManager() = default;
 
-public:
-	void Init();
 	void AddInteraction(const std::string &text, const std::function<void()> callback);
-	void Close();
+	void Reset(bool hasPrev); //Clears and pushes back - exit interactions
 
 public:
 	void Interact();

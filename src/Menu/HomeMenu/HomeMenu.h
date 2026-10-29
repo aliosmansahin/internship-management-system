@@ -5,7 +5,7 @@
 class HomeMenu : public Menu
 {
 public:
-	HomeMenu(bool hasPrev) : Menu(hasPrev) {}
+	HomeMenu() : Menu() {}
 
 	void Init() override;
 	void ShowTitle() override;

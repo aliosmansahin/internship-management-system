@@ -5,7 +5,7 @@
 class StudentLogin : public Menu
 {
 public:
-	StudentLogin(bool hasPrev) : Menu(hasPrev) {}
+	StudentLogin() : Menu() {}
 
 	void Init() override;
 	void ShowTitle() override;

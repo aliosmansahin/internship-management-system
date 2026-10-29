@@ -29,13 +29,16 @@ class Menu
 {
 public:
     virtual ~Menu();
-    Menu(bool hasPrev);
+    Menu();
 
     Menu(const Menu &) = delete;
     Menu &operator=(const Menu &) = delete;
 
     virtual void Init() = 0;
     void Show();
+
+public:
+    void ResetInteractions(bool hasPrev) { if (interactionManager) interactionManager->Reset(hasPrev); }
 
 protected:
     virtual void ShowTitle() = 0;

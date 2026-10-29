@@ -4,15 +4,14 @@ Menu::~Menu()
 {
     if (interactionManager)
     {
-        interactionManager->Close();
         delete interactionManager;
         interactionManager = nullptr;
     }
 }
 
-Menu::Menu(bool hasPrev)
+Menu::Menu()
 {
-    interactionManager = new InteractionManager(hasPrev);
+    interactionManager = new InteractionManager();
     this->showsContent = false;
 }
 

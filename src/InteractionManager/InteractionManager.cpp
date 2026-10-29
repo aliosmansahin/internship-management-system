@@ -2,24 +2,6 @@
 
 #include "MenuManager.h"
 
-InteractionManager::InteractionManager()
-{
-	AddInteraction("Cikis", []() {});
-}
-
-InteractionManager::InteractionManager(bool hasPrev)
-{
-	if (hasPrev)
-	{
-		AddInteraction("Geri", []()
-					   { MenuManager::GetInstance().BackMenu(); });
-	}
-	else
-	{
-		AddInteraction("Cikis", []() {});
-	}
-}
-
 void InteractionManager::Interact()
 {
 	std::cout << "Seciminiz: ";
@@ -61,4 +43,19 @@ void InteractionManager::AddInteraction(const std::string &text, const std::func
 	std::shared_ptr<Interaction> interaction = std::make_shared<Interaction>(text, callback);
 
 	interactions.push_back(interaction);
+}
+
+void InteractionManager::Reset(bool hasPrev)
+{
+	interactions.clear();
+
+	if (hasPrev)
+	{
+		AddInteraction("Geri", []()
+			{ MenuManager::GetInstance().BackMenu(); });
+	}
+	else
+	{
+		AddInteraction("Cikis", []() {});
+	}
 }

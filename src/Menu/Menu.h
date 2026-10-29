@@ -1,47 +1,49 @@
 #pragma once
 
 #include <iostream>
+#include <cassert>
 
 #include "InteractionManager.h"
+
+/**
+ *
+ * Workflow of menu:
+ *
+ * Firstly calls Init -> Setup for interactions, user data, etc... Must be overridden
+ *
+ * Clears the console screen
+ *
+ * Draws title -> User must override ShowTitle function
+ *
+ * Draws content if overridden -> if user overrided the ShowContent function
+ *      Do NOT call base ShowContent function inside overridden ones
+ *
+ * Shows the list of interactions
+ *
+ * Awaits for user input to trigger interaction
+ *
+ *
+ *  */
 
 class Menu
 {
 public:
-    virtual ~Menu() {
-        if (interactionManager) {
-            delete interactionManager;
-            interactionManager = nullptr;
-        }
-    };
-    Menu() {
-        interactionManager = new InteractionManager();
-    }
+    virtual ~Menu();
+    Menu(bool hasPrev);
 
-    Menu(const Menu&) = delete;
-    Menu& operator=(const Menu&) = delete;
+    Menu(const Menu &) = delete;
+    Menu &operator=(const Menu &) = delete;
 
     virtual void Init() = 0;
-    virtual void Show() {
-#if defined(_WIN32) || defined(_WIN64)
-        std::system("cls"); // Windows
-#else
-        std::system("clear"); // Linux and macOS
-#endif
-    
-        ShowTitle();
-
-        std::cout << std::endl;
-
-        interactionManager->ShowInteractions();
-
-        std::cout << std::endl;
-
-        interactionManager->Interact();
-    }
+    void Show();
 
 protected:
     virtual void ShowTitle() = 0;
+    virtual void ShowContent() {};
 
 protected:
-    InteractionManager* interactionManager;
+    InteractionManager *interactionManager;
+
+private:
+    bool showsContent;
 };

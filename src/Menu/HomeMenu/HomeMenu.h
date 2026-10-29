@@ -5,10 +5,10 @@
 class HomeMenu : public Menu
 {
 public:
-	HomeMenu() : Menu() {};
+	HomeMenu(bool hasPrev) : Menu(hasPrev) {}
 
 	void Init() override;
 	void ShowTitle() override;
-	
+
 private:
 };

@@ -1,6 +1,6 @@
 #include "Interaction.h"
 
-Interaction::Interaction(const std::string& text, const std::function<void()>& callback)
+Interaction::Interaction(const std::string &text, const std::function<void()> callback)
 {
 	this->text = text;
 	this->callback = callback;

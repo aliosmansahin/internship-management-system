@@ -2,7 +2,7 @@
 
 bool App::Run()
 {
-    MenuManager::GetInstance().ShowMenu<HomeMenu>();
+    MenuManager::GetInstance().NavigateMenu<HomeMenu>();
 
     return true;
 }

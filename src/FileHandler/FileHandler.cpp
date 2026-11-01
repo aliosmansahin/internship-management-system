@@ -127,3 +127,7 @@ template std::string FileHandler::ReadNext<std::string>();
 
 template int FileHandler::GetFrontFromQueue<int>();
 template double FileHandler::GetFrontFromQueue<double>();
+
+template void FileHandler::WriteNext<int>(int data);
+template void FileHandler::WriteNext<double>(double data);
+template void FileHandler::WriteNext<std::string>(std::string data);

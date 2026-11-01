@@ -63,5 +63,21 @@ private:
 
 private:
     std::queue<std::string> readBuffer;
+    /*
+        Explanation for readBuffer:
+
+        FileHandler class reads the next line if the buffer is empty. (First reading is counted)
+        Then splits it by rule string. Splitted ones is stored in readBuffer.
+        When ReadNext is called, the data comes from buffer, not reading the file each time.
+    */
+
     size_t writeRuleIndex;
+    /*
+        Explanation for writeRuleIndex:
+
+        FileHandler class writes the data comes from the parameter.
+        After that, adds current deliminator from rule string,
+        the current one is reached by writeRuleIndex.
+        If the index reaches the end of rule string, writes endl into file.
+    */
 };

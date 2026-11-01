@@ -36,12 +36,16 @@ public:
 
 public:
     bool IsModeReading() const { return mode == FileHandlerMode::READ; }
+    bool IsModeWriting() const { return mode == FileHandlerMode::WRITE; }
     bool IsOpen() { return file.is_open(); }
     bool IsEndOfFile() { return file.eof(); }
 
 public:
     template <typename T> // T is reading type
     T ReadNext();         // Reads by rule
+
+    template <typename T>   // T is writing type
+    void WriteNext(T data); // Writes by rule
 
 private:
     // Helper functions
@@ -59,4 +63,5 @@ private:
 
 private:
     std::queue<std::string> readBuffer;
+    size_t writeRuleIndex;
 };

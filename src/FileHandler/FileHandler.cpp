@@ -5,6 +5,7 @@ FileHandler::FileHandler(const std::string &path, const std::string &rule, const
     this->path = path;
     this->rule = rule;
     this->mode = mode;
+    this->writeRuleIndex = 0;
 
     switch (mode)
     {
@@ -68,6 +69,27 @@ T FileHandler::ReadNext()
         ReadLineAndFillBuffer();
 
     return GetFrontFromQueue<T>();
+}
+
+template <typename T>
+void FileHandler::WriteNext(T data)
+{
+    if (!IsModeWriting() || !IsOpen())
+        return;
+
+    file << data;
+
+    if (writeRuleIndex == rule.length())
+    {
+        file << std::endl;
+        writeRuleIndex = 0;
+    }
+    else
+    {
+        char deliminator = rule[writeRuleIndex];
+        file << deliminator;
+        writeRuleIndex++;
+    }
 }
 
 template <typename T>

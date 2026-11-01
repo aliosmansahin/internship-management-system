@@ -12,6 +12,7 @@ include_directories(
     src/Menu/StudentLogin
     src/MenuManager
     src/Interaction
+    src/FileHandler
     src/InteractionManager
 )
 

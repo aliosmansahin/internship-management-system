@@ -37,8 +37,11 @@ public:
     virtual void Init() = 0;
     void Show();
 
-public:
-    void ResetInteractions(bool hasPrev) { if (interactionManager) interactionManager->Reset(hasPrev); }
+    void ResetInteractions()
+    {
+        if (interactionManager)
+            interactionManager->Reset();
+    }
 
 protected:
     virtual void ShowTitle() = 0;

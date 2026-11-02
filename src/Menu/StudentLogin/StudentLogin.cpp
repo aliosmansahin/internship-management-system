@@ -5,8 +5,12 @@
 
 void StudentLogin::Init()
 {
-	interactionManager->AddInteraction("Giris Yap", [&]()
-									   { Login(); });
+	auto mainGroup = interactionManager->MakeInteractionGroup("main");
+
+	mainGroup->AddInteraction("Giris Yap", [&]()
+							  { Login(); });
+
+	interactionManager->UseNextGroup("main");
 }
 
 void StudentLogin::ShowTitle()

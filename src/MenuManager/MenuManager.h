@@ -34,6 +34,7 @@ public:
 
 public:
     bool IsRequested() { return navigationMode != NavigateRequestMode::NOTHING; }
+    bool HasPreviousMenu() { return menuStack.size() > 1; }
 
 public:
     void DoRequestedNavigation();

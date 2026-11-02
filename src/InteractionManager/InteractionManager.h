@@ -1,28 +1,30 @@
 #pragma once
 
-#include <vector>
+#include "InteractionGroup.h"
+
 #include <memory>
-
-#include "Interaction.h"
-
 #include <iostream>
+#include <unordered_map>
+#include <cassert>
 
 class InteractionManager
 {
 public:
-	InteractionManager() = default;
+	InteractionManager() { requestedGroup = ""; };
 	~InteractionManager() = default;
 
-	void AddInteraction(const std::string &text, const std::function<void()> callback);
-	void Reset(bool hasPrev); //Clears and pushes back - exit interactions
+public:
+	std::shared_ptr<InteractionGroup> MakeInteractionGroup(const std::string &groupName);
+	void UseNextGroup(const std::string &groupName);
+	void DoRequestedInteractionGroup();
+
+	void Reset() { interactionGroups.clear(); }
 
 public:
-	void Interact();
-	void ShowInteractions();
-
-public:
-	bool HasInteractions() { return !interactions.empty(); }
+	bool HasRequestedGroup() { return !requestedGroup.empty(); }
 
 private:
-	std::vector<std::shared_ptr<Interaction>> interactions;
+	std::unordered_map<std::string, std::shared_ptr<InteractionGroup>> interactionGroups;
+
+	std::string requestedGroup;
 };

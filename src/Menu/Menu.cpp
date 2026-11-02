@@ -34,11 +34,6 @@ void Menu::Show()
 
     std::cout << std::endl;
 
-    assert(interactionManager->HasInteractions() && "Menu must have interactions to show");
-
-    interactionManager->ShowInteractions();
-
-    std::cout << std::endl;
-
-    interactionManager->Interact();
+    while (interactionManager->HasRequestedGroup())
+        interactionManager->DoRequestedInteractionGroup();
 }

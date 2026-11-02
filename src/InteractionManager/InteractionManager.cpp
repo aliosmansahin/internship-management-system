@@ -1,61 +1,38 @@
 #include "InteractionManager.h"
 
-#include "MenuManager.h"
-
-void InteractionManager::Interact()
+std::shared_ptr<InteractionGroup> InteractionManager::MakeInteractionGroup(const std::string &groupName)
 {
-	std::cout << "Seciminiz: ";
+	auto group = std::make_shared<InteractionGroup>();
 
-	int input; // TODO: Add string check
+	group->Reset();
 
-	std::cin >> input;
+	interactionGroups.insert({groupName, group});
 
-	if (input < 0 || input >= interactions.size())
-	{
-		std::cout << "Seciminiz yukaridakilerden birisi olmalidir." << std::endl;
-		Interact(); // Recursively call this function
-	}
-	else
-	{
-		interactions[input]->Execute(); // Call indexed interaction callback
-	}
+	return group;
 }
 
-void InteractionManager::ShowInteractions()
+void InteractionManager::UseNextGroup(const std::string &groupName)
 {
-	for (int i = 1; i < interactions.size(); ++i)
-	{
-		std::cout << i << ". "; // Adding index number
-
-		interactions[i]->Show();
-	}
-
-	// For back or exit
-	{
-		std::cout << 0 << ". "; // Adding index number
-
-		interactions[0]->Show();
-	}
+	this->requestedGroup = groupName;
 }
 
-void InteractionManager::AddInteraction(const std::string &text, const std::function<void()> callback)
+void InteractionManager::DoRequestedInteractionGroup()
 {
-	std::shared_ptr<Interaction> interaction = std::make_shared<Interaction>(text, callback);
+	if (requestedGroup.empty())
+		return;
 
-	interactions.push_back(interaction);
-}
+	auto group = interactionGroups.find(requestedGroup);
 
-void InteractionManager::Reset(bool hasPrev)
-{
-	interactions.clear();
+	if (group == interactionGroups.end())
+		return;
 
-	if (hasPrev)
-	{
-		AddInteraction("Geri", []()
-			{ MenuManager::GetInstance().BackMenu(); });
-	}
-	else
-	{
-		AddInteraction("Cikis", []() {});
-	}
+	requestedGroup = "";
+
+	assert(group->second->HasInteractions() && "Menu must have interactions to show");
+
+	group->second->ShowInteractions();
+
+	std::cout << std::endl;
+
+	group->second->Interact();
 }

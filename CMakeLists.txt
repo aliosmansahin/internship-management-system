@@ -14,6 +14,7 @@ include_directories(
     src/Interaction
     src/FileHandler
     src/InteractionManager
+    src/InteractionGroup
     src/SessionManager
 )
 

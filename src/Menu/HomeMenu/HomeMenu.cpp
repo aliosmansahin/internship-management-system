@@ -5,12 +5,16 @@
 
 void HomeMenu::Init()
 {
-	interactionManager->AddInteraction("Ogrenci Girisi", []()
-									   { MenuManager::GetInstance().NavigateMenu<StudentLogin>(); });
-	interactionManager->AddInteraction("Staj Komisyonu Girisi", []()
-									   {
-										   // TODO: Redirect to student login
-									   });
+	auto interactionGroup = interactionManager->MakeInteractionGroup("main");
+
+	interactionGroup->AddInteraction("Ogrenci Girisi", []()
+									 { MenuManager::GetInstance().NavigateMenu<StudentLogin>(); });
+	interactionGroup->AddInteraction("Staj Komisyonu Girisi", []()
+									 {
+										 // TODO: Redirect to student login
+									 });
+
+	interactionManager->UseNextGroup("main");
 }
 
 void HomeMenu::ShowTitle()

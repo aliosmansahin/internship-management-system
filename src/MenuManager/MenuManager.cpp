@@ -48,11 +48,9 @@ void MenuManager::DoRequestedNavigation()
     {
         navigationMode = NavigateRequestMode::NOTHING;
 
-        bool hasPrev = !menuStack.empty();
-
         menuStack.push(nextMenu);
 
-        nextMenu->ResetInteractions(hasPrev);
+        nextMenu->ResetInteractions();
         nextMenu->Init();
         nextMenu->Show();
 
@@ -79,11 +77,9 @@ void MenuManager::DoRequestedNavigation()
             return;
 
         {
-            bool hasPrev = menuStack.size() > 1; // Previous of previous exists
-
             std::shared_ptr<Menu> menu = menuStack.top();
 
-            menu->ResetInteractions(hasPrev);
+            menu->ResetInteractions();
             menu->Init();
             menu->Show();
         }

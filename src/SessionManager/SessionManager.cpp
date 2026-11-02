@@ -31,5 +31,32 @@ std::shared_ptr<User> SessionManager::LoginAsStudent(int studentNumber)
 
 std::shared_ptr<User> SessionManager::LoginAsCommissionMember(const std::string &userName, const std::string &password)
 {
+    FileHandler handler("komisyon.txt", ";;;", FileHandlerMode::READ);
+
+    if (!handler.IsOpen())
+        return nullptr;
+
+    while (!handler.IsEndOfFile())
+    {
+        std::string commissionName = handler.ReadNext<std::string>();
+
+        if (userName == commissionName)
+        {
+            std::string commissionPassword = handler.ReadNext<std::string>();
+
+            if (password == commissionPassword)
+            {
+                // TODO: std::shared_ptr<CommissionMember> commissionMember = std::make_shared<CommissionMember>();
+                // return commissionMember;
+
+                return nullptr;
+            }
+        }
+        else
+        {
+            handler.MoveToNextLine();
+        }
+    }
+
     return nullptr;
 }

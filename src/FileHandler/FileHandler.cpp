@@ -1,0 +1,135 @@
+#include "FileHandler.h"
+
+FileHandler::FileHandler(const std::string &path, const std::string &rule, const FileHandlerMode &mode)
+{
+    this->path = path;
+    this->rule = rule;
+    this->mode = mode;
+    this->writeRuleIndex = 0;
+
+    switch (mode)
+    {
+    case FileHandlerMode::READ:
+        file.open(path, std::ios::in); // Read this file
+        break;
+    case FileHandlerMode::WRITE:
+        file.open(path, std::ios::out); // Write this file
+
+        if (!file.is_open())
+        {
+            std::ofstream outfile(path);
+            outfile.close();
+        }
+        break;
+    }
+}
+
+FileHandler::~FileHandler()
+{
+    if (file.is_open())
+        file.close();
+}
+
+void FileHandler::ReadLineAndFillBuffer()
+{
+    std::string line;
+    if (!std::getline(file, line))
+        return;
+
+    if (rule.empty())
+        return readBuffer.push(line);
+
+    size_t pos = 0;
+    size_t oldPos = 0;
+    size_t deliminatorIndex = 0;
+    while (deliminatorIndex < rule.length() &&
+           (pos = line.find_first_of(rule[deliminatorIndex], oldPos)) != std::string::npos)
+    {
+        std::string token = line.substr(oldPos, pos - oldPos);
+
+        // TODO: Consider adding empty check
+
+        oldPos = pos + 1; // To ignore next deliminator
+
+        readBuffer.push(token);
+
+        deliminatorIndex++;
+    }
+
+    std::string token = line.substr(oldPos, line.length() - oldPos);
+
+    readBuffer.push(token);
+}
+
+template <typename T>
+T FileHandler::ReadNext()
+{
+    if (!IsModeReading() || !IsOpen() || IsEndOfFile())
+        return T();
+
+    if (readBuffer.empty())
+        ReadLineAndFillBuffer();
+
+    return GetFrontFromQueue<T>();
+}
+
+template <typename T>
+void FileHandler::WriteNext(T data)
+{
+    if (!IsModeWriting() || !IsOpen())
+        return;
+
+    file << data;
+
+    if (writeRuleIndex == rule.length())
+    {
+        file << std::endl;
+        writeRuleIndex = 0;
+    }
+    else
+    {
+        char deliminator = rule[writeRuleIndex];
+        file << deliminator;
+        writeRuleIndex++;
+    }
+}
+
+template <typename T>
+T FileHandler::GetFrontFromQueue()
+{
+    std::string next = readBuffer.front();
+
+    std::stringstream ss(next);
+
+    T value;
+
+    if (!(ss >> value))
+    {
+        return T();
+    }
+
+    readBuffer.pop();
+
+    return value;
+}
+
+template <> // String has different approach
+std::string FileHandler::GetFrontFromQueue<std::string>()
+{
+    std::string data = readBuffer.front();
+
+    readBuffer.pop();
+
+    return data;
+}
+
+template int FileHandler::ReadNext<int>();
+template double FileHandler::ReadNext<double>();
+template std::string FileHandler::ReadNext<std::string>();
+
+template int FileHandler::GetFrontFromQueue<int>();
+template double FileHandler::GetFrontFromQueue<double>();
+
+template void FileHandler::WriteNext<int>(int data);
+template void FileHandler::WriteNext<double>(double data);
+template void FileHandler::WriteNext<std::string>(std::string data);

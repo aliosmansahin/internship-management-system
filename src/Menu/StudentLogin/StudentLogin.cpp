@@ -1,10 +1,12 @@
 #include "StudentLogin.h"
 
+#include "SessionManager.h"
+#include "MenuManager.h"
+
 void StudentLogin::Init()
 {
-	interactionManager->AddInteraction("Giris Yap", [&]() {
-		Login();
-		});
+	interactionManager->AddInteraction("Giris Yap", [&]()
+									   { Login(); });
 }
 
 void StudentLogin::ShowTitle()
@@ -16,13 +18,22 @@ void StudentLogin::ShowTitle()
 
 void StudentLogin::Login()
 {
-	std::cout << "Ogrenci Numarası: ";
+	while (true)
+	{
+		std::cout << "Ogrenci Numarası: ";
 
-	int studentNumber;
+		int studentNumber;
 
-	std::cin >> studentNumber; //TODO: String check
+		std::cin >> studentNumber; // TODO: String check
 
-	//TODO: Session manager
-
-	//TODO: If succeed, proceed to student panel
+		if (SessionManager::GetInstance().LoginAsStudent(studentNumber).get())
+		{
+			// TODO: MenuManager::GetInstance().NavigateReplacementMenu<StudentPanel>();
+			break;
+		}
+		else
+		{
+			// TODO: Student number not found
+		}
+	}
 }

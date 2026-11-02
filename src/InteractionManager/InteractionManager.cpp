@@ -30,6 +30,15 @@ void InteractionManager::DoRequestedInteractionGroup()
 
 	assert(group->second->HasInteractions() && "Menu must have interactions to show");
 
+	if (handledRequestFirstTime)
+	{
+		handledRequestFirstTime = false;
+	}
+	else
+	{
+		std::cout << std::endl;
+	}
+
 	group->second->ShowInteractions();
 
 	std::cout << std::endl;

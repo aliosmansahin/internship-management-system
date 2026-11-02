@@ -10,6 +10,11 @@ void StudentLogin::Init()
 	mainGroup->AddInteraction("Giris Yap", [&]()
 							  { Login(); });
 
+	auto tryAgainGroup = interactionManager->MakeInteractionGroup("try_again");
+
+	tryAgainGroup->AddInteraction("Tekrar Dene", [&]()
+								  { Login(); });
+
 	interactionManager->UseNextGroup("main");
 }
 
@@ -22,22 +27,22 @@ void StudentLogin::ShowTitle()
 
 void StudentLogin::Login()
 {
-	while (true)
+	std::cout << "Ogrenci Numarası: " << std::flush;
+
+	int studentNumber;
+
+	std::cin.clear();
+
+	std::cin >> studentNumber; // TODO: String check
+
+	if (SessionManager::GetInstance().LoginAsStudent(studentNumber).get())
 	{
-		std::cout << "Ogrenci Numarası: ";
+		// TODO: MenuManager::GetInstance().NavigateReplacementMenu<StudentPanel>();
+	}
+	else
+	{
+		std::cout << "Ogrenci bulunamadi!" << std::endl;
 
-		int studentNumber;
-
-		std::cin >> studentNumber; // TODO: String check
-
-		if (SessionManager::GetInstance().LoginAsStudent(studentNumber).get())
-		{
-			// TODO: MenuManager::GetInstance().NavigateReplacementMenu<StudentPanel>();
-			break;
-		}
-		else
-		{
-			// TODO: Student number not found
-		}
+		interactionManager->UseNextGroup("try_again");
 	}
 }

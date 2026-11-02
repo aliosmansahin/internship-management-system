@@ -18,7 +18,11 @@ public:
 	void UseNextGroup(const std::string &groupName);
 	void DoRequestedInteractionGroup();
 
-	void Reset() { interactionGroups.clear(); }
+	void Reset()
+	{
+		interactionGroups.clear();
+		handledRequestFirstTime = true;
+	}
 
 public:
 	bool HasRequestedGroup() { return !requestedGroup.empty(); }
@@ -27,4 +31,6 @@ private:
 	std::unordered_map<std::string, std::shared_ptr<InteractionGroup>> interactionGroups;
 
 	std::string requestedGroup;
+
+	bool handledRequestFirstTime;
 };

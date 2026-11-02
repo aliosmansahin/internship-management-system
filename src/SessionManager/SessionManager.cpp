@@ -6,6 +6,9 @@ std::shared_ptr<User> SessionManager::LoginAsStudent(int studentNumber)
 {
     FileHandler handler("ogrenciler.txt", ";;;;", FileHandlerMode::READ);
 
+    if (!handler.IsOpen())
+        return nullptr;
+
     while (!handler.IsEndOfFile())
     {
         int number = handler.ReadNext<int>();

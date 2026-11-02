@@ -7,6 +7,14 @@
 #include "HomeMenu.h"
 #include "StudentLogin.h"
 
+enum class NavigateRequestMode
+{
+    NORMAL,
+    REPLACEMENT,
+    BACK,
+    NOTHING, // Terminates application
+};
+
 class MenuManager
 {
 public:
@@ -24,6 +32,15 @@ public:
 
     void BackMenu();
 
+public:
+    bool IsRequested() { return navigationMode != NavigateRequestMode::NOTHING; }
+
+public:
+    void DoRequestedNavigation();
+
 private:
     std::stack<std::shared_ptr<Menu>> menuStack;
+
+    std::shared_ptr<Menu> nextMenu;
+    NavigateRequestMode navigationMode = NavigateRequestMode::NOTHING;
 };

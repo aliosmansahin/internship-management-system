@@ -47,6 +47,8 @@ public:
     template <typename T>   // T is writing type
     void WriteNext(T data); // Writes by rule
 
+    void MoveToNextLine();
+
 private:
     // Helper functions
     void ReadLineAndFillBuffer();

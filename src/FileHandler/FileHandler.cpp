@@ -30,6 +30,27 @@ FileHandler::~FileHandler()
         file.close();
 }
 
+void FileHandler::MoveToNextLine()
+{
+    if (!!IsOpen() || IsEndOfFile())
+        return;
+
+    switch (mode)
+    {
+    case FileHandlerMode::READ:
+        // Clearing buffer makes class to read next line
+        while (!readBuffer.empty())
+            readBuffer.pop();
+
+        break;
+    case FileHandlerMode::WRITE:
+        file << std::endl;
+        writeRuleIndex = 0; // To make index rule start
+
+        break;
+    }
+}
+
 void FileHandler::ReadLineAndFillBuffer()
 {
     std::string line;

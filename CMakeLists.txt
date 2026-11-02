@@ -10,6 +10,7 @@ include_directories(
     src/Menu
     src/Menu/HomeMenu
     src/Menu/StudentLogin
+    src/Menu/CommissionMemberLogin
     src/MenuManager
     src/Interaction
     src/FileHandler

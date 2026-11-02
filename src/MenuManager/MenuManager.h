@@ -6,6 +6,7 @@
 #include "Menu.h"
 #include "HomeMenu.h"
 #include "StudentLogin.h"
+#include "CommissionMemberLogin.h"
 
 enum class NavigateRequestMode
 {

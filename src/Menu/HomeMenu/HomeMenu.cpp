@@ -2,6 +2,7 @@
 
 #include "MenuManager.h"
 #include "StudentLogin.h"
+#include "CommissionMemberLogin.h"
 
 void HomeMenu::Init()
 {
@@ -10,9 +11,7 @@ void HomeMenu::Init()
 	interactionGroup->AddInteraction("Ogrenci Girisi", []()
 									 { MenuManager::GetInstance().NavigateMenu<StudentLogin>(); });
 	interactionGroup->AddInteraction("Staj Komisyonu Girisi", []()
-									 {
-										 // TODO: Redirect to student login
-									 });
+									 { MenuManager::GetInstance().NavigateMenu<CommissionMemberLogin>(); });
 
 	interactionManager->UseNextGroup("main");
 }

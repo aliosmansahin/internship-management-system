@@ -1,8 +1,27 @@
 #include "SessionManager.h"
 
+#include "FileHandler.h"
+
 std::shared_ptr<User> SessionManager::LoginAsStudent(int studentNumber)
 {
-    // TODO: login
+    FileHandler handler("ogrenciler.txt", ";;;;", FileHandlerMode::READ);
+
+    while (!handler.IsEndOfFile())
+    {
+        int number = handler.ReadNext<int>();
+
+        if (studentNumber == number)
+        {
+            // This is the student we want to login
+
+            // TODO: std::shared_ptr<Student> student = std::make_shared<Student>();
+        }
+        else
+        {
+            // Next student comes in next line
+            handler.MoveToNextLine();
+        }
+    }
 
     return nullptr;
 }

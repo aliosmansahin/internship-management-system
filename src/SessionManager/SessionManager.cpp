@@ -16,8 +16,10 @@ User *SessionManager::LoginAsStudent(int studentNumber)
         if (studentNumber == number)
         {
             // This is the student we want to login
+            user = std::make_unique<Student>();
+            loginStatus = LoginStatus::STUDENT;
 
-            // TODO: std::shared_ptr<Student> student = std::make_shared<Student>();
+            return user.get();
         }
         else
         {
@@ -46,10 +48,10 @@ User *SessionManager::LoginAsCommissionMember(const std::string &userName, const
 
             if (password == commissionPassword)
             {
-                // TODO: std::shared_ptr<CommissionMember> commissionMember = std::make_shared<CommissionMember>();
-                // return commissionMember;
+                user = std::make_unique<CommissionMember>();
+                loginStatus = LoginStatus::COMMISSION_MEMBER;
 
-                return nullptr;
+                return user.get();
             }
         }
         else
@@ -64,4 +66,5 @@ User *SessionManager::LoginAsCommissionMember(const std::string &userName, const
 void SessionManager::SignOut()
 {
     user = nullptr; // Simply nullptr user
+    loginStatus = LoginStatus::LOGGED_OUT;
 }

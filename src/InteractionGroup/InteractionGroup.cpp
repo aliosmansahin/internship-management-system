@@ -10,6 +10,10 @@ void InteractionGroup::Interact()
 
     std::cin >> input;
 
+    std::cin.clear();
+
+    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n'); // To prevent next getlines instantly take \n as input
+
     if (input < 0 || input >= interactions.size())
     {
         std::cout << "Seciminiz yukaridakilerden birisi olmalidir." << std::endl;

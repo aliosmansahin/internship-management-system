@@ -57,6 +57,7 @@ protected:
 
         std::cout << label << ": ";
         std::cin >> input;
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n'); // To prevent next getlines instantly take \n as input
 
         return input;
     }
@@ -67,6 +68,8 @@ protected:
         bool input;
 
         std::cout << label << " | (1 - Evet, 0 - Hayir): ";
+
+        std::cin >> input;
 
         return input;
     }

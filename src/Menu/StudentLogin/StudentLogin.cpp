@@ -37,7 +37,7 @@ void StudentLogin::Login()
 
 	if (SessionManager::GetInstance().LoginAsStudent(studentNumber))
 	{
-		// TODO: MenuManager::GetInstance().NavigateReplacementMenu<StudentPanel>();
+		MenuManager::GetInstance().NavigateReplacementMenu<StudentPanel>();
 	}
 	else
 	{

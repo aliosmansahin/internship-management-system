@@ -1,0 +1,20 @@
+#include "StudentPanel.h"
+
+void StudentPanel::OnInit()
+{
+    auto mainGroup = interactionManager->MakeInteractionGroup("main");
+
+    mainGroup->AddInteraction("Yeni Staj Basvurusu", []() {});
+    mainGroup->AddInteraction("Basvurularimi Goruntule", []() {});
+    mainGroup->AddInteraction("Iade Edilen Basvuruyu Goruntule", []() {});
+    mainGroup->AddInteraction("Staj Sonlandirma Islemi", []() {});
+    mainGroup->AddInteraction("Staj Sonucumu Goruntule", []() {});
+    mainGroup->AddInteraction("Hesaptan Çık", []() {});
+
+    interactionManager->UseNextGroup("main");
+}
+
+void StudentPanel::OnShowTitle()
+{
+    std::cout << "=========== OGRENCI PANELI ===========" << std::endl;
+}

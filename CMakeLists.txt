@@ -11,6 +11,7 @@ include_directories(
     src/Menu/HomeMenu
     src/Menu/StudentLogin
     src/Menu/CommissionMemberLogin
+    src/Menu/StudentPanel
     src/MenuManager
     src/Interaction
     src/FileHandler

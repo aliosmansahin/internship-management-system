@@ -1,5 +1,8 @@
 #include "StudentPanel.h"
 
+#include "SessionManager.h"
+#include "MenuManager.h"
+
 void StudentPanel::OnInit()
 {
     auto mainGroup = interactionManager->MakeInteractionGroup("main");
@@ -9,7 +12,8 @@ void StudentPanel::OnInit()
     mainGroup->AddInteraction("Iade Edilen Basvuruyu Goruntule", []() {});
     mainGroup->AddInteraction("Staj Sonlandirma Islemi", []() {});
     mainGroup->AddInteraction("Staj Sonucumu Goruntule", []() {});
-    mainGroup->AddInteraction("Hesaptan Çık", []() {});
+    mainGroup->AddInteraction("Hesaptan Çık", [&]()
+                              { Logout(); });
 
     interactionManager->UseNextGroup("main");
 }
@@ -17,4 +21,10 @@ void StudentPanel::OnInit()
 void StudentPanel::OnShowTitle()
 {
     std::cout << "=========== OGRENCI PANELI ===========" << std::endl;
+}
+
+void StudentPanel::Logout()
+{
+    SessionManager::GetInstance().SignOut();
+    MenuManager::GetInstance().NavigateReplacementMenu<HomeMenu>();
 }

@@ -96,3 +96,4 @@ template void MenuManager::NavigateMenu<StudentLogin>();
 template void MenuManager::NavigateMenu<CommissionMemberLogin>();
 
 template void MenuManager::NavigateReplacementMenu<StudentPanel>();
+template void MenuManager::NavigateReplacementMenu<HomeMenu>();

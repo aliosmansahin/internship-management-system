@@ -2,7 +2,7 @@
 
 #include "FileHandler.h"
 
-std::shared_ptr<User> SessionManager::LoginAsStudent(int studentNumber)
+User *SessionManager::LoginAsStudent(int studentNumber)
 {
     FileHandler handler("ogrenciler.txt", ";;;;", FileHandlerMode::READ);
 
@@ -29,7 +29,7 @@ std::shared_ptr<User> SessionManager::LoginAsStudent(int studentNumber)
     return nullptr;
 }
 
-std::shared_ptr<User> SessionManager::LoginAsCommissionMember(const std::string &userName, const std::string &password)
+User *SessionManager::LoginAsCommissionMember(const std::string &userName, const std::string &password)
 {
     FileHandler handler("komisyon.txt", ";;;", FileHandlerMode::READ);
 

@@ -39,7 +39,7 @@ void CommissionMemberLogin::Login()
 
     std::cin >> password;
 
-    if (SessionManager::GetInstance().LoginAsCommissionMember(username, password).get())
+    if (SessionManager::GetInstance().LoginAsCommissionMember(username, password))
     {
         // TODO: MenuManager::GetInstance().NavigateReplacementMenu<StudentPanel>();
     }

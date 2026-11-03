@@ -3,7 +3,9 @@
 #include <memory>
 #include <string>
 
-class User; // TODO: Remove after user class is created
+class User
+{
+}; // TODO: Remove after user class is created
 
 class SessionManager
 {
@@ -15,13 +17,13 @@ public:
     }
 
 public:
-    std::shared_ptr<User> GetLoggedInUser() { return user; }
+    User *GetLoggedInUser() { return user.get(); }
 
 public:
-    std::shared_ptr<User> LoginAsStudent(int studentNumber);
-    std::shared_ptr<User> LoginAsCommissionMember(const std::string &userName, const std::string &password);
+    User *LoginAsStudent(int studentNumber);
+    User *LoginAsCommissionMember(const std::string &userName, const std::string &password);
     void SignOut();
 
 private:
-    std::shared_ptr<User> user;
+    std::unique_ptr<User> user;
 };

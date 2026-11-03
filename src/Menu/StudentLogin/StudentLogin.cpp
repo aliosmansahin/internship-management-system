@@ -35,7 +35,7 @@ void StudentLogin::Login()
 
 	std::cin >> studentNumber; // TODO: String check
 
-	if (SessionManager::GetInstance().LoginAsStudent(studentNumber).get())
+	if (SessionManager::GetInstance().LoginAsStudent(studentNumber))
 	{
 		// TODO: MenuManager::GetInstance().NavigateReplacementMenu<StudentPanel>();
 	}

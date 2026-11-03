@@ -48,6 +48,41 @@ protected:
     virtual void OnShowContent() {};
 
 protected:
+    /* Utils for menus */
+    template <typename T>
+    T GetInputFromUser(const std::string &label)
+    {
+        // Do not want to instantiate explicitly, so the body is in the header
+        T input;
+
+        std::cout << label << ": ";
+        std::cin >> input;
+
+        return input;
+    }
+
+    template <>
+    bool GetInputFromUser(const std::string &label)
+    {
+        bool input;
+
+        std::cout << label << " | (1 - Evet, 0 - Hayir): ";
+
+        return input;
+    }
+
+    template <>
+    std::string GetInputFromUser(const std::string &label)
+    {
+        std::string input;
+
+        std::cout << label << ": ";
+        std::getline(std::cin, input);
+
+        return input;
+    }
+
+protected:
     InteractionManager *interactionManager;
 
 private:

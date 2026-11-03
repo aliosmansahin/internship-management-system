@@ -7,7 +7,9 @@ void StudentPanel::OnInit()
 {
     auto mainGroup = interactionManager->MakeInteractionGroup("main");
 
-    mainGroup->AddInteraction("Yeni Staj Basvurusu", []() {});
+    mainGroup->AddInteraction("Yeni Staj Basvurusu", [&]()
+                              { MenuManager::GetInstance().NavigateMenu<NewInternshipApplicationMenu>(); });
+
     mainGroup->AddInteraction("Basvurularimi Goruntule", []() {});
     mainGroup->AddInteraction("Iade Edilen Basvuruyu Goruntule", []() {});
     mainGroup->AddInteraction("Staj Sonlandirma Islemi", []() {});

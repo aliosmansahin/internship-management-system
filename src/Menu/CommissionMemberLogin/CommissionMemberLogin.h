@@ -7,8 +7,8 @@ class CommissionMemberLogin : public Menu
 public:
     CommissionMemberLogin() : Menu() {}
 
-    void Init() override;
-    void ShowTitle() override;
+    void OnInit() override;
+    void OnShowTitle() override;
 
 private:
     void Login();

@@ -34,7 +34,7 @@ public:
     Menu(const Menu &) = delete;
     Menu &operator=(const Menu &) = delete;
 
-    virtual void Init() = 0;
+    virtual void OnInit() = 0;
     void Show();
 
     void ResetInteractions()
@@ -44,8 +44,8 @@ public:
     }
 
 protected:
-    virtual void ShowTitle() = 0;
-    virtual void ShowContent() {};
+    virtual void OnShowTitle() = 0;
+    virtual void OnShowContent() {};
 
 protected:
     InteractionManager *interactionManager;

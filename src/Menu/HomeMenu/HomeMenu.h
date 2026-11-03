@@ -7,8 +7,8 @@ class HomeMenu : public Menu
 public:
 	HomeMenu() : Menu() {}
 
-	void Init() override;
-	void ShowTitle() override;
+	void OnInit() override;
+	void OnShowTitle() override;
 
 private:
 };

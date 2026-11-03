@@ -23,13 +23,13 @@ void Menu::Show()
     std::system("clear"); // Linux and macOS
 #endif
 
-    ShowTitle();
+    OnShowTitle();
 
     if (showsContent)
     {
         std::cout << std::endl;
 
-        ShowContent();
+        OnShowContent();
     }
 
     std::cout << std::endl;

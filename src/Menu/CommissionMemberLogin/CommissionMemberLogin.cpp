@@ -3,7 +3,7 @@
 #include "SessionManager.h"
 #include "MenuManager.h"
 
-void CommissionMemberLogin::Init()
+void CommissionMemberLogin::OnInit()
 {
     auto mainGroup = interactionManager->MakeInteractionGroup("main");
 
@@ -18,7 +18,7 @@ void CommissionMemberLogin::Init()
     interactionManager->UseNextGroup("main");
 }
 
-void CommissionMemberLogin::ShowTitle()
+void CommissionMemberLogin::OnShowTitle()
 {
     std::cout << "--------------------------" << std::endl;
     std::cout << "STAJ KOMISYONU GIRISI" << std::endl;

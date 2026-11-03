@@ -3,7 +3,7 @@
 #include "SessionManager.h"
 #include "MenuManager.h"
 
-void StudentLogin::Init()
+void StudentLogin::OnInit()
 {
 	auto mainGroup = interactionManager->MakeInteractionGroup("main");
 
@@ -18,7 +18,7 @@ void StudentLogin::Init()
 	interactionManager->UseNextGroup("main");
 }
 
-void StudentLogin::ShowTitle()
+void StudentLogin::OnShowTitle()
 {
 	std::cout << "--------------------------" << std::endl;
 	std::cout << "OGRENCI GIRISI" << std::endl;

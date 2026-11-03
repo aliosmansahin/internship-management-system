@@ -51,7 +51,7 @@ void MenuManager::DoRequestedNavigation()
         menuStack.push(nextMenu);
 
         nextMenu->ResetInteractions();
-        nextMenu->Init();
+        nextMenu->OnInit();
         nextMenu->Show();
 
         break;
@@ -80,7 +80,7 @@ void MenuManager::DoRequestedNavigation()
             std::shared_ptr<Menu> menu = menuStack.top();
 
             menu->ResetInteractions();
-            menu->Init();
+            menu->OnInit();
             menu->Show();
         }
         break;

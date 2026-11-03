@@ -4,7 +4,7 @@
 #include "StudentLogin.h"
 #include "CommissionMemberLogin.h"
 
-void HomeMenu::Init()
+void HomeMenu::OnInit()
 {
 	auto interactionGroup = interactionManager->MakeInteractionGroup("main");
 
@@ -16,7 +16,7 @@ void HomeMenu::Init()
 	interactionManager->UseNextGroup("main");
 }
 
-void HomeMenu::ShowTitle()
+void HomeMenu::OnShowTitle()
 {
 	std::cout << "##########################" << std::endl;
 	std::cout << "STAJ YONETIM SISTEMI" << std::endl;

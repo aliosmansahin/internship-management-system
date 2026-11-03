@@ -32,7 +32,7 @@ FileHandler::~FileHandler()
 
 void FileHandler::MoveToNextLine()
 {
-    if (!!IsOpen() || IsEndOfFile())
+    if (!IsOpen() || IsEndOfFile())
         return;
 
     switch (mode)
@@ -89,7 +89,12 @@ T FileHandler::ReadNext()
         return T();
 
     if (readBuffer.empty())
+    {
         ReadLineAndFillBuffer();
+
+        if (readBuffer.empty())
+            return T();
+    }
 
     return GetFrontFromQueue<T>();
 }

@@ -27,17 +27,8 @@ void CommissionMemberLogin::OnShowTitle()
 
 void CommissionMemberLogin::Login()
 {
-    std::cout << "Kullanıcı Adı: ";
-
-    std::string username;
-
-    std::cin >> username;
-
-    std::cout << "Sifre: ";
-
-    std::string password;
-
-    std::cin >> password;
+    std::string username = GetInputFromUser<std::string>("Kullanici Adi");
+    std::string password = GetInputFromUser<std::string>("Sifre");
 
     if (SessionManager::GetInstance().LoginAsCommissionMember(username, password))
     {

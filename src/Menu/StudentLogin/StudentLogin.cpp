@@ -27,13 +27,7 @@ void StudentLogin::OnShowTitle()
 
 void StudentLogin::Login()
 {
-	std::cout << "Ogrenci Numarası: " << std::flush;
-
-	int studentNumber;
-
-	std::cin.clear();
-
-	std::cin >> studentNumber; // TODO: String check
+	int studentNumber = GetInputFromUser<int>("Ogrenci Numarasi");
 
 	if (SessionManager::GetInstance().LoginAsStudent(studentNumber))
 	{

@@ -18,6 +18,9 @@ include_directories(
     src/InteractionManager
     src/InteractionGroup
     src/SessionManager
+    src/User
+    src/User/Student
+    src/User/CommissionMember
 )
 
 file(GLOB_RECURSE SOURCES 

@@ -3,17 +3,9 @@
 #include <memory>
 #include <string>
 
-class User
-{
-}; // TODO: Remove after user class is created
-
-class Student : public User
-{
-};
-
-class CommissionMember : public User
-{
-};
+#include "User.h"
+#include "Student.h"
+#include "CommissionMember.h"
 
 enum class LoginStatus
 {

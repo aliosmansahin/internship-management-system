@@ -16,7 +16,15 @@ User *SessionManager::LoginAsStudent(int studentNumber)
         if (studentNumber == number)
         {
             // This is the student we want to login
-            user = std::make_unique<Student>();
+
+            /* Get student data from file */
+            std::string firstName = handler.ReadNext<std::string>();
+            std::string lastName = handler.ReadNext<std::string>();
+
+            std::string major = handler.ReadNext<std::string>();
+            int semesterCount = handler.ReadNext<int>();
+
+            user = std::make_unique<Student>(firstName, lastName, major, number, semesterCount);
             loginStatus = LoginStatus::STUDENT;
 
             return user.get();
@@ -48,10 +56,21 @@ User *SessionManager::LoginAsCommissionMember(const std::string &userName, const
 
             if (password == commissionPassword)
             {
-                user = std::make_unique<CommissionMember>();
+                // This is the commission member we want to login
+
+                /* Get commission member data from file */
+
+                std::string firstName = handler.ReadNext<std::string>();
+                std::string lastName = handler.ReadNext<std::string>();
+
+                user = std::make_unique<CommissionMember>(firstName, lastName);
                 loginStatus = LoginStatus::COMMISSION_MEMBER;
 
                 return user.get();
+            }
+            else
+            {
+                return nullptr;
             }
         }
         else

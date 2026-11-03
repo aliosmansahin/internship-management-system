@@ -1,0 +1,188 @@
+#include "Date.h"
+
+Date::Date(int day, int month, int year)
+{
+    this->day = day;
+    this->month = month;
+    this->year = year;
+
+    CheckDateCorrectness();
+
+    this->totalDays = CalculateTotalDays();
+}
+
+Date::Date(const std::string &dd_mm_yyyy)
+{
+    std::string dayStr = "";
+    std::string monthStr = "";
+    std::string yearStr = "";
+
+    int formatMode = 0; // 0 - day, 1 - month, 2 - year
+
+    for (int i = 0; i < dd_mm_yyyy.size(); ++i)
+    {
+        char currentChar = dd_mm_yyyy[i];
+
+        if (currentChar == '.' || currentChar == '/')
+        {
+            formatMode++;
+            continue;
+        }
+
+        switch (formatMode)
+        {
+        case 0:
+            dayStr += currentChar;
+            break;
+        case 1:
+            monthStr += currentChar;
+            break;
+        case 2:
+            yearStr += currentChar;
+            break;
+        }
+    }
+
+    this->day = std::stoi(dayStr);
+    this->month = std::stoi(monthStr);
+    this->year = std::stoi(yearStr);
+
+    CheckDateCorrectness();
+
+    this->totalDays = CalculateTotalDays();
+}
+
+std::string Date::GetDateFormatted(const char &separator) const
+{
+    std::ostringstream oss;
+
+    std::string dayStr = day < 10 ? "0" : "";
+    std::string monthStr = month < 10 ? "0" : "";
+    std::string yearStr = "";
+
+    dayStr += std::to_string(day);
+    monthStr += std::to_string(month);
+    yearStr += std::to_string(year);
+
+    oss << dayStr << separator << monthStr << separator << yearStr;
+
+    return oss.str();
+}
+
+int Date::GetDay() const
+{
+    return day;
+}
+
+int Date::GetMonth() const
+{
+    return month;
+}
+
+int Date::GetYear() const
+{
+    return year;
+}
+
+int Date::GetTotalAsDay() const
+{
+    return totalDays;
+}
+
+bool Date::IsBeforeOf(const Date &other) const
+{
+    return totalDays < other.totalDays;
+}
+
+bool Date::IsSameAs(const Date &other) const
+{
+    return totalDays == other.totalDays;
+}
+
+bool Date::IsAfterOf(const Date &other) const
+{
+    return totalDays > other.totalDays;
+}
+
+bool Date::IsBeforeOrSameAs(const Date &other) const
+{
+    return IsBeforeOf(other) || IsSameAs(other);
+}
+
+bool Date::IsAfterOrSameAs(const Date &other) const
+{
+    return IsAfterOf(other) || IsSameAs(other);
+}
+
+bool Date::operator<(const Date &other) const
+{
+    return IsBeforeOf(other);
+}
+
+bool Date::operator==(const Date &other) const
+{
+    return IsSameAs(other);
+}
+
+bool Date::operator>(const Date &other) const
+{
+    return IsAfterOf(other);
+}
+
+bool Date::operator<=(const Date &other) const
+{
+    return IsBeforeOrSameAs(other);
+}
+
+bool Date::operator>=(const Date &other) const
+{
+    return IsAfterOrSameAs(other);
+}
+
+int Date::GetDayDifferenceBetween(const Date &other) const
+{
+    return abs(totalDays - other.totalDays);
+}
+
+int Date::CalculateTotalDays() const
+{
+    int months[] = {0, 31, IsLeapYear() ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+
+    /* Calculate from years */
+    int yearsToCalc = year - 1; // Remove current year
+    int leapYearCount = (yearsToCalc / 4) - (yearsToCalc / 100) + (yearsToCalc / 400);
+    int total = 365 * yearsToCalc + leapYearCount;
+
+    /* Calculate from months */
+    for (int i = 1; i <= month; ++i)
+    {
+        total += months[i];
+    }
+
+    /* Calculate from days */
+    total += day;
+
+    return total;
+}
+
+void Date::CheckDateCorrectness() const
+{
+    if (year <= 0)
+        throw std::invalid_argument("geçersiz tarih");
+    if (month <= 0 || month >= 13)
+        throw std::invalid_argument("geçersiz tarih");
+
+    int months[] = {0, 31, IsLeapYear() ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+
+    if (day <= 0 || day > months[month])
+        throw std::invalid_argument("geçersiz tarih");
+}
+
+bool Date::IsLeapYear() const
+{
+    bool check4 = year % 4 == 0;
+    bool check100 = year % 100 == 0;
+    bool check400 = year % 400 == 0;
+
+    return check4 && (!check100 || (check400));
+}

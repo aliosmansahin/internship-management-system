@@ -22,6 +22,7 @@ include_directories(
     src/User
     src/User/Student
     src/User/CommissionMember
+    src/Date
 )
 
 file(GLOB_RECURSE SOURCES 

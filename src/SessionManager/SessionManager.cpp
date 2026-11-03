@@ -63,7 +63,7 @@ User *SessionManager::LoginAsCommissionMember(const std::string &userName, const
                 std::string firstName = handler.ReadNext<std::string>();
                 std::string lastName = handler.ReadNext<std::string>();
 
-                user = std::make_unique<CommissionMember>(firstName, lastName);
+                user = std::make_unique<CommissionMember>(firstName, lastName, commissionName);
                 loginStatus = LoginStatus::COMMISSION_MEMBER;
 
                 return user.get();

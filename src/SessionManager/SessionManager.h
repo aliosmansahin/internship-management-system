@@ -20,7 +20,7 @@ public:
 public:
     std::shared_ptr<User> LoginAsStudent(int studentNumber);
     std::shared_ptr<User> LoginAsCommissionMember(const std::string &userName, const std::string &password);
-    // TODO: Sign Out Logic
+    void SignOut();
 
 private:
     std::shared_ptr<User> user;

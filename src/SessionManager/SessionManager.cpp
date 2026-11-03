@@ -60,3 +60,8 @@ std::shared_ptr<User> SessionManager::LoginAsCommissionMember(const std::string 
 
     return nullptr;
 }
+
+void SessionManager::SignOut()
+{
+    user = nullptr; // Simply nullptr user
+}

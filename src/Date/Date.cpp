@@ -1,5 +1,22 @@
 #include "Date.h"
 
+#include <chrono>
+#include <time.h>
+
+Date::Date()
+{
+    auto now = std::chrono::system_clock::now();
+    time_t nowTime = std::chrono::system_clock::to_time_t(now);
+
+    tm *localTime = std::localtime(&nowTime); // No need to get utc time
+
+    this->day = localTime->tm_mday;
+    this->month = localTime->tm_mon + 1;
+    this->year = localTime->tm_year + 1900;
+
+    this->totalDays = CalculateTotalDays();
+}
+
 Date::Date(int day, int month, int year)
 {
     this->day = day;

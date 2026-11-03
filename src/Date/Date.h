@@ -6,7 +6,7 @@
 class Date
 {
 public:
-    Date() = delete; // TODO: Consider using this constructor for storing now
+    Date(); // Current time
     Date(int day, int month, int year);
     Date(const std::string &dd_mm_yyyy);
 

@@ -5,6 +5,8 @@
 
 #include "InteractionManager.h"
 
+#include "Date.h"
+
 /**
  *
  * Workflow of menu:
@@ -83,6 +85,17 @@ protected:
         std::getline(std::cin, input);
 
         return input;
+    }
+
+    template <>
+    Date GetInputFromUser(const std::string &label)
+    {
+        std::string input;
+
+        std::cout << label << " | (GG.AA.YYYY): ";
+        std::cin >> input;
+
+        return Date(input);
     }
 
 protected:

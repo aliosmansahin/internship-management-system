@@ -1,5 +1,7 @@
 #include "NewInternshipApplicationMenu.h"
 
+#include "Date.h"
+
 void NewInternshipApplicationMenu::OnInit()
 {
     auto mainGroup = interactionManager->MakeInteractionGroup("main");
@@ -39,14 +41,10 @@ void NewInternshipApplicationMenu::CreateApplication()
     bool saturdayWorkStatus = GetInputFromUser<bool>("Cumartesi Calisma Durumu");
 
     std::cout << "---- Staj Suresi ----" << std::endl;
-
-    /**
-     * TODO: Use Date class
-     *
-     *
-     */
+    Date internshipStart = GetInputFromUser<Date>("Staj Baslangic Tarihi");
+    Date internshipEnd = GetInputFromUser<Date>("Staj Bitis Tarihi");
 
     /*
-        Create IntenshipApplication class
+        TODO: Create IntenshipApplication class
     */
 }

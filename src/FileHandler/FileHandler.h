@@ -49,6 +49,8 @@ public:
 
     void MoveToNextLine();
 
+    bool IsLastReadLineEmpty() { return isLastLineEmpty; }
+
 private:
     // Helper functions
     void ReadLineAndFillBuffer();
@@ -81,5 +83,14 @@ private:
         After that, adds current deliminator from rule string,
         the current one is reached by writeRuleIndex.
         If the index reaches the end of rule string, writes endl into file.
+    */
+
+    bool isLastLineEmpty = false;
+    /*
+        Explanation for isLastLineEmpty:
+
+        If FileHandler class reads an empty line, when ReadNext is called,
+        this member will be switched as true.
+        Next call to ReadNext switches this member back: false.
     */
 };

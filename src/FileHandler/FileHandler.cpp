@@ -53,9 +53,17 @@ void FileHandler::MoveToNextLine()
 
 void FileHandler::ReadLineAndFillBuffer()
 {
+    isLastLineEmpty = false;
+
     std::string line;
     if (!std::getline(file, line))
         return;
+
+    if (line.empty())
+    {
+        isLastLineEmpty = true;
+        return;
+    }
 
     if (rule.empty())
         return readBuffer.push(line);

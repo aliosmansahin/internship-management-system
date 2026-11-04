@@ -28,6 +28,8 @@ void NewInternshipApplicationMenu::CreateApplication()
     std::string email = GetInputFromUser<std::string>("E-Posta Adresi");
     std::string website = GetInputFromUser<std::string>("Web Adresi");
 
+    std::cout << std::endl;
+
     std::cout << "---- Yetkili Bilgileri ----" << std::endl;
 
     std::string authorizedPersonFullname = GetInputFromUser<std::string>("Yetkili Kisi Adi ve Soyadi");
@@ -35,10 +37,14 @@ void NewInternshipApplicationMenu::CreateApplication()
     std::string authorizedPersonEmail = GetInputFromUser<std::string>("Yetkili Kisi E-Posta Adresi");
     std::string authorizedPersonTitle = GetInputFromUser<std::string>("Yetkili Kisi Unvani");
 
+    std::cout << std::endl;
+
     std::cout << "---- Calisma Kosullari ---- " << std::endl;
 
     bool rdActivityStatus = GetInputFromUser<bool>("AR-GE Faaliyet Durumu");
     bool saturdayWorkStatus = GetInputFromUser<bool>("Cumartesi Calisma Durumu");
+
+    std::cout << std::endl;
 
     std::cout << "---- Staj Suresi ----" << std::endl;
     Date internshipStart = GetInputFromUser<Date>("Staj Baslangic Tarihi");

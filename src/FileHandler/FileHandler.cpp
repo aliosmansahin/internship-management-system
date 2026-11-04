@@ -160,6 +160,8 @@ std::string FileHandler::GetFrontFromQueue<std::string>()
 template int FileHandler::ReadNext<int>();
 template double FileHandler::ReadNext<double>();
 template std::string FileHandler::ReadNext<std::string>();
+template bool FileHandler::ReadNext<bool>();
+template unsigned long long FileHandler::ReadNext<unsigned long long>();
 
 template int FileHandler::GetFrontFromQueue<int>();
 template double FileHandler::GetFrontFromQueue<double>();

@@ -1,0 +1,73 @@
+#pragma once
+
+#include <string>
+
+#include "Date.h"
+
+enum class InternshipApplicationStatus
+{
+    PENDING,
+    RETURNED,
+    APPROVED,
+};
+
+class InternshipApplication
+{
+public:
+    InternshipApplication() = delete;
+    InternshipApplication(
+        const std::string &firmName,
+        const std::string &firmAddress,
+        const std::string &serviceField,
+        unsigned long long phoneNumber,
+        const std::string &email,
+        const std::string &website,
+        const std::string &authorizedPersonFullname,
+        const std::string &authorizedPersonDuty,
+        const std::string &authorizedPersonEmail,
+        const std::string &authorizedPersonTitle,
+        bool rdActivityStatus,
+        bool saturdayWorkStatus,
+        const Date &internshipStart,
+        const Date &internshipEnd);
+
+    InternshipApplication(
+        const InternshipApplicationStatus status,
+        const std::string &firmName,
+        const std::string &firmAddress,
+        const std::string &serviceField,
+        unsigned long long phoneNumber,
+        const std::string &email,
+        const std::string &website,
+        const std::string &authorizedPersonFullname,
+        const std::string &authorizedPersonDuty,
+        const std::string &authorizedPersonEmail,
+        const std::string &authorizedPersonTitle,
+        bool rdActivityStatus,
+        bool saturdayWorkStatus,
+        const Date &internshipStart,
+        const Date &internshipEnd);
+
+private:
+    /* Managed by internship manager */
+    unsigned long long id;
+    InternshipApplicationStatus status;
+
+    /* Got from the student */
+    std::string firmName;
+    std::string firmAddress;
+    std::string serviceField;
+    unsigned long long phoneNumber;
+    std::string email;
+    std::string website;
+
+    std::string authorizedPersonFullname;
+    std::string authorizedPersonDuty;
+    std::string authorizedPersonEmail;
+    std::string authorizedPersonTitle;
+
+    bool rdActivityStatus;
+    bool saturdayWorkStatus;
+    Date internshipStart;
+    Date internshipEnd;
+};

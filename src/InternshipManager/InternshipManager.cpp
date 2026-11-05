@@ -3,8 +3,6 @@
 #include "FileHandler.h"
 #include "Date.h"
 
-#include <iostream>
-
 InternshipManager::InternshipManager()
 {
     /*

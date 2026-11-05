@@ -20,6 +20,7 @@ class InternshipApplication
 public:
     InternshipApplication() = delete;
     InternshipApplication(
+        int studentId,
         const std::string &firmName,
         const std::string &firmAddress,
         const std::string &serviceField,
@@ -32,11 +33,16 @@ public:
         const std::string &authorizedPersonTitle,
         bool rdActivityStatus,
         bool saturdayWorkStatus,
+        const Date &applicationDate,
         const Date &internshipStart,
-        const Date &internshipEnd);
+        const Date &internshipEnd,
+        int requestedDays,
+        int calculatedWorkDays,
+        const std::string &rejectionReason);
 
     InternshipApplication(
         const InternshipApplicationStatus status,
+        int studentId,
         const std::string &firmName,
         const std::string &firmAddress,
         const std::string &serviceField,
@@ -49,8 +55,12 @@ public:
         const std::string &authorizedPersonTitle,
         bool rdActivityStatus,
         bool saturdayWorkStatus,
+        const Date &applicationDate,
         const Date &internshipStart,
-        const Date &internshipEnd);
+        const Date &internshipEnd,
+        int requestedDays,
+        int calculatedWorkDays,
+        const std::string &rejectionReason);
 
     InternshipApplication(FileHandler &handler);
 

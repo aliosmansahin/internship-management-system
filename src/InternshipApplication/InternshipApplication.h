@@ -3,6 +3,7 @@
 #include <string>
 
 #include "Date.h"
+#include "FileHandler.h"
 
 enum class InternshipApplicationStatus
 {
@@ -47,6 +48,11 @@ public:
         bool saturdayWorkStatus,
         const Date &internshipStart,
         const Date &internshipEnd);
+
+    InternshipApplication(FileHandler &handler);
+
+public:
+    unsigned long long GetApplicationId() { return id; }
 
 private:
     /* Managed by internship manager */

@@ -13,6 +13,7 @@ include_directories(
     src/Menu/CommissionMemberLogin
     src/Menu/StudentPanel
     src/Menu/NewInternshipApplicationMenu
+    src/Menu/MyApplicationsMenu
     src/MenuManager
     src/Interaction
     src/FileHandler

@@ -10,7 +10,9 @@ void StudentPanel::OnInit()
     mainGroup->AddInteraction("Yeni Staj Basvurusu", [&]()
                               { MenuManager::GetInstance().NavigateMenu<NewInternshipApplicationMenu>(); });
 
-    mainGroup->AddInteraction("Basvurularimi Goruntule", []() {});
+    mainGroup->AddInteraction("Basvurularimi Goruntule", [&]()
+                              { MenuManager::GetInstance().NavigateMenu<MyApplicationsMenu>(); });
+
     mainGroup->AddInteraction("Iade Edilen Basvuruyu Goruntule", []() {});
     mainGroup->AddInteraction("Staj Sonlandirma Islemi", []() {});
     mainGroup->AddInteraction("Staj Sonucumu Goruntule", []() {});

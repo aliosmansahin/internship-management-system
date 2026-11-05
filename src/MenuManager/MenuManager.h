@@ -9,6 +9,7 @@
 #include "CommissionMemberLogin.h"
 #include "StudentPanel.h"
 #include "NewInternshipApplicationMenu.h"
+#include "MyApplicationsMenu.h"
 
 enum class NavigateRequestMode
 {

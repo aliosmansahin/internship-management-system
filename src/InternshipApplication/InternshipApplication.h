@@ -7,9 +7,12 @@
 
 enum class InternshipApplicationStatus
 {
-    PENDING,
-    RETURNED,
-    APPROVED,
+    APPLICATION_PENDING,
+    APPLICATION_RETURNED,
+    APPLICATION_APPROVED,
+    ENDING_PENDING,
+    ENDING_RETURNED,
+    REVIEWED
 };
 
 class InternshipApplication
@@ -58,6 +61,7 @@ private:
     /* Managed by internship manager */
     unsigned long long id;
     InternshipApplicationStatus status;
+    int studentId;
 
     /* Got from the student */
     std::string firmName;
@@ -74,6 +78,10 @@ private:
 
     bool rdActivityStatus;
     bool saturdayWorkStatus;
+    Date applicationDate;
     Date internshipStart;
     Date internshipEnd;
+    int requestedDays;
+    int calculatedWorkDays;
+    std::string rejectionReason;
 };

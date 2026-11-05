@@ -3,6 +3,8 @@
 #include "FileHandler.h"
 #include "Date.h"
 
+#include <iostream>
+
 InternshipManager::InternshipManager()
 {
     /*
@@ -29,16 +31,9 @@ void InternshipManager::LoadAllInternshipApplications()
     /* This sequence requires the input file guarantee, last line of file is empty line */
     while (!handler.IsEndOfFile())
     {
+        /* Create the internship application, after that, use all data until reaching empty line */
         auto internshipApplication = std::make_unique<InternshipApplication>(handler);
 
-        if (handler.IsLastReadLineEmpty())
-        {
-            // End of the current application data
-
-            /* Create the internship application, after that, reset all data to new read */
-            internshipApplications.insert({internshipApplication->GetApplicationId(), std::move(internshipApplication)});
-
-            handler.MoveToNextLine();
-        }
+        internshipApplications.insert({internshipApplication->GetApplicationId(), std::move(internshipApplication)});
     }
 }

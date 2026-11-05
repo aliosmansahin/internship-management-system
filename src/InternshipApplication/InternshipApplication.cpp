@@ -1,5 +1,7 @@
 #include "InternshipApplication.h"
 
+#include <iostream>
+
 InternshipApplication::InternshipApplication(
     const std::string &firmName,
     const std::string &firmAddress,
@@ -66,16 +68,18 @@ InternshipApplication::InternshipApplication(
 
 InternshipApplication::InternshipApplication(FileHandler &handler)
 {
-    while (!handler.IsLastReadLineEmpty())
+    do
     {
         std::string key = handler.ReadNext<std::string>();
+
+        if (handler.IsLastReadLineEmpty())
+            break;
 
         /* key-value sequence */
         if (key == "basvuruNo")
             id = handler.ReadNext<unsigned long long>();
         else if (key == "ogrenciNo")
-        {
-        } // stduentId = handler.ReadNext<int>();
+            studentId = handler.ReadNext<int>();
         else if (key == "kurumAdi")
             firmName = handler.ReadNext<std::string>();
         else if (key == "kurumAdresi")
@@ -101,23 +105,35 @@ InternshipApplication::InternshipApplication(FileHandler &handler)
         else if (key == "cumartesiCalisma")
             saturdayWorkStatus = handler.ReadNext<bool>();
         else if (key == "basvuruTarihi")
-        {
-        } // applicationDate = {};
+            applicationDate = handler.ReadNext<Date>();
         else if (key == "baslangicTarihi")
-            internshipStart = {};
+            internshipStart = handler.ReadNext<Date>();
         else if (key == "bitisTarihi")
-            internshipEnd = {};
+            internshipEnd = handler.ReadNext<Date>();
         else if (key == "talepEdilenGun")
-        {
-        } // requestedDays = handler.ReadNext<int>();
+            requestedDays = handler.ReadNext<int>();
         else if (key == "hesaplananIsGunu")
-        {
-        } // calculatedWorkDays = handler.ReadNext<int>();
+            calculatedWorkDays = handler.ReadNext<int>();
         else if (key == "durum")
         {
-        } // status = handler.ReadNext<std::string>();
+            std::string statusStr = handler.ReadNext<std::string>();
+            if (statusStr == "BASVURU_BEKLIYOR")
+                status = InternshipApplicationStatus::APPLICATION_PENDING;
+            else if (statusStr == "BASVURU_IADE")
+                status = InternshipApplicationStatus::APPLICATION_RETURNED;
+            else if (statusStr == "BASVURU_ONAYLANDI")
+                status = InternshipApplicationStatus::APPLICATION_APPROVED;
+            else if (statusStr == "SONLANDIRMA_BEKLIYOR")
+                status = InternshipApplicationStatus::ENDING_PENDING;
+            else if (statusStr == "SONLANDIRMA_IADE")
+                status = InternshipApplicationStatus::ENDING_RETURNED;
+            else if (statusStr == "STAJ_DEGERLENDIRILDI")
+                status = InternshipApplicationStatus::REVIEWED;
+            else
+                throw std::invalid_argument("Geçersiz Başvuru Durumu");
+        }
         else if (key == "iadeGerekcesi")
-        {
-        } // rejectionReason = handler.ReadNext<std::string>();
-    }
+            rejectionReason = handler.ReadNext<std::string>();
+
+    } while (!handler.IsLastReadLineEmpty());
 }

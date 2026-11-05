@@ -2,12 +2,16 @@
 
 #include "Date.h"
 
+#include "InternshipManager.h"
+
 void NewInternshipApplicationMenu::OnInit()
 {
     auto mainGroup = interactionManager->MakeInteractionGroup("main");
 
     mainGroup->AddInteraction("Basvuru Olustur", [&]()
                               { CreateApplication(); });
+
+    auto doneGroup = interactionManager->MakeInteractionGroup("done");
 
     interactionManager->UseNextGroup("main");
 }
@@ -49,8 +53,28 @@ void NewInternshipApplicationMenu::CreateApplication()
     std::cout << "---- Staj Suresi ----" << std::endl;
     Date internshipStart = GetInputFromUser<Date>("Staj Baslangic Tarihi");
     Date internshipEnd = GetInputFromUser<Date>("Staj Bitis Tarihi");
+    int requestedDays = GetInputFromUser<int>("Talep Edilen Gun Sayisi");
 
-    /*
-        TODO: Create IntenshipApplication class
-    */
+    InternshipManager::GetInstance().CreateInternshipApplication(
+        firmName,
+        firmAddress,
+        serviceField,
+        phoneNumber,
+        email,
+        website,
+        authorizedPersonFullname,
+        authorizedPersonDuty,
+        authorizedPersonEmail,
+        authorizedPersonTitle,
+        rdActivityStatus,
+        saturdayWorkStatus,
+        internshipStart,
+        internshipEnd,
+        requestedDays);
+
+    std::cout << std::endl;
+
+    std::cout << "Basvuru olusturuldu" << std::endl;
+
+    interactionManager->UseNextGroup("done");
 }

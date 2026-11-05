@@ -25,7 +25,8 @@ public:
 
 public:
     User *GetLoggedInUser() { return user.get(); }
-    // TODO: Casting get
+    Student *GetLoggedInStudent() { return dynamic_cast<Student *>(GetLoggedInUser()); }
+    CommissionMember *GetLoggedInCommissionMember() { return dynamic_cast<CommissionMember *>(GetLoggedInUser()); }
 
 public:
     bool HasLoggedIn() { return loginStatus != LoginStatus::LOGGED_OUT; }

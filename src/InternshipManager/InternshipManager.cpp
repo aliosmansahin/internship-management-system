@@ -2,6 +2,59 @@
 
 #include "FileHandler.h"
 #include "Date.h"
+#include "SessionManager.h"
+
+void InternshipManager::CreateInternshipApplication(
+    const std::string &firmName,
+    const std::string &firmAddress,
+    const std::string &serviceField,
+    unsigned long long phoneNumber,
+    const std::string &email,
+    const std::string &website,
+    const std::string &authorizedPersonFullname,
+    const std::string &authorizedPersonDuty,
+    const std::string &authorizedPersonEmail,
+    const std::string &authorizedPersonTitle,
+    bool rdActivityStatus,
+    bool saturdayWorkStatus,
+    const Date &internshipStart,
+    const Date &internshipEnd,
+    int requestedDays)
+{
+    if (!SessionManager::GetInstance().HasLoggedInAsStudent())
+        return;
+
+    Student *student = SessionManager::GetInstance().GetLoggedInStudent();
+
+    if (!student)
+        return;
+
+    int studentId = student->GetStudentId();
+
+    Date applicationDate;
+
+    std::unique_ptr<InternshipApplication> newApplication(
+        new InternshipApplication(
+            studentId,
+            firmName,
+            firmAddress,
+            serviceField,
+            phoneNumber,
+            email,
+            website,
+            authorizedPersonFullname,
+            authorizedPersonDuty,
+            authorizedPersonEmail,
+            authorizedPersonTitle,
+            rdActivityStatus,
+            saturdayWorkStatus,
+            applicationDate,
+            internshipStart,
+            internshipEnd,
+            requestedDays));
+
+    internshipApplications.insert({newApplication->GetApplicationId(), std::move(newApplication)});
+}
 
 InternshipManager::InternshipManager()
 {
@@ -30,7 +83,7 @@ void InternshipManager::LoadAllInternshipApplications()
     while (!handler.IsEndOfFile())
     {
         /* Create the internship application, after that, use all data until reaching empty line */
-        auto internshipApplication = std::make_unique<InternshipApplication>(handler);
+        std::unique_ptr<InternshipApplication> internshipApplication(new InternshipApplication(handler));
 
         internshipApplications.insert({internshipApplication->GetApplicationId(), std::move(internshipApplication)});
     }

@@ -7,7 +7,7 @@ class User
 public:
     User() = delete;
     User(std::string firstName, std::string lastName);
-    ~User() = default;
+    virtual ~User() = default;
 
 protected:
     std::string firstName;

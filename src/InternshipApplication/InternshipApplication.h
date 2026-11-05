@@ -5,6 +5,8 @@
 #include "Date.h"
 #include "FileHandler.h"
 
+class InternshipManager; // Forward declaration to mark as friend
+
 enum class InternshipApplicationStatus
 {
     APPLICATION_PENDING,
@@ -66,6 +68,8 @@ public:
 
 public:
     unsigned long long GetApplicationId() { return id; }
+
+    friend class InternshipManager;
 
 private:
     /* Managed by internship manager */

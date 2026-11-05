@@ -56,6 +56,33 @@ void InternshipManager::CreateInternshipApplication(
     internshipApplications.insert({newApplication->GetApplicationId(), std::move(newApplication)});
 }
 
+std::vector<InternshipApplicationListData> InternshipManager::GetInternshipApplicationsForListing()
+{
+    /* Get current student to take applications of */
+    if (!SessionManager::GetInstance().HasLoggedInAsStudent())
+        return {};
+
+    Student *student = SessionManager::GetInstance().GetLoggedInStudent();
+
+    if (!student)
+        return {};
+
+    int studentId = student->GetStudentId();
+
+    /* A minimal data of internship applications for listing */
+    std::vector<InternshipApplicationListData> data;
+
+    for (const auto &[id, application] : internshipApplications)
+    {
+        if (application->studentId != studentId)
+            continue;
+
+        data.push_back({application->firmName, id});
+    }
+
+    return data;
+}
+
 InternshipManager::InternshipManager()
 {
     /*

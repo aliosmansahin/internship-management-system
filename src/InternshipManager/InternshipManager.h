@@ -4,6 +4,12 @@
 
 #include "InternshipApplication.h"
 
+struct InternshipApplicationListData
+{
+    std::string title;
+    unsigned long long id;
+};
+
 class InternshipManager
 {
 public:
@@ -30,6 +36,8 @@ public:
         const Date &internshipStart,
         const Date &internshipEnd,
         int requestedDays);
+
+    std::vector<InternshipApplicationListData> GetInternshipApplicationsForListing();
 
 private:
     InternshipManager();

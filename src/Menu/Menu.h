@@ -7,6 +7,8 @@
 
 #include "Date.h"
 
+#include "Payload.h"
+
 /**
  *
  * Workflow of menu:
@@ -99,8 +101,14 @@ protected:
     }
 
 protected:
+    std::shared_ptr<Payload> GetPayload() const { return payload; }
+
+protected:
     InteractionManager *interactionManager;
 
 private:
     bool showsContent;
+
+private:
+    std::shared_ptr<Payload> payload;
 };

@@ -10,6 +10,9 @@
 #include "StudentPanel.h"
 #include "NewInternshipApplicationMenu.h"
 #include "MyApplicationsMenu.h"
+#include "ApplicationDetailsMenu.h"
+
+#include "HasPayload.h"
 
 enum class NavigateRequestMode
 {
@@ -28,10 +31,16 @@ public:
         return manager;
     }
 
-    template <typename T>
+    template <typename T, std::enable_if_t<std::is_base_of_v<HasPayload, T>, int> = 0>
+    void NavigateMenu(std::shared_ptr<Payload> payload);
+
+    template <typename T, std::enable_if_t<!std::is_base_of_v<HasPayload, T>, int> = 0>
     void NavigateMenu();
 
-    template <typename T>
+    template <typename T, std::enable_if_t<std::is_base_of_v<HasPayload, T>, int> = 0>
+    void NavigateReplacementMenu(std::shared_ptr<Payload> payload);
+
+    template <typename T, std::enable_if_t<!std::is_base_of_v<HasPayload, T>, int> = 0>
     void NavigateReplacementMenu();
 
     void BackMenu();

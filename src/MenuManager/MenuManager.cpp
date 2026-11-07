@@ -1,6 +1,18 @@
 #include "MenuManager.h"
 
-template <typename T>
+template <typename T, std::enable_if_t<std::is_base_of_v<HasPayload, T>, int>>
+void MenuManager::NavigateMenu(std::shared_ptr<Payload> payload)
+{
+    static_assert(std::is_base_of<Menu, T>::value, "T must be derived from Menu");
+
+    if (payload == nullptr)
+        throw std::invalid_argument("Payload must be given for this type of Menu");
+
+    nextMenu = std::make_shared<T>();
+    navigationMode = NavigateRequestMode::NORMAL;
+}
+
+template <typename T, std::enable_if_t<!std::is_base_of_v<HasPayload, T>, int>>
 void MenuManager::NavigateMenu()
 {
     static_assert(std::is_base_of<Menu, T>::value, "T must be derived from Menu");
@@ -9,7 +21,19 @@ void MenuManager::NavigateMenu()
     navigationMode = NavigateRequestMode::NORMAL;
 }
 
-template <typename T>
+template <typename T, std::enable_if_t<std::is_base_of_v<HasPayload, T>, int>>
+void MenuManager::NavigateReplacementMenu(std::shared_ptr<Payload> payload)
+{
+    static_assert(std::is_base_of<Menu, T>::value, "T must be derived from Menu");
+
+    if (payload == nullptr)
+        throw std::invalid_argument("Payload must be given for this type of Menu");
+
+    nextMenu = std::make_shared<T>();
+    navigationMode = NavigateRequestMode::REPLACEMENT;
+}
+
+template <typename T, std::enable_if_t<!std::is_base_of_v<HasPayload, T>, int>>
 void MenuManager::NavigateReplacementMenu()
 {
     static_assert(std::is_base_of<Menu, T>::value, "T must be derived from Menu");
@@ -96,6 +120,7 @@ template void MenuManager::NavigateMenu<StudentLogin>();
 template void MenuManager::NavigateMenu<CommissionMemberLogin>();
 template void MenuManager::NavigateMenu<NewInternshipApplicationMenu>();
 template void MenuManager::NavigateMenu<MyApplicationsMenu>();
+template void MenuManager::NavigateMenu<ApplicationDetailsMenu>(std::shared_ptr<Payload> payload);
 
 template void MenuManager::NavigateReplacementMenu<StudentPanel>();
 template void MenuManager::NavigateReplacementMenu<HomeMenu>();

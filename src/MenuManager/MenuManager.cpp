@@ -1,6 +1,6 @@
 #include "MenuManager.h"
 
-template <typename T, std::enable_if_t<std::is_base_of_v<HasPayload, T>, int>>
+template <typename T, std::enable_if_t<std::is_base_of_v<IHasPayload, T>, int>>
 void MenuManager::NavigateMenu(std::shared_ptr<Payload> payload)
 {
     static_assert(std::is_base_of<Menu, T>::value, "T must be derived from Menu");
@@ -9,11 +9,11 @@ void MenuManager::NavigateMenu(std::shared_ptr<Payload> payload)
         throw std::invalid_argument("Payload must be given for this type of Menu");
 
     nextMenu = std::make_shared<T>();
-    dynamic_cast<HasPayload *>(nextMenu.get())->SetPayload(payload);
+    dynamic_cast<IHasPayload *>(nextMenu.get())->SetPayload(payload);
     navigationMode = NavigateRequestMode::NORMAL;
 }
 
-template <typename T, std::enable_if_t<!std::is_base_of_v<HasPayload, T>, int>>
+template <typename T, std::enable_if_t<!std::is_base_of_v<IHasPayload, T>, int>>
 void MenuManager::NavigateMenu()
 {
     static_assert(std::is_base_of<Menu, T>::value, "T must be derived from Menu");
@@ -22,7 +22,7 @@ void MenuManager::NavigateMenu()
     navigationMode = NavigateRequestMode::NORMAL;
 }
 
-template <typename T, std::enable_if_t<std::is_base_of_v<HasPayload, T>, int>>
+template <typename T, std::enable_if_t<std::is_base_of_v<IHasPayload, T>, int>>
 void MenuManager::NavigateReplacementMenu(std::shared_ptr<Payload> payload)
 {
     static_assert(std::is_base_of<Menu, T>::value, "T must be derived from Menu");
@@ -31,11 +31,11 @@ void MenuManager::NavigateReplacementMenu(std::shared_ptr<Payload> payload)
         throw std::invalid_argument("Payload must be given for this type of Menu");
 
     nextMenu = std::make_shared<T>();
-    dynamic_cast<HasPayload *>(nextMenu.get())->SetPayload(payload);
+    dynamic_cast<IHasPayload *>(nextMenu.get())->SetPayload(payload);
     navigationMode = NavigateRequestMode::REPLACEMENT;
 }
 
-template <typename T, std::enable_if_t<!std::is_base_of_v<HasPayload, T>, int>>
+template <typename T, std::enable_if_t<!std::is_base_of_v<IHasPayload, T>, int>>
 void MenuManager::NavigateReplacementMenu()
 {
     static_assert(std::is_base_of<Menu, T>::value, "T must be derived from Menu");

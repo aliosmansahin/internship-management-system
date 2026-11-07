@@ -3,7 +3,9 @@
 #include "Menu.h"
 #include "HasPayload.h"
 
-class ApplicationDetailsMenu : public Menu, public HasPayload
+#include "InternshipApplicationDetailsPayload.h"
+
+class ApplicationDetailsMenu : public Menu, public HasPayload<InternshipApplicationDetailsPayload>
 {
 public:
     ApplicationDetailsMenu() : Menu() {}

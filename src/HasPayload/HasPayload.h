@@ -1,24 +1,22 @@
 #pragma once
 
+#include "IHasPayload.h"
+
 class MenuManager;
 
-class HasPayload
+template <typename PayloadType>
+class HasPayload : public IHasPayload
 {
-public:
-    virtual ~HasPayload() = default;
-
-    friend class MenuManager;
-
 private:
-    void SetPayload(std::shared_ptr<Payload> payload)
+    void SetPayload(std::shared_ptr<Payload> payload) override final
     {
         this->payload = payload;
     }
 
 protected:
-    std::shared_ptr<Payload> GetPayload() const
+    std::shared_ptr<PayloadType> GetPayload() const
     {
-        return payload;
+        return std::static_pointer_cast<PayloadType>(payload);
     }
 
 private:

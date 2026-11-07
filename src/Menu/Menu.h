@@ -51,6 +51,8 @@ protected:
     virtual void OnShowTitle() = 0;
     virtual void OnShowContent() {};
 
+    void EnableContentSection() { showsContent = true; }
+
 protected:
     /* Utils for menus */
     template <typename T>

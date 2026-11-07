@@ -39,6 +39,8 @@ public:
 
     std::vector<InternshipApplicationListData> GetInternshipApplicationsForListing();
 
+    InternshipApplication *GetInternshipApplicationFromId(unsigned long long appId) const;
+
 private:
     InternshipManager();
     ~InternshipManager();

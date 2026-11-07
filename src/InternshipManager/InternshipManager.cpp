@@ -83,7 +83,7 @@ std::vector<InternshipApplicationListData> InternshipManager::GetInternshipAppli
     return data;
 }
 
-InternshipApplication *InternshipManager::GetInternshipApplicationFromId(unsigned long long appId) const
+const InternshipApplication *InternshipManager::GetInternshipApplicationFromId(unsigned long long appId) const
 {
     auto iter = internshipApplications.find(appId);
 

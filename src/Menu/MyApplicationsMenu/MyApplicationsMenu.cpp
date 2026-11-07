@@ -1,6 +1,7 @@
 #include "MyApplicationsMenu.h"
 
 #include "InternshipManager.h"
+#include "MenuManager.h"
 
 void MyApplicationsMenu::OnInit()
 {
@@ -11,7 +12,9 @@ void MyApplicationsMenu::OnInit()
     for (const auto &application : applications)
     {
         applicationsGroup->AddInteraction(application.title,
-                                          [application]() { /* Redirect to application data page */ });
+                                          [application]()
+                                          { MenuManager::GetInstance()
+                                                .NavigateMenu<ApplicationDetailsMenu>(std::make_shared<InternshipApplicationDetailsPayload>(application.id)); });
     }
 
     interactionManager->UseNextGroup("applications");

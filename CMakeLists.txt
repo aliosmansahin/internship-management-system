@@ -14,6 +14,7 @@ include_directories(
     src/Menu/StudentPanel
     src/Menu/NewInternshipApplicationMenu
     src/Menu/MyApplicationsMenu
+    src/Payload
     src/MenuManager
     src/Interaction
     src/FileHandler

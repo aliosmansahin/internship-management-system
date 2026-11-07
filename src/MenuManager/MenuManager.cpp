@@ -9,6 +9,7 @@ void MenuManager::NavigateMenu(std::shared_ptr<Payload> payload)
         throw std::invalid_argument("Payload must be given for this type of Menu");
 
     nextMenu = std::make_shared<T>();
+    dynamic_cast<HasPayload *>(nextMenu.get())->SetPayload(payload);
     navigationMode = NavigateRequestMode::NORMAL;
 }
 
@@ -30,6 +31,7 @@ void MenuManager::NavigateReplacementMenu(std::shared_ptr<Payload> payload)
         throw std::invalid_argument("Payload must be given for this type of Menu");
 
     nextMenu = std::make_shared<T>();
+    dynamic_cast<HasPayload *>(nextMenu.get())->SetPayload(payload);
     navigationMode = NavigateRequestMode::REPLACEMENT;
 }
 

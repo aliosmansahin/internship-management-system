@@ -101,14 +101,8 @@ protected:
     }
 
 protected:
-    std::shared_ptr<Payload> GetPayload() const { return payload; }
-
-protected:
     InteractionManager *interactionManager;
 
 private:
     bool showsContent;
-
-private:
-    std::shared_ptr<Payload> payload;
 };

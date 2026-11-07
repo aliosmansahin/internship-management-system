@@ -18,5 +18,5 @@ public:
     void OnShowContent() override;
 
 private:
-    InternshipApplication *application; // nullptr status will be used to show error message
+    const InternshipApplication *application; // nullptr status will be used to show error message
 };

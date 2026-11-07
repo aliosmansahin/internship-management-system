@@ -2,7 +2,7 @@
 
 #include "FileHandler.h"
 
-User *SessionManager::LoginAsStudent(int studentNumber)
+const User *SessionManager::LoginAsStudent(int studentNumber)
 {
     FileHandler handler("ogrenciler.txt", ";;;;", FileHandlerMode::READ);
 
@@ -39,7 +39,7 @@ User *SessionManager::LoginAsStudent(int studentNumber)
     return nullptr;
 }
 
-User *SessionManager::LoginAsCommissionMember(const std::string &userName, const std::string &password)
+const User *SessionManager::LoginAsCommissionMember(const std::string &userName, const std::string &password)
 {
     FileHandler handler("komisyon.txt", ";;;", FileHandlerMode::READ);
 

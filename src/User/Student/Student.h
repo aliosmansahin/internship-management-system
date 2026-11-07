@@ -10,7 +10,7 @@ public:
     ~Student() = default;
 
 public:
-    int GetStudentId() { return studentId; }
+    int GetStudentId() const { return studentId; }
 
 private:
     std::string major;

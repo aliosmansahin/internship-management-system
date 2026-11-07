@@ -24,7 +24,7 @@ void InternshipManager::CreateInternshipApplication(
     if (!SessionManager::GetInstance().HasLoggedInAsStudent())
         return;
 
-    Student *student = SessionManager::GetInstance().GetLoggedInStudent();
+    const Student *student = SessionManager::GetInstance().GetLoggedInStudent();
 
     if (!student)
         return;
@@ -62,7 +62,7 @@ std::vector<InternshipApplicationListData> InternshipManager::GetInternshipAppli
     if (!SessionManager::GetInstance().HasLoggedInAsStudent())
         return {};
 
-    Student *student = SessionManager::GetInstance().GetLoggedInStudent();
+    const Student *student = SessionManager::GetInstance().GetLoggedInStudent();
 
     if (!student)
         return {};

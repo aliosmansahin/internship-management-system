@@ -24,18 +24,18 @@ public:
     }
 
 public:
-    User *GetLoggedInUser() { return user.get(); }
-    Student *GetLoggedInStudent() { return dynamic_cast<Student *>(GetLoggedInUser()); }
-    CommissionMember *GetLoggedInCommissionMember() { return dynamic_cast<CommissionMember *>(GetLoggedInUser()); }
+    const User *GetLoggedInUser() const { return user.get(); }
+    const Student *GetLoggedInStudent() const { return dynamic_cast<const Student *>(GetLoggedInUser()); }
+    const CommissionMember *GetLoggedInCommissionMember() const { return dynamic_cast<const CommissionMember *>(GetLoggedInUser()); }
 
 public:
-    bool HasLoggedIn() { return loginStatus != LoginStatus::LOGGED_OUT; }
-    bool HasLoggedInAsStudent() { return loginStatus == LoginStatus::STUDENT; }
-    bool HasLoggedInAsCommissionMember() { return loginStatus == LoginStatus::COMMISSION_MEMBER; }
+    bool HasLoggedIn() const { return loginStatus != LoginStatus::LOGGED_OUT; }
+    bool HasLoggedInAsStudent() const { return loginStatus == LoginStatus::STUDENT; }
+    bool HasLoggedInAsCommissionMember() const { return loginStatus == LoginStatus::COMMISSION_MEMBER; }
 
 public:
-    User *LoginAsStudent(int studentNumber);
-    User *LoginAsCommissionMember(const std::string &userName, const std::string &password);
+    const User *LoginAsStudent(int studentNumber);
+    const User *LoginAsCommissionMember(const std::string &userName, const std::string &password);
     void SignOut();
 
 private:

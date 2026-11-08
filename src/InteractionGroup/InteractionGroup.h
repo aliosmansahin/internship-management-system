@@ -11,15 +11,15 @@ public:
     ~InteractionGroup() = default;
 
 public:
-    void AddInteraction(const std::string &text, const std::function<void()> callback);
+    void AddInteraction(const std::string& text, const std::function<void()> callback);
     void Reset(); // Clears and pushes back - exit interactions
 
 public:
     void Interact();
-    void ShowInteractions();
+    void ShowInteractions() const;
 
 public:
-    bool HasInteractions() { return !interactions.empty(); }
+    bool HasInteractions() const { return !interactions.empty(); }
 
 private:
     std::vector<std::shared_ptr<Interaction>> interactions;

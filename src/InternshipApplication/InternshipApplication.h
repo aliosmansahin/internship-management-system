@@ -78,7 +78,7 @@ private:
     }
 
 public:
-    unsigned long long GetApplicationId() { return id; }
+    unsigned long long GetApplicationId() const { return id; }
 
     friend class InternshipManager;
 

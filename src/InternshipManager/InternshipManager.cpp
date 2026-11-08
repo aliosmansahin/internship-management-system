@@ -56,7 +56,7 @@ void InternshipManager::CreateInternshipApplication(
     internshipApplications.insert({newApplication->GetApplicationId(), std::move(newApplication)});
 }
 
-std::vector<InternshipApplicationListData> InternshipManager::GetInternshipApplicationsForListing()
+std::vector<InternshipApplicationListData> InternshipManager::GetInternshipApplicationsForListing() const
 {
     /* Get current student to take applications of */
     if (!SessionManager::GetInstance().HasLoggedInAsStudent())

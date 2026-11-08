@@ -25,7 +25,7 @@ void InteractionGroup::Interact()
     }
 }
 
-void InteractionGroup::ShowInteractions()
+void InteractionGroup::ShowInteractions() const
 {
     for (int i = 1; i < interactions.size(); ++i)
     {

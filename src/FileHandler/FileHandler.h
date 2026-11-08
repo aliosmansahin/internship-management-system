@@ -38,8 +38,8 @@ public:
 public:
     bool IsModeReading() const { return mode == FileHandlerMode::READ; }
     bool IsModeWriting() const { return mode == FileHandlerMode::WRITE; }
-    bool IsOpen() { return file.is_open(); }
-    bool IsEndOfFile() { return file.eof(); }
+    bool IsOpen() const { return file.is_open(); }
+    bool IsEndOfFile() const { return file.eof(); }
 
 public:
     template <typename T> // T is reading type
@@ -50,7 +50,7 @@ public:
 
     void MoveToNextLine();
 
-    bool IsLastReadLineEmpty() { return line.empty() || line == "\n"; }
+    bool IsLastReadLineEmpty() const { return line.empty() || line == "\n"; }
 
 private:
     // Helper functions

@@ -11,7 +11,7 @@ void Interaction::Execute()
 	callback();
 }
 
-void Interaction::Show()
+void Interaction::Show() const
 {
 	std::cout << text << std::endl;
 }

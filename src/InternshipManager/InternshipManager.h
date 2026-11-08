@@ -35,8 +35,8 @@ public:
         const Date &internshipEnd,
         int requestedDays);
 
-    std::vector<InternshipApplicationListData> GetInternshipApplicationsForListing();
-
+    std::vector<InternshipApplicationListData> GetInternshipApplicationsForListing() const;
+    
     std::optional<InternshipApplicationData> GetInternshipApplicationFromId(unsigned long long appId) const;
 
 private:

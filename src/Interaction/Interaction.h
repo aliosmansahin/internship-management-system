@@ -12,7 +12,7 @@ public:
 
 public:
 	void Execute();
-	void Show();
+	void Show() const;
 
 private:
 	std::string text;

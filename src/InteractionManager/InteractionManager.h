@@ -25,7 +25,7 @@ public:
 	}
 
 public:
-	bool HasRequestedGroup() { return !requestedGroup.empty(); }
+	bool HasRequestedGroup() const { return !requestedGroup.empty(); }
 
 private:
 	std::unordered_map<std::string, std::shared_ptr<InteractionGroup>> interactionGroups;

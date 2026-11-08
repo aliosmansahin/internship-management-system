@@ -46,8 +46,8 @@ public:
     void BackMenu();
 
 public:
-    bool IsRequested() { return navigationMode != NavigateRequestMode::NOTHING; }
-    bool HasPreviousMenu() { return menuStack.size() > 1; }
+    bool IsRequested() const { return navigationMode != NavigateRequestMode::NOTHING; }
+    bool HasPreviousMenu() const { return menuStack.size() > 1; }
 
 public:
     void DoRequestedNavigation();

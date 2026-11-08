@@ -23,6 +23,9 @@ public:
         return manager;
     }
 
+    SessionManager(const SessionManager&) = delete;
+    SessionManager& operator=(const SessionManager&) = delete;
+
 public:
     const User *GetLoggedInUser() const { return user.get(); }
     const Student *GetLoggedInStudent() const { return dynamic_cast<const Student *>(GetLoggedInUser()); }
@@ -39,6 +42,10 @@ public:
     void SignOut();
 
 private:
+    SessionManager() : user(nullptr), loginStatus(LoginStatus::LOGGED_OUT) {}
+    ~SessionManager() = default;
+
+private:
     std::unique_ptr<User> user;
-    LoginStatus loginStatus = LoginStatus::LOGGED_OUT;
+    LoginStatus loginStatus;
 };

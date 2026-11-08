@@ -16,7 +16,7 @@ void StudentPanel::OnInit()
     mainGroup->AddInteraction("Iade Edilen Basvuruyu Goruntule", []() {});
     mainGroup->AddInteraction("Staj Sonlandirma Islemi", []() {});
     mainGroup->AddInteraction("Staj Sonucumu Goruntule", []() {});
-    mainGroup->AddInteraction("Hesaptan Çık", [&]()
+    mainGroup->AddInteraction("Hesaptan Cik", [&]()
                               { Logout(); });
 
     interactionManager->UseNextGroup("main");

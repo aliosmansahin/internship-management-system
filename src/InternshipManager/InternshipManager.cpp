@@ -35,6 +35,7 @@ std::optional<InternshipApplicationData> InternshipManager::CreateInternshipAppl
 
     std::unique_ptr<InternshipApplication> newApplication(
         new InternshipApplication(
+            GenerateUniqueApplicationId(),
             studentId,
             firmName,
             firmAddress,
@@ -142,4 +143,14 @@ void InternshipManager::LoadAllInternshipApplications()
 
         internshipApplications.insert({internshipApplication->GetApplicationId(), std::move(internshipApplication)});
     }
+}
+
+unsigned long long InternshipManager::GenerateUniqueApplicationId() const
+{
+    unsigned long long currentTest = 1001;
+
+    while(internshipApplications.find(currentTest) != internshipApplications.end())
+        currentTest++;
+
+    return currentTest;
 }

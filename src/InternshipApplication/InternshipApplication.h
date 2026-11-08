@@ -24,6 +24,7 @@ class InternshipApplication
 private:
     InternshipApplication() = delete;
     InternshipApplication(
+        unsigned long long id,
         int studentId,
         const std::string &firmName,
         const std::string &firmAddress,

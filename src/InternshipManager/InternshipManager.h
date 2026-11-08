@@ -48,6 +48,7 @@ private:
 
 private:
     void LoadAllInternshipApplications();
+    unsigned long long GenerateUniqueApplicationId() const;
 
 private:
     std::unordered_map<unsigned long long, std::unique_ptr<InternshipApplication>> internshipApplications;

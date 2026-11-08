@@ -1,6 +1,7 @@
 #include "InternshipApplication.h"
 
 InternshipApplication::InternshipApplication(
+    unsigned long long id,
     int studentId,
     const std::string &firmName,
     const std::string &firmAddress,
@@ -17,7 +18,8 @@ InternshipApplication::InternshipApplication(
     const Date &applicationDate,
     const Date &internshipStart,
     const Date &internshipEnd,
-    int requestedDays) : status(InternshipApplicationStatus::APPLICATION_PENDING),
+    int requestedDays) : id(id),
+                         status(InternshipApplicationStatus::APPLICATION_PENDING),
                          studentId(studentId),
                          firmName(firmName),
                          firmAddress(firmAddress),

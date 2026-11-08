@@ -14,6 +14,10 @@ void ApplicationDetailsMenu::OnInit()
 
     succeedToGetApplication = application.has_value();
 
+    auto mainGroup = interactionManager->MakeInteractionGroup("main");
+
+    // TODO: Show different interactions depends on the status of the application
+
     if (succeedToGetApplication)
     {
         data = application.value();
@@ -21,6 +25,8 @@ void ApplicationDetailsMenu::OnInit()
     else
     {
     }
+
+    interactionManager->UseNextGroup("main");
 }
 
 void ApplicationDetailsMenu::OnShowTitle()

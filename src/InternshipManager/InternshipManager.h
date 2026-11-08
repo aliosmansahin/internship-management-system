@@ -17,6 +17,9 @@ public:
         return manager;
     }
 
+    InternshipManager(const InternshipManager&) = delete;
+    InternshipManager& operator=(const InternshipManager&) = delete;
+
 public:
     void CreateInternshipApplication(
         const std::string &firmName,

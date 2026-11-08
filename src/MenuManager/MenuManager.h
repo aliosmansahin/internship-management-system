@@ -31,6 +31,9 @@ public:
         return manager;
     }
 
+    MenuManager() : nextMenu(nullptr), navigationMode(NavigateRequestMode::NOTHING) {}
+    ~MenuManager() = default;
+
     template <typename T, std::enable_if_t<std::is_base_of_v<IHasPayload, T>, int> = 0>
     void NavigateMenu(std::shared_ptr<Payload> payload);
 
@@ -56,5 +59,5 @@ private:
     std::stack<std::shared_ptr<Menu>> menuStack;
 
     std::shared_ptr<Menu> nextMenu;
-    NavigateRequestMode navigationMode = NavigateRequestMode::NOTHING;
+    NavigateRequestMode navigationMode;
 };

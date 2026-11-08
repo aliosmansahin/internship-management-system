@@ -16,6 +16,7 @@ void ApplicationDetailsMenu::OnInit()
 
     if (succeedToGetApplication)
     {
+        data = application.value();
     }
     else
     {
@@ -31,7 +32,67 @@ void ApplicationDetailsMenu::OnShowContent()
 {
     if (succeedToGetApplication)
     {
-        std::cout << "Basvuru bulundu!" << std::endl; // Show application data
+        std::cout << "--- GENEL BILGILER ---" << std::endl;
+        WriteField("Basvuru ID", data.id, labelWidth);
+        WriteField("Ogrenci ID", data.studentId, labelWidth);
+
+        std::cout << std::setw(labelWidth) << std::left << "Basvuru Durumu" << ": ";
+        switch (data.status)
+        {
+        case InternshipApplicationStatus::APPLICATION_PENDING:
+            std::cout << "BASVURU_BEKLIYOR";
+            break;
+        case InternshipApplicationStatus::APPLICATION_RETURNED:
+            std::cout << "BASVURU_IADE";
+            break;
+        case InternshipApplicationStatus::APPLICATION_APPROVED:
+            std::cout << "BASVURU_ONAYLANDI";
+            break;
+        case InternshipApplicationStatus::ENDING_PENDING:
+            std::cout << "SONLANDIRMA_BEKLIYOR";
+            break;
+        case InternshipApplicationStatus::ENDING_RETURNED:
+            std::cout << "SONLANDIRMA_IADE";
+            break;
+        case InternshipApplicationStatus::REVIEWED:
+            std::cout << "DEGERLENDIRILDI";
+            break;
+        default:
+            std::cout << "BILINMIYOR";
+            break;
+        }
+        std::cout << std::endl;
+        std::cout << "---------------------------------------------------------" << std::endl;
+
+        std::cout << "--- FIRMA BILGILERI ---" << std::endl;
+        WriteField("Firma Adi", data.firmName, labelWidth);
+        WriteField("Faaliyet Alani", data.serviceField, labelWidth);
+        WriteField("Adres", data.firmAddress, labelWidth);
+        WriteField("Web Sitesi", data.website, labelWidth);
+        WriteField("E-posta", data.email, labelWidth);
+        WriteField("Telefon", "0" + std::to_string(data.phoneNumber), labelWidth);
+        std::cout << "---------------------------------------------------------" << std::endl;
+
+        std::cout << "--- YETKILI KISI BILGILERI ---" << std::endl;
+        WriteField("Ad Soyad", data.authorizedPersonFullname, labelWidth);
+        WriteField("Unvani", data.authorizedPersonTitle, labelWidth);
+        WriteField("Gorevi", data.authorizedPersonDuty, labelWidth);
+        WriteField("E-posta", data.authorizedPersonEmail, labelWidth);
+        std::cout << "---------------------------------------------------------" << std::endl;
+
+        std::cout << "--- STAJ VE CALISMA DETAYLARI ---" << std::endl;
+        WriteField("Basvuru Tarihi", data.applicationDate.GetDateFormatted(), labelWidth);
+        WriteField("Baslangic Tarihi", data.internshipStart.GetDateFormatted(), labelWidth);
+        WriteField("Bitis Tarihi", data.internshipEnd.GetDateFormatted(), labelWidth);
+        WriteField("Talep Edilen Gun", data.requestedDays, labelWidth, " gun");
+        WriteField("Hesaplanan Gun", data.calculatedWorkDays, labelWidth, " gun");
+        WriteField("Ar-Ge Faaliyeti", (data.rdActivityStatus ? "Var" : "Yok"), labelWidth);
+        WriteField("Cumartesi Calisma", (data.saturdayWorkStatus ? "Var" : "Yok"), labelWidth);
+
+        if (data.status == InternshipApplicationStatus::APPLICATION_RETURNED && !data.rejectionReason.empty())
+        {
+            std::cout << "[!] RED SEBEBI : " << data.rejectionReason << std::endl;
+        }
     }
     else
     {

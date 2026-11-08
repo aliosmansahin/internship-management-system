@@ -1,14 +1,12 @@
 #pragma once
 
 #include <unordered_map>
+#include <optional>
 
 #include "InternshipApplication.h"
 
-struct InternshipApplicationListData
-{
-    std::string title;
-    unsigned long long id;
-};
+#include "InternshipApplicationListData.h"
+#include "InternshipApplicationData.h"
 
 class InternshipManager
 {
@@ -39,7 +37,7 @@ public:
 
     std::vector<InternshipApplicationListData> GetInternshipApplicationsForListing();
 
-    const InternshipApplication *GetInternshipApplicationFromId(unsigned long long appId) const;
+    std::optional<InternshipApplicationData> GetInternshipApplicationFromId(unsigned long long appId) const;
 
 private:
     InternshipManager();

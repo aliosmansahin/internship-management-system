@@ -8,11 +8,13 @@ void ApplicationDetailsMenu::OnInit()
 
     unsigned long long appId = payload->GetApplicationId();
 
-    application = InternshipManager::GetInstance().GetInternshipApplicationFromId(appId);
+    auto application = InternshipManager::GetInstance().GetInternshipApplicationFromId(appId);
 
     EnableContentSection();
 
-    if (application)
+    succeedToGetApplication = application.has_value();
+
+    if (succeedToGetApplication)
     {
     }
     else
@@ -27,7 +29,7 @@ void ApplicationDetailsMenu::OnShowTitle()
 
 void ApplicationDetailsMenu::OnShowContent()
 {
-    if (application)
+    if (succeedToGetApplication)
     {
         std::cout << "Basvuru bulundu!" << std::endl; // Show application data
     }

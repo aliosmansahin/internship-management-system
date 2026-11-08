@@ -5,6 +5,8 @@
 #include "Date.h"
 #include "FileHandler.h"
 
+#include "InternshipApplicationData.h"
+
 class InternshipManager; // Forward declaration to mark as friend
 
 enum class InternshipApplicationStatus
@@ -63,6 +65,17 @@ private:
     //     const std::string &rejectionReason);
 
     InternshipApplication(FileHandler &handler);
+
+private:
+    InternshipApplicationData GetData() const
+    {
+        return InternshipApplicationData{
+            id, status, studentId,
+            firmName, firmAddress, serviceField, phoneNumber, email, website,
+            authorizedPersonFullname, authorizedPersonDuty, authorizedPersonEmail, authorizedPersonTitle,
+            rdActivityStatus, saturdayWorkStatus, applicationDate, internshipStart, internshipEnd,
+            requestedDays, calculatedWorkDays, rejectionReason};
+    }
 
 public:
     unsigned long long GetApplicationId() { return id; }

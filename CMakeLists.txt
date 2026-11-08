@@ -30,6 +30,7 @@ include_directories(
     src/Date
     src/InternshipApplication
     src/InternshipManager
+    src/InternshipManager/DTO
 )
 
 file(GLOB_RECURSE SOURCES 

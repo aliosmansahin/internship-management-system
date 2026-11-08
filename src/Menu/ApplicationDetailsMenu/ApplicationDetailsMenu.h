@@ -4,13 +4,12 @@
 #include "HasPayload.h"
 
 #include "InternshipApplicationDetailsPayload.h"
-
-class InternshipApplication; // Forward declaration
+#include "InternshipApplicationData.h"
 
 class ApplicationDetailsMenu : public Menu, public HasPayload<InternshipApplicationDetailsPayload>
 {
 public:
-    ApplicationDetailsMenu() : Menu(), application(nullptr) {}
+    ApplicationDetailsMenu() : Menu(), succeedToGetApplication(false) {}
 
 public:
     void OnInit() override;
@@ -18,5 +17,6 @@ public:
     void OnShowContent() override;
 
 private:
-    const InternshipApplication *application; // nullptr status will be used to show error message
+    InternshipApplicationData application;
+    bool succeedToGetApplication;
 };

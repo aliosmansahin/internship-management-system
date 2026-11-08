@@ -83,14 +83,14 @@ std::vector<InternshipApplicationListData> InternshipManager::GetInternshipAppli
     return data;
 }
 
-const InternshipApplication *InternshipManager::GetInternshipApplicationFromId(unsigned long long appId) const
+std::optional<InternshipApplicationData> InternshipManager::GetInternshipApplicationFromId(unsigned long long appId) const
 {
     auto iter = internshipApplications.find(appId);
 
     if (iter != internshipApplications.end())
-        return iter->second.get();
+        return iter->second->GetData();
 
-    return nullptr;
+    return std::nullopt;
 }
 
 InternshipManager::InternshipManager()

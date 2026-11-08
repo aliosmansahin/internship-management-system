@@ -4,7 +4,7 @@
 #include "Date.h"
 #include "SessionManager.h"
 
-void InternshipManager::CreateInternshipApplication(
+std::optional<InternshipApplicationData> InternshipManager::CreateInternshipApplication(
     const std::string &firmName,
     const std::string &firmAddress,
     const std::string &serviceField,
@@ -22,12 +22,12 @@ void InternshipManager::CreateInternshipApplication(
     int requestedDays)
 {
     if (!SessionManager::GetInstance().HasLoggedInAsStudent())
-        return;
+        return std::nullopt;
 
     const Student *student = SessionManager::GetInstance().GetLoggedInStudent();
 
     if (!student)
-        return;
+        return std::nullopt;
 
     int studentId = student->GetStudentId();
 
@@ -53,19 +53,23 @@ void InternshipManager::CreateInternshipApplication(
             internshipEnd,
             requestedDays));
 
+    InternshipApplicationData data = newApplication->GetData();
+
     internshipApplications.insert({newApplication->GetApplicationId(), std::move(newApplication)});
+
+    return data;
 }
 
-std::vector<InternshipApplicationListData> InternshipManager::GetInternshipApplicationsForListing() const
+std::optional<std::vector<InternshipApplicationListData>> InternshipManager::GetInternshipApplicationsForListing() const
 {
     /* Get current student to take applications of */
     if (!SessionManager::GetInstance().HasLoggedInAsStudent())
-        return {};
+        return std::nullopt;
 
     const Student *student = SessionManager::GetInstance().GetLoggedInStudent();
 
     if (!student)
-        return {};
+        return std::nullopt;
 
     int studentId = student->GetStudentId();
 
@@ -85,10 +89,24 @@ std::vector<InternshipApplicationListData> InternshipManager::GetInternshipAppli
 
 std::optional<InternshipApplicationData> InternshipManager::GetInternshipApplicationFromId(unsigned long long appId) const
 {
+    if (!SessionManager::GetInstance().HasLoggedInAsStudent())
+        return std::nullopt;
+
+    const Student* student = SessionManager::GetInstance().GetLoggedInStudent();
+
+    if (!student)
+        return std::nullopt;
+
+    int studentId = student->GetStudentId();
+
     auto iter = internshipApplications.find(appId);
 
-    if (iter != internshipApplications.end())
+    if (iter != internshipApplications.end()) {
+        if (iter->second->studentId != studentId)
+            return std::nullopt;
+
         return iter->second->GetData();
+    }
 
     return std::nullopt;
 }

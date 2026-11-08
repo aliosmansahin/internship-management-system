@@ -9,12 +9,14 @@ void MyApplicationsMenu::OnInit()
 
     auto applicationsGroup = interactionManager->MakeInteractionGroup("applications");
 
-    for (const auto &application : applications)
-    {
-        applicationsGroup->AddInteraction(application.title,
-                                          [application]()
-                                          { MenuManager::GetInstance()
-                                                .NavigateMenu<ApplicationDetailsMenu>(std::make_shared<InternshipApplicationDetailsPayload>(application.id)); });
+    if (applications.has_value()) {
+        for (const auto &application : applications.value())
+        {
+            applicationsGroup->AddInteraction(application.title,
+                                              [application]()
+                                              { MenuManager::GetInstance()
+                                                    .NavigateMenu<ApplicationDetailsMenu>(std::make_shared<InternshipApplicationDetailsPayload>(application.id)); });
+        }
     }
 
     interactionManager->UseNextGroup("applications");

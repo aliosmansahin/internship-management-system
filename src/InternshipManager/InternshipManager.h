@@ -21,7 +21,7 @@ public:
     InternshipManager& operator=(const InternshipManager&) = delete;
 
 public:
-    void CreateInternshipApplication(
+    std::optional<InternshipApplicationData> CreateInternshipApplication(
         const std::string &firmName,
         const std::string &firmAddress,
         const std::string &serviceField,
@@ -38,7 +38,7 @@ public:
         const Date &internshipEnd,
         int requestedDays);
 
-    std::vector<InternshipApplicationListData> GetInternshipApplicationsForListing() const;
+    std::optional<std::vector<InternshipApplicationListData>> GetInternshipApplicationsForListing() const;
     
     std::optional<InternshipApplicationData> GetInternshipApplicationFromId(unsigned long long appId) const;
 

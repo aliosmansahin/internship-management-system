@@ -8,6 +8,13 @@
 #include "InternshipApplicationListData.h"
 #include "InternshipApplicationData.h"
 
+enum class InternshipManagerErrorCodes
+{
+    UNAUTHORIZED,
+    CALCULATED_DAYS_UNEVEN,
+    NOTFOUND404,
+};
+
 class InternshipManager
 {
 public:
@@ -17,11 +24,11 @@ public:
         return manager;
     }
 
-    InternshipManager(const InternshipManager&) = delete;
-    InternshipManager& operator=(const InternshipManager&) = delete;
+    InternshipManager(const InternshipManager &) = delete;
+    InternshipManager &operator=(const InternshipManager &) = delete;
 
 public:
-    std::optional<InternshipApplicationData> CreateInternshipApplication(
+    InternshipApplicationData CreateInternshipApplication(
         const std::string &firmName,
         const std::string &firmAddress,
         const std::string &serviceField,
@@ -38,9 +45,9 @@ public:
         const Date &internshipEnd,
         int requestedDays);
 
-    std::optional<std::vector<InternshipApplicationListData>> GetInternshipApplicationsForListing() const;
-    
-    std::optional<InternshipApplicationData> GetInternshipApplicationFromId(unsigned long long appId) const;
+    std::vector<InternshipApplicationListData> GetInternshipApplicationsForListing() const;
+
+    InternshipApplicationData GetInternshipApplicationFromId(unsigned long long appId) const;
 
 private:
     InternshipManager();
@@ -49,6 +56,7 @@ private:
 private:
     void LoadAllInternshipApplications();
     unsigned long long GenerateUniqueApplicationId() const;
+    int GetStudentIdFromSession() const;
 
 private:
     std::unordered_map<unsigned long long, std::unique_ptr<InternshipApplication>> internshipApplications;

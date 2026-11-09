@@ -5,7 +5,7 @@
 #include "SessionManager.h"
 #include "WorkdayCalculator.h"
 
-std::optional<InternshipApplicationData> InternshipManager::CreateInternshipApplication(
+InternshipApplicationData InternshipManager::CreateInternshipApplication(
     const std::string &firmName,
     const std::string &firmAddress,
     const std::string &serviceField,
@@ -22,22 +22,14 @@ std::optional<InternshipApplicationData> InternshipManager::CreateInternshipAppl
     const Date &internshipEnd,
     int requestedDays)
 {
-    if (!SessionManager::GetInstance().HasLoggedInAsStudent())
-        return std::nullopt;
-
-    const Student *student = SessionManager::GetInstance().GetLoggedInStudent();
-
-    if (!student)
-        return std::nullopt;
-
-    int studentId = student->GetStudentId();
+    int studentId = GetStudentIdFromSession();
 
     Date applicationDate;
 
     int calculcatedWorkdays = WorkdayCalculator::CalculateWorkdayCountBetweenDates(internshipStart, internshipEnd, !saturdayWorkStatus);
 
     if (calculcatedWorkdays != requestedDays)
-        throw std::invalid_argument("calculated workday count does not equal to requested workday count"); // TODO: Add warning message
+        throw InternshipManagerErrorCodes::CALCULATED_DAYS_UNEVEN;
 
     std::unique_ptr<InternshipApplication>
         newApplication(
@@ -69,18 +61,10 @@ std::optional<InternshipApplicationData> InternshipManager::CreateInternshipAppl
     return data;
 }
 
-std::optional<std::vector<InternshipApplicationListData>> InternshipManager::GetInternshipApplicationsForListing() const
+std::vector<InternshipApplicationListData> InternshipManager::GetInternshipApplicationsForListing() const
 {
     /* Get current student to take applications of */
-    if (!SessionManager::GetInstance().HasLoggedInAsStudent())
-        return std::nullopt;
-
-    const Student *student = SessionManager::GetInstance().GetLoggedInStudent();
-
-    if (!student)
-        return std::nullopt;
-
-    int studentId = student->GetStudentId();
+    int studentId = GetStudentIdFromSession();
 
     /* A minimal data of internship applications for listing */
     std::vector<InternshipApplicationListData> data;
@@ -96,29 +80,21 @@ std::optional<std::vector<InternshipApplicationListData>> InternshipManager::Get
     return data;
 }
 
-std::optional<InternshipApplicationData> InternshipManager::GetInternshipApplicationFromId(unsigned long long appId) const
+InternshipApplicationData InternshipManager::GetInternshipApplicationFromId(unsigned long long appId) const
 {
-    if (!SessionManager::GetInstance().HasLoggedInAsStudent())
-        return std::nullopt;
-
-    const Student *student = SessionManager::GetInstance().GetLoggedInStudent();
-
-    if (!student)
-        return std::nullopt;
-
-    int studentId = student->GetStudentId();
+    int studentId = GetStudentIdFromSession();
 
     auto iter = internshipApplications.find(appId);
 
     if (iter != internshipApplications.end())
     {
         if (iter->second->studentId != studentId)
-            return std::nullopt;
+            throw InternshipManagerErrorCodes::NOTFOUND404;
 
         return iter->second->GetData();
     }
 
-    return std::nullopt;
+    throw InternshipManagerErrorCodes::NOTFOUND404;
 }
 
 InternshipManager::InternshipManager()
@@ -162,4 +138,18 @@ unsigned long long InternshipManager::GenerateUniqueApplicationId() const
         currentTest++;
 
     return currentTest;
+}
+
+int InternshipManager::GetStudentIdFromSession() const
+{
+    if (!SessionManager::GetInstance().HasLoggedInAsStudent())
+        throw InternshipManagerErrorCodes::UNAUTHORIZED;
+
+    const Student *student = SessionManager::GetInstance().GetLoggedInStudent();
+
+    if (!student)
+        throw InternshipManagerErrorCodes::UNAUTHORIZED;
+
+    int studentId = student->GetStudentId();
+    return studentId;
 }

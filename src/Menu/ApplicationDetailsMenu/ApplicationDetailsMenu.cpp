@@ -7,12 +7,27 @@ void ApplicationDetailsMenu::OnInit()
     auto payload = GetPayload();
 
     unsigned long long appId = payload->GetApplicationId();
+    try
+    {
+        data = InternshipManager::GetInstance().GetInternshipApplicationFromId(appId);
 
-    auto application = InternshipManager::GetInstance().GetInternshipApplicationFromId(appId);
+        succeedToGetApplication = true;
+    }
+    catch (InternshipManagerErrorCodes error)
+    {
+        switch (error)
+        {
+        case InternshipManagerErrorCodes::NOTFOUND404:
+            break;
+
+        default:
+            break;
+        }
+
+        succeedToGetApplication = false;
+    }
 
     EnableContentSection();
-
-    succeedToGetApplication = application.has_value();
 
     auto mainGroup = interactionManager->MakeInteractionGroup("main");
 
@@ -20,7 +35,6 @@ void ApplicationDetailsMenu::OnInit()
 
     if (succeedToGetApplication)
     {
-        data = application.value();
     }
     else
     {

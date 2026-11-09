@@ -41,7 +41,8 @@ private:
         const Date &applicationDate,
         const Date &internshipStart,
         const Date &internshipEnd,
-        int requestedDays);
+        int requestedDays,
+        int calculatedWorkDays);
 
     // InternshipApplication(
     //     const InternshipApplicationStatus status,

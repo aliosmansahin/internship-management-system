@@ -3,6 +3,7 @@
 #include "FileHandler.h"
 #include "Date.h"
 #include "SessionManager.h"
+#include "WorkdayCalculator.h"
 
 std::optional<InternshipApplicationData> InternshipManager::CreateInternshipApplication(
     const std::string &firmName,
@@ -33,26 +34,33 @@ std::optional<InternshipApplicationData> InternshipManager::CreateInternshipAppl
 
     Date applicationDate;
 
-    std::unique_ptr<InternshipApplication> newApplication(
-        new InternshipApplication(
-            GenerateUniqueApplicationId(),
-            studentId,
-            firmName,
-            firmAddress,
-            serviceField,
-            phoneNumber,
-            email,
-            website,
-            authorizedPersonFullname,
-            authorizedPersonDuty,
-            authorizedPersonEmail,
-            authorizedPersonTitle,
-            rdActivityStatus,
-            saturdayWorkStatus,
-            applicationDate,
-            internshipStart,
-            internshipEnd,
-            requestedDays));
+    int calculcatedWorkdays = WorkdayCalculator::CalculateWorkdayCountBetweenDates(internshipStart, internshipEnd, !saturdayWorkStatus);
+
+    if (calculcatedWorkdays != requestedDays)
+        throw std::invalid_argument("calculated workday count does not equal to requested workday count"); // TODO: Add warning message
+
+    std::unique_ptr<InternshipApplication>
+        newApplication(
+            new InternshipApplication(
+                GenerateUniqueApplicationId(),
+                studentId,
+                firmName,
+                firmAddress,
+                serviceField,
+                phoneNumber,
+                email,
+                website,
+                authorizedPersonFullname,
+                authorizedPersonDuty,
+                authorizedPersonEmail,
+                authorizedPersonTitle,
+                rdActivityStatus,
+                saturdayWorkStatus,
+                applicationDate,
+                internshipStart,
+                internshipEnd,
+                requestedDays,
+                calculcatedWorkdays));
 
     InternshipApplicationData data = newApplication->GetData();
 
@@ -93,7 +101,7 @@ std::optional<InternshipApplicationData> InternshipManager::GetInternshipApplica
     if (!SessionManager::GetInstance().HasLoggedInAsStudent())
         return std::nullopt;
 
-    const Student* student = SessionManager::GetInstance().GetLoggedInStudent();
+    const Student *student = SessionManager::GetInstance().GetLoggedInStudent();
 
     if (!student)
         return std::nullopt;
@@ -102,7 +110,8 @@ std::optional<InternshipApplicationData> InternshipManager::GetInternshipApplica
 
     auto iter = internshipApplications.find(appId);
 
-    if (iter != internshipApplications.end()) {
+    if (iter != internshipApplications.end())
+    {
         if (iter->second->studentId != studentId)
             return std::nullopt;
 
@@ -149,7 +158,7 @@ unsigned long long InternshipManager::GenerateUniqueApplicationId() const
 {
     unsigned long long currentTest = 1001;
 
-    while(internshipApplications.find(currentTest) != internshipApplications.end())
+    while (internshipApplications.find(currentTest) != internshipApplications.end())
         currentTest++;
 
     return currentTest;

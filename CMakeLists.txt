@@ -28,6 +28,7 @@ include_directories(
     src/User/Student
     src/User/CommissionMember
     src/Date
+    src/WorkdayCalculator
     src/InternshipApplication
     src/InternshipManager
     src/InternshipManager/DTO

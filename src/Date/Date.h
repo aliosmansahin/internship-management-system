@@ -34,6 +34,11 @@ public:
 public:
     int GetDayDifferenceBetween(const Date &other) const;
 
+    int GetWeekday() const;
+
+public:
+    static void ForEach(const Date &start, const Date &end, std::function<void(const Date &)> callback);
+
 private:
     bool IsLeapYear() const;
 
@@ -48,3 +53,20 @@ private:
 
     int totalDays;
 };
+
+namespace std
+{
+    template <>
+
+    struct hash<Date>
+    {
+        size_t operator()(const Date &d) const
+        {
+            size_t h1 = std::hash<int>()(d.GetYear());
+            size_t h2 = std::hash<int>()(d.GetMonth());
+            size_t h3 = std::hash<int>()(d.GetDay());
+
+            return h1 ^ (h2 << 1) ^ (h3 << 2);
+        }
+    };
+}

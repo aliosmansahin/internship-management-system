@@ -161,6 +161,65 @@ int Date::GetDayDifferenceBetween(const Date &other) const
     return abs(totalDays - other.totalDays);
 }
 
+/*
+    Friday = 6
+    Saturday = 0
+    Sunday = 1 ...
+*/
+int Date::GetWeekday() const
+{
+    /* Zeller's Congruence */
+
+    int q = day;
+    int m = month;
+    int y = year;
+
+    if (m == 1 || m == 2)
+    {
+        m += 12;
+        y -= 1;
+    }
+
+    int K = y % 100;
+    int J = y / 100;
+
+    int h = (q + (13 * (m + 1) / 5) + K + (K / 4) + (J / 4) + 5 * J) % 7;
+
+    return h;
+}
+
+void Date::ForEach(const Date &start, const Date &end, std::function<void(const Date &)> callback)
+{
+    int currentYear = start.GetYear();
+    int currentMonth = start.GetMonth();
+    int currentDay = start.GetDay();
+
+    Date current(currentDay, currentMonth, currentYear);
+
+    int months[] = {0, 31, current.IsLeapYear() ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+
+    while (current <= end)
+    {
+        callback(current);
+
+        currentDay++;
+
+        if (months[currentMonth] < currentDay)
+        {
+            currentDay %= months[currentMonth];
+            currentMonth++;
+
+            if (currentMonth > 12)
+            {
+                currentMonth %= 12;
+                currentYear++;
+            }
+        }
+
+        current = Date(currentDay, currentMonth, currentYear);
+    }
+}
+
 int Date::CalculateTotalDays() const
 {
     int months[] = {0, 31, IsLeapYear() ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};

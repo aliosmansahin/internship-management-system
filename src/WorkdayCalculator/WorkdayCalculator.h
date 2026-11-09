@@ -11,7 +11,7 @@ public:
 
     static bool CheckIsHoliday(const Date &date);
 
-    static void LoadHolidays();
+    static bool LoadHolidays();
 
 private:
     static std::unordered_set<Date> holidays;

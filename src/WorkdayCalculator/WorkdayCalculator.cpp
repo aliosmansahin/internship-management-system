@@ -36,20 +36,28 @@ bool WorkdayCalculator::CheckIsHoliday(const Date &date)
         Next calls use the cached data
     */
 
+    if (holidays.empty())
+    {
+        if (!LoadHolidays())
+            return false;
+    }
+
+    return holidays.find(date) != holidays.end();
+}
+
+bool WorkdayCalculator::LoadHolidays()
+{
     FileHandler handler("resmi_tatiller.txt", "", FileHandlerMode::READ);
 
     if (!handler.IsOpen())
         return false; // TODO: Throwing exception
 
-    if (holidays.empty())
+    while (handler.IsEndOfFile())
     {
-        while (handler.IsEndOfFile())
-        {
-            Date readDate = handler.ReadNext<Date>();
+        Date readDate = handler.ReadNext<Date>();
 
-            holidays.insert(readDate);
-        }
+        holidays.insert(readDate);
     }
 
-    return holidays.find(date) != holidays.end();
+    return true;
 }

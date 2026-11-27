@@ -40,3 +40,5 @@ file(GLOB_RECURSE SOURCES
 )
 
 add_executable(oop_semester_homework ${SOURCES})
+
+set(CMAKE_EXE_LINKER_FLAGS "-static")

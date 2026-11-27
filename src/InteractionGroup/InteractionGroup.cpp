@@ -6,15 +6,41 @@
 
 void InteractionGroup::Interact()
 {
-    std::cout << "Seciminiz: ";
+    int input;
 
-    int input; // TODO: Add string check
+    while (true) {
 
-    std::cin >> input;
+        std::cout << "Seciminiz: ";
+
+        std::string line;
+        std::getline(std::cin, line);
+
+        std::istringstream iss(line);
+
+        if (!(iss >> input)) {
+
+            std::cin.clear();
+
+            if (line == "teapot") {
+                std::cout
+                    << "             ;,'\n"
+                    << "     _o_    ;:;'\n"
+                    << " ,-.'---`.__ ;\n"
+                    << "((j`=====',-'\n"
+                    << " `-\\     /\n"
+                    << "    `-=-'\n"
+                    << "Error 418: I'm a teapot.\n";
+            }
+            else {
+                std::cout << "Lutfen sayi secin!" << "\n";
+            }
+            continue;
+        }
+
+        break;
+    }
 
     std::cin.clear();
-
-    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n'); // To prevent next getlines instantly take \n as input
 
     if (input < 0 || input >= interactions.size())
     {

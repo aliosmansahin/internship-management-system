@@ -2,6 +2,7 @@
 
 #include <vector>
 
+#include <memory>
 #include "Interaction.h"
 
 class InteractionGroup

@@ -2,6 +2,7 @@
 
 #include <iostream>
 #include <cassert>
+#include <limits>
 
 #include "InteractionManager.h"
 
@@ -68,39 +69,7 @@ protected:
         return input;
     }
 
-    template <>
-    bool GetInputFromUser(const std::string &label)
-    {
-        bool input;
 
-        std::cout << label << " | (1 - Evet, 0 - Hayir): ";
-
-        std::cin >> input;
-
-        return input;
-    }
-
-    template <>
-    std::string GetInputFromUser(const std::string &label)
-    {
-        std::string input;
-
-        std::cout << label << ": ";
-        std::getline(std::cin, input);
-
-        return input;
-    }
-
-    template <>
-    Date GetInputFromUser(const std::string &label)
-    {
-        std::string input;
-
-        std::cout << label << " | (GG.AA.YYYY): ";
-        std::cin >> input;
-
-        return Date(input);
-    }
 
 protected:
     InteractionManager *interactionManager;
@@ -108,3 +77,37 @@ protected:
 private:
     bool showsContent;
 };
+
+template <>
+inline bool Menu::GetInputFromUser<bool>(const std::string &label)
+{
+    bool input;
+
+    std::cout << label << " | (1 - Evet, 0 - Hayir): ";
+
+    std::cin >> input;
+
+    return input;
+}
+
+template <>
+inline std::string Menu::GetInputFromUser<std::string>(const std::string &label)
+{
+    std::string input;
+
+    std::cout << label << ": ";
+    std::getline(std::cin, input);
+
+    return input;
+}
+
+template <>
+inline Date Menu::GetInputFromUser<Date>(const std::string &label)
+{
+    std::string input;
+
+    std::cout << label << " | (GG.AA.YYYY): ";
+    std::cin >> input;
+
+    return Date(input);
+}

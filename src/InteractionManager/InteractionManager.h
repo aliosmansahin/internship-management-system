@@ -14,7 +14,7 @@ public:
 	~InteractionManager() = default;
 
 public:
-	std::shared_ptr<InteractionGroup> MakeInteractionGroup(const std::string &groupName);
+	std::shared_ptr<InteractionGroup> MakeInteractionGroup(const std::string &groupName, bool hasBackInteraction = true);
 	void UseNextGroup(const std::string &groupName);
 	void DoRequestedInteractionGroup();
 

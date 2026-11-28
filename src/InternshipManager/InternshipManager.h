@@ -4,6 +4,7 @@
 
 #include <unordered_map>
 #include <optional>
+#include <string_view>
 
 #include "InternshipApplication.h"
 
@@ -50,6 +51,22 @@ public:
     std::vector<InternshipApplicationListData> GetInternshipApplicationsForListing() const;
 
     InternshipApplicationData GetInternshipApplicationFromId(unsigned long long appId) const;
+
+    /* InternshipManagerErrorCodes -> string_view */
+    static constexpr std::string_view ErrorCodeToString(InternshipManagerErrorCodes error) noexcept
+    {
+        switch (error)
+        {
+        case InternshipManagerErrorCodes::CALCULATED_DAYS_UNEVEN:
+            return "Hesaplanan gun ile talep edilen gun ayni değil";
+        case InternshipManagerErrorCodes::NOTFOUND404:
+            return "Bulunamadi";
+        case InternshipManagerErrorCodes::UNAUTHORIZED:
+            return "Oturum yok";
+        default:
+            return "Bilinmeyen hata";
+        }
+    }
 
 private:
     InternshipManager();

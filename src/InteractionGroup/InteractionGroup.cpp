@@ -8,7 +8,8 @@ void InteractionGroup::Interact()
 {
     int input;
 
-    while (true) {
+    while (true)
+    {
 
         std::cout << "Seciminiz: ";
 
@@ -17,11 +18,13 @@ void InteractionGroup::Interact()
 
         std::istringstream iss(line);
 
-        if (!(iss >> input)) {
+        if (!(iss >> input))
+        {
 
             std::cin.clear();
 
-            if (line == "teapot") {
+            if (line == "teapot")
+            {
                 std::cout
                     << "             ;,'\n"
                     << "     _o_    ;:;'\n"
@@ -31,7 +34,8 @@ void InteractionGroup::Interact()
                     << "    `-=-'\n"
                     << "Error 418: I'm a teapot.\n";
             }
-            else {
+            else
+            {
                 std::cout << "Lutfen sayi secin!" << "\n";
             }
             continue;
@@ -77,9 +81,12 @@ void InteractionGroup::AddInteraction(const std::string &text, const std::functi
     interactions.push_back(interaction);
 }
 
-void InteractionGroup::Reset()
+void InteractionGroup::Reset(bool hasBackInteraction)
 {
     interactions.clear();
+
+    if (!hasBackInteraction)
+        return;
 
     if (MenuManager::GetInstance().HasPreviousMenu())
     {

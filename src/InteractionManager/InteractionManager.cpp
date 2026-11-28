@@ -1,10 +1,10 @@
 #include "InteractionManager.h"
 
-std::shared_ptr<InteractionGroup> InteractionManager::MakeInteractionGroup(const std::string &groupName)
+std::shared_ptr<InteractionGroup> InteractionManager::MakeInteractionGroup(const std::string &groupName, bool hasBackInteraction)
 {
 	auto group = std::make_shared<InteractionGroup>();
 
-	group->Reset();
+	group->Reset(hasBackInteraction);
 
 	interactionGroups.insert({groupName, group});
 

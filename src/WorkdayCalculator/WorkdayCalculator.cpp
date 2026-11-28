@@ -47,7 +47,7 @@ bool WorkdayCalculator::CheckIsHoliday(const Date &date)
 
 bool WorkdayCalculator::LoadHolidays()
 {
-    FileHandler handler("resmi_tatiller.txt", "", FileHandlerMode::READ);
+    FileHandler handler("test_data/resmi_tatiller.txt", "", FileHandlerMode::READ);
 
     if (!handler.IsOpen())
         return false; // TODO: Throwing exception

@@ -115,7 +115,7 @@ InternshipManager::~InternshipManager()
 
 void InternshipManager::LoadAllInternshipApplications()
 {
-    FileHandler handler("basvurular.txt", "=", FileHandlerMode::READ);
+    FileHandler handler("test_data/basvurular.txt", "=", FileHandlerMode::READ);
 
     if (!handler.IsOpen())
         return;

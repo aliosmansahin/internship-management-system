@@ -41,4 +41,13 @@ file(GLOB_RECURSE SOURCES
 
 add_executable(oop_semester_homework ${SOURCES})
 
-set(CMAKE_EXE_LINKER_FLAGS "-static")
+if(UNIX AND NOT APPLE)
+    set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -static")
+endif()
+
+add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+        ${CMAKE_CURRENT_SOURCE_DIR}/test_data
+        $<TARGET_FILE_DIR:${PROJECT_NAME}>/test_data
+    COMMENT "Copying test_data folder..."
+)

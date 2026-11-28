@@ -4,7 +4,7 @@
 
 const User *SessionManager::LoginAsStudent(int studentNumber)
 {
-    FileHandler handler("ogrenciler.txt", ";;;;", FileHandlerMode::READ);
+    FileHandler handler("test_data/ogrenciler.txt", ";;;;", FileHandlerMode::READ);
 
     if (!handler.IsOpen())
         return nullptr;
@@ -41,7 +41,7 @@ const User *SessionManager::LoginAsStudent(int studentNumber)
 
 const User *SessionManager::LoginAsCommissionMember(const std::string &userName, const std::string &password)
 {
-    FileHandler handler("komisyon.txt", ";;;", FileHandlerMode::READ);
+    FileHandler handler("test_data/komisyon.txt", ";;;", FileHandlerMode::READ);
 
     if (!handler.IsOpen())
         return nullptr;

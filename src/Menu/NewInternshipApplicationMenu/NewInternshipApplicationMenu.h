@@ -2,6 +2,13 @@
 
 #include "Menu.h"
 
+struct EditableField {
+    int id;
+    std::string label;
+    std::function<void()> printValue;
+    std::function<void()> editField;
+};
+
 class NewInternshipApplicationMenu : public Menu
 {
 public:
@@ -15,8 +22,17 @@ private:
 
     void CreateApplication();
     void EditApplication();
+    void MakeApplicationFieldGroup();
 
 private:
+    void PrintFields();
+    void GetFields();
+
+private:
+    std::vector<EditableField> fields;
+
+private:
+
     std::string firmName;
     std::string firmAddress;
     std::string serviceField;

@@ -14,6 +14,68 @@ void NewInternshipApplicationMenu::OnInit()
     auto doneGroup = interactionManager->MakeInteractionGroup("done");
 
     interactionManager->UseNextGroup("main");
+
+    fields = {
+    {1, "Kurum/Kurulus Adi",
+     [&]() { std::cout << firmName; },
+     [&]() { firmName = GetInputFromUser<std::string>("Kurum/Kurulus Adi"); }},
+
+    {2, "Kurum/Kurulus Adresi",
+     [&]() { std::cout << firmAddress; },
+     [&]() { firmAddress = GetInputFromUser<std::string>("Kurum/Kurulus Adresi"); }},
+
+    {3, "Uretim/Hizmet Alani",
+     [&]() { std::cout << serviceField; },
+     [&]() { serviceField = GetInputFromUser<std::string>("Uretim/Hizmet Alani"); }},
+
+    {4, "Telefon Numarasi",
+     [&]() { std::cout << phoneNumber; },
+     [&]() { phoneNumber = GetInputFromUser<unsigned long long>("Telefon Numarasi"); }},
+
+    {5, "E-Posta Adresi",
+     [&]() { std::cout << email; },
+     [&]() { email = GetInputFromUser<std::string>("E-Posta Adresi"); }},
+
+    {6, "Web Adresi",
+     [&]() { std::cout << website; },
+     [&]() { website = GetInputFromUser<std::string>("Web Adresi"); }},
+
+    {7, "Yetkili Kisi Adi ve Soyadi",
+     [&]() { std::cout << authorizedPersonFullname; },
+     [&]() { authorizedPersonFullname = GetInputFromUser<std::string>("Yetkili Kisi Adi ve Soyadi"); }},
+
+    {8, "Yetkili Kisi Gorevi",
+     [&]() { std::cout << authorizedPersonDuty; },
+     [&]() { authorizedPersonDuty = GetInputFromUser<std::string>("Yetkili Kisi Gorevi"); }},
+
+    {9, "Yetkili Kisi E-Posta Adresi",
+     [&]() { std::cout << authorizedPersonEmail; },
+     [&]() { authorizedPersonEmail = GetInputFromUser<std::string>("Yetkili Kisi E-Posta Adresi"); }},
+
+    {10, "Yetkili Kisi Unvani",
+     [&]() { std::cout << authorizedPersonTitle; },
+     [&]() { authorizedPersonTitle = GetInputFromUser<std::string>("Yetkili Kisi Unvani"); }},
+
+    {11, "AR-GE Faaliyet Durumu",
+     [&]() { std::cout << (rdActivityStatus ? "Evet" : "Hayir"); },
+     [&]() { rdActivityStatus = GetInputFromUser<bool>("AR-GE Faaliyet Durumu"); }},
+
+    {12, "Cumartesi Calisma Durumu",
+     [&]() { std::cout << (saturdayWorkStatus ? "Evet" : "Hayir"); },
+     [&]() { saturdayWorkStatus = GetInputFromUser<bool>("Cumartesi Calisma Durumu"); }},
+
+    {13, "Staj Baslangic Tarihi",
+     [&]() { std::cout << internshipStart.GetDateFormatted(); },
+     [&]() { internshipStart = GetInputFromUser<Date>("Staj Baslangic Tarihi"); }},
+
+    {14, "Staj Bitis Tarihi",
+     [&]() { std::cout << internshipEnd.GetDateFormatted(); },
+     [&]() { internshipEnd = GetInputFromUser<Date>("Staj Bitis Tarihi"); }},
+
+    {15, "Talep Edilen Gun Sayisi",
+     [&]() { std::cout << requestedDays; },
+     [&]() { requestedDays = GetInputFromUser<int>("Talep Edilen Gun Sayisi"); }}
+    };
 }
 
 void NewInternshipApplicationMenu::OnShowTitle()
@@ -23,37 +85,7 @@ void NewInternshipApplicationMenu::OnShowTitle()
 
 void NewInternshipApplicationMenu::GetApplicationInputs()
 {
-    std::cout << "---- Kurum Bilgileri ----" << std::endl;
-
-    firmName = GetInputFromUser<std::string>("Kurum/Kurulus Adi");
-    firmAddress = GetInputFromUser<std::string>("Kurum/Kurulus Adresi");
-    serviceField = GetInputFromUser<std::string>("Uretim/Hizmet Alani");
-    phoneNumber = GetInputFromUser<unsigned long long>("Telefon Numarasi");
-    email = GetInputFromUser<std::string>("E-Posta Adresi");
-    website = GetInputFromUser<std::string>("Web Adresi");
-
-    std::cout << std::endl;
-
-    std::cout << "---- Yetkili Bilgileri ----" << std::endl;
-
-    authorizedPersonFullname = GetInputFromUser<std::string>("Yetkili Kisi Adi ve Soyadi");
-    authorizedPersonDuty = GetInputFromUser<std::string>("Yetkili Kisi Gorevi");
-    authorizedPersonEmail = GetInputFromUser<std::string>("Yetkili Kisi E-Posta Adresi");
-    authorizedPersonTitle = GetInputFromUser<std::string>("Yetkili Kisi Unvani");
-
-    std::cout << std::endl;
-
-    std::cout << "---- Calisma Kosullari ---- " << std::endl;
-
-    rdActivityStatus = GetInputFromUser<bool>("AR-GE Faaliyet Durumu");
-    saturdayWorkStatus = GetInputFromUser<bool>("Cumartesi Calisma Durumu");
-
-    std::cout << std::endl;
-
-    std::cout << "---- Staj Suresi ----" << std::endl;
-    internshipStart = GetInputFromUser<Date>("Staj Baslangic Tarihi");
-    internshipEnd = GetInputFromUser<Date>("Staj Bitis Tarihi");
-    requestedDays = GetInputFromUser<int>("Talep Edilen Gun Sayisi");
+    GetFields();
 
     ConfirmForInputs();
 }
@@ -61,37 +93,11 @@ void NewInternshipApplicationMenu::GetApplicationInputs()
 void NewInternshipApplicationMenu::ConfirmForInputs()
 {
     std::cout << std::endl;
-    std::cout << "----- Basvuru Taslağı -----" << std::endl
-              << std::endl;
+    std::cout << "----- Basvuru Taslagi -----" << std::endl;
 
-    std::cout << "---- Genel Bilgiler ----" << std::endl;
-    std::cout << "Kurum/Kurulus Adi: " << firmName << std::endl;
-    std::cout << "Kurum/Kurulus Adresi: " << firmAddress << std::endl;
-    std::cout << "Uretim/Hizmet Alani: " << serviceField << std::endl;
-    std::cout << "Telefon Numarasi: " << phoneNumber << std::endl;
-    std::cout << "E-Posta Adresi: " << email << std::endl;
-    std::cout << "Web Adresi: " << website << std::endl;
+    PrintFields();
+
     std::cout << std::endl;
-
-    std::cout << "---- Yetkili Bilgileri ----" << std::endl;
-    std::cout << "Yetkili Kisi Adi ve Soyadi: " << authorizedPersonFullname << std::endl;
-    std::cout << "Yetkili Kisi Gorevi: " << authorizedPersonDuty << std::endl;
-    std::cout << "Yetkili Kisi E-Posta Adresi: " << authorizedPersonEmail << std::endl;
-    std::cout << "Yetkili Kisi Unvani: " << authorizedPersonTitle << std::endl;
-    std::cout << std::endl;
-
-    std::cout << "---- Calisma Kosullari ----" << std::endl;
-    std::cout << "AR-GE Faaliyet Durumu: " << (rdActivityStatus ? "Evet" : "Hayir") << std::endl;
-    std::cout << "Cumartesi Calisma Durumu: " << (saturdayWorkStatus ? "Evet" : "Hayir") << std::endl;
-    std::cout << std::endl;
-
-    std::cout << "---- Staj Suresi ----" << std::endl;
-    std::cout << "Staj Baslangic Tarihi: " << internshipStart.GetDateFormatted() << std::endl;
-    std::cout << "Staj Bitis Tarihi: " << internshipEnd.GetDateFormatted() << std::endl;
-    std::cout << "Talep Edilen Gun Sayisi: " << requestedDays << std::endl;
-    std::cout << "---------------------------" << std::endl
-              << std::endl;
-
     std::cout << "Girdileriniz ile basvuru olusturulsun mu?" << std::endl;
 
     auto confirmGroup = interactionManager->MakeInteractionGroup("confirm", false);
@@ -127,6 +133,7 @@ void NewInternshipApplicationMenu::CreateApplication()
     }
     catch (InternshipManagerErrorCodes error)
     {
+        std::cout << std::endl;
         std::cout << "Basvuru olusturulamadi!" << std::endl;
         std::cout << "Hata: " << InternshipManager::ErrorCodeToString(error) << std::endl;
 
@@ -150,4 +157,75 @@ void NewInternshipApplicationMenu::CreateApplication()
 
 void NewInternshipApplicationMenu::EditApplication()
 {
+    std::cout << std::endl;
+    std::cout << "----- Basvuruyu Duzenle -----" << std::endl;
+    std::cout << "Duzenlemek istediginiz bilgiyi basindaki sayiyi secerek guncelleyin." << std::endl;
+
+    PrintFields();
+
+    MakeApplicationFieldGroup();
+}
+
+void NewInternshipApplicationMenu::MakeApplicationFieldGroup()
+{
+    auto editGroup = interactionManager->MakeInteractionGroup("edit", false);
+
+    editGroup->AddInteraction("Tamam", [&]() {
+        ConfirmForInputs();
+        });
+
+    for (int i = 0; i < fields.size(); ++i) {
+        editGroup->AddInteraction(fields[i].label, [&, i]() {
+            fields[i].editField();
+
+            MakeApplicationFieldGroup(); // Recursive call to get another edit input
+            });
+    }
+
+    interactionManager->UseNextGroup("edit");
+}
+
+void NewInternshipApplicationMenu::PrintFields()
+{
+    for (const auto& field : fields)
+    {
+        if (field.id == 1) {
+            std::cout << std::endl << "---- Genel Bilgiler ----" << std::endl;
+        }
+        else if (field.id == 7) {
+            std::cout << std::endl << "---- Yetkili Bilgileri ----" << std::endl;
+        }
+        else if (field.id == 11) {
+            std::cout << std::endl << "---- Calisma Kosullari ----" << std::endl;
+        }
+        else if (field.id == 13) {
+            std::cout << std::endl << "---- Staj Suresi ----" << std::endl;
+        }
+
+        std::cout << field.label << ": ";
+        field.printValue();
+
+        std::cout << std::endl;
+    }
+}
+
+void NewInternshipApplicationMenu::GetFields()
+{
+    for (size_t i = 0; i < fields.size(); ++i) {
+        /* Get all fields */
+        if (fields[i].id == 1) {
+            std::cout << std::endl << "---- Genel Bilgiler ----" << std::endl;
+        }
+        else if (fields[i].id == 7) {
+            std::cout << std::endl << "---- Yetkili Bilgileri ----" << std::endl;
+        }
+        else if (fields[i].id == 11) {
+            std::cout << std::endl << "---- Calisma Kosullari ----" << std::endl;
+        }
+        else if (fields[i].id == 13) {
+            std::cout << std::endl << "---- Staj Suresi ----" << std::endl;
+        }
+
+        fields[i].editField();
+    }
 }

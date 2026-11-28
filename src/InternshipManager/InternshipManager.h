@@ -64,7 +64,6 @@ public:
     std::vector<InternshipApplicationListData> GetInternshipApplicationsForListing() const;
 
     InternshipApplicationData GetInternshipApplicationFromId(unsigned long long appId) const;
-
     /* InternshipManagerErrorCodes -> string_view */
     static constexpr std::string_view ErrorCodeToString(InternshipManagerErrorCodes error) noexcept
     {
@@ -115,6 +114,8 @@ private:
     void LoadAllInternshipApplications();
     unsigned long long GenerateUniqueApplicationId() const;
     int GetStudentIdFromSession() const;
+    int GetStudentSemesterCountFromSession() const;
+    int GetMajorFromSession() const;
 
 private:
     std::unordered_map<unsigned long long, std::unique_ptr<InternshipApplication>> internshipApplications;

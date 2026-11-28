@@ -41,7 +41,7 @@ file(GLOB_RECURSE SOURCES
 
 add_executable(oop_semester_homework ${SOURCES})
 
-if(UNIX AND NOT APPLE)
+if(NOT APPLE)
     set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -static")
 endif()
 

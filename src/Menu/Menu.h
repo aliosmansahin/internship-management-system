@@ -60,16 +60,31 @@ protected:
     T GetInputFromUser(const std::string &label)
     {
         // Do not want to instantiate explicitly, so the body is in the header
-        T input;
-
-        std::cout << label << ": ";
-        std::cin >> input;
-        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n'); // To prevent next getlines instantly take \n as input
-
-        return input;
+        
+        return GetLabeledInput<T>(label + ": ");
     }
 
+private:
+    template <typename T>
+    T GetLabeledInput(const std::string& label) {
+        T input;
 
+        while (true) {
+            std::cout << label;
+            if (!(std::cin >> input)) {
+                std::cout << "Gecersiz veri girildi!" << std::endl;
+                std::cin.clear();
+                std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+                continue;
+            }
+            else {
+                std::cin.clear();
+                std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n'); // To prevent next getlines instantly take \n as input
+
+                return input;
+            }
+        }
+    }
 
 protected:
     InteractionManager *interactionManager;
@@ -81,13 +96,7 @@ private:
 template <>
 inline bool Menu::GetInputFromUser<bool>(const std::string &label)
 {
-    bool input;
-
-    std::cout << label << " | (1 - Evet, 0 - Hayir): ";
-
-    std::cin >> input;
-
-    return input;
+    return GetLabeledInput<bool>(label + " | (1 - Evet, 0 - Hayir): ");
 }
 
 template <>
@@ -96,7 +105,7 @@ inline std::string Menu::GetInputFromUser<std::string>(const std::string &label)
     std::string input;
 
     std::cout << label << ": ";
-    std::getline(std::cin, input);
+    std::getline(std::cin, input); // we dont need to use GetLabeledInput here
 
     return input;
 }
@@ -104,10 +113,22 @@ inline std::string Menu::GetInputFromUser<std::string>(const std::string &label)
 template <>
 inline Date Menu::GetInputFromUser<Date>(const std::string &label)
 {
-    std::string input;
+    Date date;
+    while (true) {
+        std::string input;
+        
+        std::cout << label << " | (GG.AA.YYYY): ";
+        std::cin >> input; // We are using string here, so we do not have to use GetLabeledInput here
 
-    std::cout << label << " | (GG.AA.YYYY): ";
-    std::cin >> input;
+        try {
+            date = Date(input); // Date constructor might throw an exception, so we are catching it here
+        }
+        catch (std::invalid_argument err) {
+            std::cout << "Gecersiz tarih girildi. Tekrar deneyin!" << std::endl;
+            continue;
+        }
+        break;
+    }
 
-    return Date(input);
+    return std::move(date);
 }

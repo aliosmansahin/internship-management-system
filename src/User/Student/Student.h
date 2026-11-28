@@ -12,6 +12,8 @@ public:
 public:
     int GetStudentId() const { return studentId; }
 
+    int GetSemesterCount() const { return semesterCount; }
+
 private:
     std::string major;
     int studentId;

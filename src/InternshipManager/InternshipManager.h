@@ -13,9 +13,22 @@
 
 enum class InternshipManagerErrorCodes
 {
-    UNAUTHORIZED,
-    CALCULATED_DAYS_UNEVEN,
-    NOTFOUND404,
+    UNAUTHORIZED,                       // Boyle bir oturum bulunamadi.
+    CALCULATED_DAYS_UNEVEN,             // Hesaplanan gun ile talep edilen gun sayisi uyusmuyor.
+    DEGREE_NOT_FINISHED,                // Ogrneci 4 yillik egitimini tamamlamamis.
+    MINIMUM_10_DAYS_UNMET,              // En az 10 gunluk sure doldurulmamis.
+    MAXIMUM_60_DAYS_EXCEEDED,           // En cok 60 gun olan staj suresi gecilmis.
+    SAME_COMPANY_40_DAYS_EXCEEDED,      // Ayni is yerinde maximum olan 40 gunluk sure gecilmis.
+    RND_COMPANY_60_DAYS_EXCEEDED,       // AR-GE kurumlarinda maximum 60 gunluk sure gecilmis.
+    MIN_20_DAYS_NOTICE_UNMET,           // Basvuru baslangıctan en az 20 gun önce yapılmamis.
+    INVALID_DATE_RANGE,                 // Girilen tarih araligi gecersiz
+    SUNDAY_INCLUDED_AS_WORKDAY,         // Pazar gunu is gunu olarak secildi/hesaplandi
+    SATURDAY_WORK_NOT_SUPPORTED,        // Kurum cumartesi gunlerinde calismiyor, is gunu gecersiz
+    PUBLIC_HOLIDAY_INCLUDED,            // Resmi tatil is gunu hesabina dahil edildi
+    UNRELATED_FIELD,                    // Kurum ile ogrencinin bolumu-alani alakasizdir.
+    MISSING_QUALIFIED_ENGINEER,         // Kurumda uygun muhendislik personeli bulunmuyor.
+    TERM_TIME_INTERNSHIP_NOT_ALLOWED,   // Ogrenci staji tatil disinda veya istisnasiz bir surecte olusturdu.
+    NOTFOUND404,                        // Istek bulunamamistir.
 };
 
 class InternshipManager
@@ -51,18 +64,43 @@ public:
     std::vector<InternshipApplicationListData> GetInternshipApplicationsForListing() const;
 
     InternshipApplicationData GetInternshipApplicationFromId(unsigned long long appId) const;
-
     /* InternshipManagerErrorCodes -> string_view */
     static constexpr std::string_view ErrorCodeToString(InternshipManagerErrorCodes error) noexcept
     {
         switch (error)
         {
-        case InternshipManagerErrorCodes::CALCULATED_DAYS_UNEVEN:
-            return "Hesaplanan gun ile talep edilen gun ayni değil";
-        case InternshipManagerErrorCodes::NOTFOUND404:
-            return "Bulunamadi";
         case InternshipManagerErrorCodes::UNAUTHORIZED:
-            return "Oturum yok";
+            return "Boyle bir oturum bulunamadi.";
+        case InternshipManagerErrorCodes::CALCULATED_DAYS_UNEVEN:
+            return "Hesaplanan gun ile talep edilen gun sayisi ayni degildir.";
+        case InternshipManagerErrorCodes:: DEGREE_NOT_FINISHED:
+            return "Ogrenci 4 yillik egitimini bitirmemistir.";
+        case InternshipManagerErrorCodes::MINIMUM_10_DAYS_UNMET:
+            return "En az 10 gunluk olan staj suresi doldurulmamistir.";
+        case InternshipManagerErrorCodes::MAXIMUM_60_DAYS_EXCEEDED:
+            return "En cok 60 gun olan staj suresi gecilmistir.";
+        case InternshipManagerErrorCodes::SAME_COMPANY_40_DAYS_EXCEEDED:
+            return "Ayni is yerinde maksimum olan 40 gunluk staj suresi gecilmistir.";
+        case InternshipManagerErrorCodes::RND_COMPANY_60_DAYS_EXCEEDED:
+            return "AR-GE kurumlarinda izin verilen maksimum 60 gunluk staj suresi gecilmistir.";
+        case InternshipManagerErrorCodes::MIN_20_DAYS_NOTICE_UNMET:
+            return "Staj basvurusu stajin baslangicindan en az 20 gun önce yapılmamistir.";
+        case InternshipManagerErrorCodes::INVALID_DATE_RANGE:
+            return "Girilen tarih araligi gecersizdir.";
+        case InternshipManagerErrorCodes::SUNDAY_INCLUDED_AS_WORKDAY:
+            return "Pazar gunleri is gunu olarak sayilmadigindan girdi sayilmamistir.";
+        case InternshipManagerErrorCodes::SATURDAY_WORK_NOT_SUPPORTED:
+            return "Secili kurumda cumartesi gunleri calisma olmadigi icin girdi sayilmamistir.";
+        case InternshipManagerErrorCodes::PUBLIC_HOLIDAY_INCLUDED:
+            return "Secili gunler resmi tatil gunlerine denk geldigi icin girdi sayilmamistir.";
+        case InternshipManagerErrorCodes::UNRELATED_FIELD:
+            return "Secili kurumun calismalari ile ogrencinin bolumu-alani uyusmadigindan girdi sayilmamistir.";
+        case InternshipManagerErrorCodes::MISSING_QUALIFIED_ENGINEER:
+            return "Secili kurumda yetkili muhendis personeli calismadigindan girdi sayilmamistir.";
+        case InternshipManagerErrorCodes::TERM_TIME_INTERNSHIP_NOT_ALLOWED:
+            return "Girilen tarih araligi tatil doneminde olmadigndan veya istisnai izin alinmadigindan kabul edilmemistir.";
+        case InternshipManagerErrorCodes::NOTFOUND404:
+            return "Boyle bir istek bulunamadi.";
         default:
             return "Bilinmeyen hata";
         }
@@ -76,6 +114,8 @@ private:
     void LoadAllInternshipApplications();
     unsigned long long GenerateUniqueApplicationId() const;
     int GetStudentIdFromSession() const;
+    int GetStudentSemesterCountFromSession() const;
+    int GetMajorFromSession() const;
 
 private:
     std::unordered_map<unsigned long long, std::unique_ptr<InternshipApplication>> internshipApplications;

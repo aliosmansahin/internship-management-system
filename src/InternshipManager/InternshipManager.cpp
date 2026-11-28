@@ -28,8 +28,37 @@ InternshipApplicationData InternshipManager::CreateInternshipApplication(
 
     int calculcatedWorkdays = WorkdayCalculator::CalculateWorkdayCountBetweenDates(internshipStart, internshipEnd, !saturdayWorkStatus);
 
-    if (calculcatedWorkdays != requestedDays)
+    if (GetStudentIdFromSession() != requestedDays)
         throw InternshipManagerErrorCodes::CALCULATED_DAYS_UNEVEN;
+
+    int semesterCount = GetStudentSemesterCountFromSession();
+
+    if (semesterCount < 8)
+        throw InternshipManagerErrorCodes::DEGREE_NOT_FINISHED;
+
+    if (calculcatedWorkdays < 10)
+        throw InternshipManagerErrorCodes::MINIMUM_10_DAYS_UNMET;
+
+    // if ()
+    //     throw InternshipManagerErrorCodes::SAME_COMPANY_40_DAYS_EXCEEDED;
+    //
+    // if ()
+    //     throw InternshipManagerErrorCodes::RND_COMPANY_60_DAYS_EXCEEDED;
+    //
+    // if ()
+    //     throw InternshipManagerErrorCodes::UNRELATED_FIELD;
+    //
+    // if ()
+    //     throw InternshipManagerErrorCodes::MISSING_QUALIFIED_ENGINEER;
+    //
+    // TODO:: check for workdays in company and company type, check field and qualified staff
+
+
+    if (applicationDate.GetDayDifferenceBetween(internshipStart) < 20)
+        throw InternshipManagerErrorCodes::MIN_20_DAYS_NOTICE_UNMET;
+
+
+
 
     std::unique_ptr<InternshipApplication>
         newApplication(
@@ -152,4 +181,12 @@ int InternshipManager::GetStudentIdFromSession() const
 
     int studentId = student->GetStudentId();
     return studentId;
+}
+
+int InternshipManager::GetStudentSemesterCountFromSession() const
+{
+    const Student *student = SessionManager::GetInstance().GetLoggedInStudent();
+
+    int semesterCount = student->GetSemesterCount();
+    return semesterCount;
 }

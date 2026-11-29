@@ -1,5 +1,3 @@
-#include <limits>
-
 #include "InteractionGroup.h"
 
 #include "MenuManager.h"

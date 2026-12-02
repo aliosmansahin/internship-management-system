@@ -28,7 +28,7 @@ InternshipApplicationData InternshipManager::CreateInternshipApplication(
 
     int calculcatedWorkdays = WorkdayCalculator::CalculateWorkdayCountBetweenDates(internshipStart, internshipEnd, !saturdayWorkStatus);
 
-    if (GetStudentIdFromSession() != requestedDays)
+    if (calculcatedWorkdays != requestedDays)
         throw InternshipManagerErrorCodes::CALCULATED_DAYS_UNEVEN;
 
     int semesterCount = GetStudentSemesterCountFromSession();
@@ -53,12 +53,8 @@ InternshipApplicationData InternshipManager::CreateInternshipApplication(
     //
     // TODO:: check for workdays in company and company type, check field and qualified staff
 
-
     if (applicationDate.GetDayDifferenceBetween(internshipStart) < 20)
         throw InternshipManagerErrorCodes::MIN_20_DAYS_NOTICE_UNMET;
-
-
-
 
     std::unique_ptr<InternshipApplication>
         newApplication(

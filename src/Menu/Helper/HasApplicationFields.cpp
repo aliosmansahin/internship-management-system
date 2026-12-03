@@ -203,6 +203,8 @@ void HasApplicationFields::CreateApplication()
 
     std::cout << "Basvuru olusturuldu" << std::endl;
 
+    auto doneGroup = interactionManager->MakeInteractionGroup("done");
+
     interactionManager->UseNextGroup("done");
 }
 
@@ -261,6 +263,8 @@ void HasApplicationFields::UpdateApplication()
     std::cout << std::endl;
 
     std::cout << "Basvuru guncellendi" << std::endl;
+
+    auto doneGroup = interactionManager->MakeInteractionGroup("done");
 
     interactionManager->UseNextGroup("done");
 }
@@ -345,4 +349,23 @@ void HasApplicationFields::GetFields()
 
         fields[i].editField();
     }
+}
+
+void HasApplicationFields::SetFields(const InternshipApplicationData& data)
+{
+    firmName = data.firmName;
+    firmAddress = data.firmAddress;
+    serviceField = data.serviceField;
+    phoneNumber = data.phoneNumber;
+    email = data.email;
+    website = data.website;
+    authorizedPersonFullname = data.authorizedPersonFullname;
+    authorizedPersonDuty = data.authorizedPersonDuty;
+    authorizedPersonEmail = data.authorizedPersonEmail;
+    authorizedPersonTitle = data.authorizedPersonTitle;
+    rdActivityStatus = data.rdActivityStatus;
+    saturdayWorkStatus = data.saturdayWorkStatus;
+    internshipStart = data.internshipStart;
+    internshipEnd = data.internshipEnd;
+    requestedDays = data.requestedDays;
 }

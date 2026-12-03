@@ -11,8 +11,6 @@ void NewInternshipApplicationMenu::OnInit()
     mainGroup->AddInteraction("Basvuru Olustur", [&]()
                               { GetApplicationInputs(); });
 
-    auto doneGroup = interactionManager->MakeInteractionGroup("done");
-
     interactionManager->UseNextGroup("main");
 
     InitHasApplicationFields(HasApplicationFieldsMode::CREATE);

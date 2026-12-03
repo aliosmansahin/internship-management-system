@@ -62,6 +62,8 @@ private:
     std::vector<EditableField> fields;
 
 private:
+    unsigned long long id; // NOTE: Only used on the UPDATE mode
+
     std::string firmName;
     std::string firmAddress;
     std::string serviceField;

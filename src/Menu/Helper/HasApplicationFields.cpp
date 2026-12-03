@@ -223,25 +223,24 @@ void HasApplicationFields::UpdateApplication()
 {
     try
     {
-        /* TODO: Update logic */
-
-        // InternshipManager::GetInstance()
-        //     .CreateInternshipApplication(
-        //         firmName,
-        //         firmAddress,
-        //         serviceField,
-        //         phoneNumber,
-        //         email,
-        //         website,
-        //         authorizedPersonFullname,
-        //         authorizedPersonDuty,
-        //         authorizedPersonEmail,
-        //         authorizedPersonTitle,
-        //         rdActivityStatus,
-        //         saturdayWorkStatus,
-        //         internshipStart,
-        //         internshipEnd,
-        //         requestedDays);
+         InternshipManager::GetInstance()
+             .UpdateInternshipApplication(
+                 id,
+                 firmName,
+                 firmAddress,
+                 serviceField,
+                 phoneNumber,
+                 email,
+                 website,
+                 authorizedPersonFullname,
+                 authorizedPersonDuty,
+                 authorizedPersonEmail,
+                 authorizedPersonTitle,
+                 rdActivityStatus,
+                 saturdayWorkStatus,
+                 internshipStart,
+                 internshipEnd,
+                 requestedDays);
     }
     catch (InternshipManagerErrorCodes error)
     {
@@ -353,6 +352,14 @@ void HasApplicationFields::GetFields()
 
 void HasApplicationFields::SetFields(const InternshipApplicationData& data)
 {
+    /* 
+        Sets the id if only in the UPDATE mode,
+        (maybe we do not have to do the check,
+        because this function will be used while updating the application data mostly)
+    */
+    if (currentMode == HasApplicationFieldsMode::UPDATE)
+        id = data.id;
+
     firmName = data.firmName;
     firmAddress = data.firmAddress;
     serviceField = data.serviceField;

@@ -8,7 +8,9 @@
 #include "InternshipApplicationDetailsPayload.h"
 #include "InternshipApplicationData.h"
 
-class ApplicationDetailsMenu : public Menu, public HasPayload<InternshipApplicationDetailsPayload>
+#include "Helper/HasApplicationFields.h"
+
+class ApplicationDetailsMenu : public virtual Menu, public HasPayload<InternshipApplicationDetailsPayload>, private HasApplicationFields
 {
 public:
     ApplicationDetailsMenu() : Menu(), succeedToGetApplication(false), labelWidth(25) {}

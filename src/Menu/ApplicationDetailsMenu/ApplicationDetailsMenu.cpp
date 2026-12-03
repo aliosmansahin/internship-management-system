@@ -35,6 +35,14 @@ void ApplicationDetailsMenu::OnInit()
 
     if (succeedToGetApplication)
     {
+        InitHasApplicationFields(HasApplicationFieldsMode::UPDATE);
+        SetFields(data);
+
+        if (data.status == InternshipApplicationStatus::APPLICATION_RETURNED) {
+            mainGroup->AddInteraction("Duzenle ve Tekrar Gonder", [&]() {
+                EditApplicationFields();
+                });
+        }
     }
     else
     {

@@ -86,6 +86,22 @@ InternshipApplicationData InternshipManager::CreateInternshipApplication(
     return data;
 }
 
+InternshipApplicationData InternshipManager::UpdateInternshipApplication(unsigned long long applicationIdToUpdate, const std::string& firmName, const std::string& firmAddress, const std::string& serviceField, unsigned long long phoneNumber, const std::string& email, const std::string& website, const std::string& authorizedPersonFullname, const std::string& authorizedPersonDuty, const std::string& authorizedPersonEmail, const std::string& authorizedPersonTitle, bool rdActivityStatus, bool saturdayWorkStatus, const Date& internshipStart, const Date& internshipEnd, int requestedDays)
+{
+    /*
+        TODOs:
+        
+        Check for the logged in user
+
+        Check if the logged in user created this application
+        (will use applicationIdToUpdate to check if the current user created it)
+
+        Other checks will be mentioned
+    */
+
+    return InternshipApplicationData();
+}
+
 std::vector<InternshipApplicationListData> InternshipManager::GetInternshipApplicationsForListing() const
 {
     /* Get current student to take applications of */

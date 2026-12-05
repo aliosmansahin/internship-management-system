@@ -100,7 +100,7 @@ InternshipApplicationData InternshipManager::UpdateInternshipApplication(
         if (iter == internshipApplications.end())
             throw InternshipManagerErrorCodes::NOTFOUND404;
 
-        if (iter->second || !iter->second.get())
+        if (!iter->second || !iter->second.get())
             throw InternshipManagerErrorCodes::NOTFOUND404;
 
         if (iter->second->studentId != studentID)

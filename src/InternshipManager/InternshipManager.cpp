@@ -86,20 +86,57 @@ InternshipApplicationData InternshipManager::CreateInternshipApplication(
     return data;
 }
 
-InternshipApplicationData InternshipManager::UpdateInternshipApplication(unsigned long long applicationIdToUpdate, const std::string& firmName, const std::string& firmAddress, const std::string& serviceField, unsigned long long phoneNumber, const std::string& email, const std::string& website, const std::string& authorizedPersonFullname, const std::string& authorizedPersonDuty, const std::string& authorizedPersonEmail, const std::string& authorizedPersonTitle, bool rdActivityStatus, bool saturdayWorkStatus, const Date& internshipStart, const Date& internshipEnd, int requestedDays)
+InternshipApplicationData InternshipManager::UpdateInternshipApplication(
+    unsigned long long applicationIdToUpdate, const std::string &firmName, const std::string &firmAddress,
+    const std::string &serviceField, unsigned long long phoneNumber, const std::string &email,
+    const std::string &website, const std::string &authorizedPersonFullname, const std::string &authorizedPersonDuty,
+    const std::string &authorizedPersonEmail, const std::string &authorizedPersonTitle, bool rdActivityStatus,
+    bool saturdayWorkStatus, const Date &internshipStart, const Date &internshipEnd, int requestedDays)
 {
-    /*
-        TODOs:
-        
-        Check for the logged in user
+    int studentID = GetStudentIdFromSession();
 
-        Check if the logged in user created this application
-        (will use applicationIdToUpdate to check if the current user created it)
+    auto iter = internshipApplications.find(applicationIdToUpdate);
+        // Check if the logged in user created this application
+        if (iter == internshipApplications.end())
+            throw InternshipManagerErrorCodes::NOTFOUND404;
 
-        Other checks will be mentioned
-    */
+        if (iter->second || !iter->second.get())
+            throw InternshipManagerErrorCodes::NOTFOUND404;
 
-    return InternshipApplicationData();
+        if (iter->second->studentId != studentID)
+            throw InternshipManagerErrorCodes::NOTFOUND404;
+
+        iter->second->firmName = firmName;
+
+        iter->second->firmAddress = firmAddress;
+
+        iter->second->serviceField = serviceField;
+
+        iter->second->phoneNumber = phoneNumber;
+
+        iter->second->email = email;
+
+        iter->second->website = website;
+
+        iter->second->authorizedPersonFullname = authorizedPersonFullname;
+
+        iter->second->authorizedPersonDuty = authorizedPersonDuty;
+
+        iter->second->authorizedPersonEmail = authorizedPersonEmail;
+
+        iter->second->authorizedPersonTitle = authorizedPersonTitle;
+
+        iter->second->rdActivityStatus = rdActivityStatus;
+
+        iter->second->saturdayWorkStatus = saturdayWorkStatus;
+
+        iter->second->internshipStart = internshipStart;
+
+        iter->second->internshipEnd = internshipEnd;
+
+        iter->second->requestedDays = requestedDays;
+
+        return iter->second->GetData();
 }
 
 std::vector<InternshipApplicationListData> InternshipManager::GetInternshipApplicationsForListing() const

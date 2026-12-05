@@ -160,7 +160,21 @@ std::vector<InternshipApplicationListData> InternshipManager::GetInternshipAppli
 
 std::vector<InternshipApplicationListData> InternshipManager::GetReturnedInternshipApplicationsForListing() const
 {
-    return std::vector<InternshipApplicationListData>();
+    /* Get current student to take applications of */
+    int studentId = GetStudentIdFromSession();
+
+    /* A minimal data of internship applications for listing */
+    std::vector<InternshipApplicationListData> data;
+
+    for (const auto &[id, application] : internshipApplications)
+    {
+        if (application->studentId != studentId || application->status != InternshipApplicationStatus::APPLICATION_RETURNED)
+            continue;
+
+        data.push_back({application->firmName, id});
+    }
+
+    return data;
 }
 
 InternshipApplicationData InternshipManager::GetInternshipApplicationFromId(unsigned long long appId) const

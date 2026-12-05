@@ -13,7 +13,9 @@ void StudentPanel::OnInit()
     mainGroup->AddInteraction("Basvurularimi Goruntule", [&]()
                               { MenuManager::GetInstance().NavigateMenu<MyApplicationsMenu>(); });
 
-    mainGroup->AddInteraction("Iade Edilen Basvuruyu Goruntule", []() {});
+    mainGroup->AddInteraction("Iade Edilen Basvuruyu Goruntule", [&]()
+                              { MenuManager::GetInstance().NavigateMenu<EditReturnedApplicationsMenu>(); });
+
     mainGroup->AddInteraction("Staj Sonlandirma Islemi", []() {});
     mainGroup->AddInteraction("Staj Sonucumu Goruntule", []() {});
     mainGroup->AddInteraction("Hesaptan Cik", [&]()

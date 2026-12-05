@@ -123,6 +123,7 @@ template void MenuManager::NavigateMenu<CommissionMemberLogin>();
 template void MenuManager::NavigateMenu<NewInternshipApplicationMenu>();
 template void MenuManager::NavigateMenu<MyApplicationsMenu>();
 template void MenuManager::NavigateMenu<ApplicationDetailsMenu>(std::shared_ptr<Payload> payload);
+template void MenuManager::NavigateMenu<EditReturnedApplicationsMenu>();
 
 template void MenuManager::NavigateReplacementMenu<StudentPanel>();
 template void MenuManager::NavigateReplacementMenu<HomeMenu>();

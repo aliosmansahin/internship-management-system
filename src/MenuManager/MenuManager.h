@@ -11,6 +11,7 @@
 #include "NewInternshipApplicationMenu.h"
 #include "MyApplicationsMenu.h"
 #include "ApplicationDetailsMenu.h"
+#include "EditReturnedApplicationsMenu.h"
 
 #include "IHasPayload.h"
 

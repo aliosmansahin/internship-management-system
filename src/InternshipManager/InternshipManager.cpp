@@ -96,47 +96,47 @@ InternshipApplicationData InternshipManager::UpdateInternshipApplication(
     int studentID = GetStudentIdFromSession();
 
     auto iter = internshipApplications.find(applicationIdToUpdate);
-        // Check if the logged in user created this application
-        if (iter == internshipApplications.end())
-            throw InternshipManagerErrorCodes::NOTFOUND404;
+    // Check if the logged in user created this application
+    if (iter == internshipApplications.end())
+        throw InternshipManagerErrorCodes::NOTFOUND404;
 
-        if (!iter->second || !iter->second.get())
-            throw InternshipManagerErrorCodes::NOTFOUND404;
+    if (!iter->second || !iter->second.get())
+        throw InternshipManagerErrorCodes::NOTFOUND404;
 
-        if (iter->second->studentId != studentID)
-            throw InternshipManagerErrorCodes::NOTFOUND404;
+    if (iter->second->studentId != studentID)
+        throw InternshipManagerErrorCodes::NOTFOUND404;
 
-        iter->second->firmName = firmName;
+    iter->second->firmName = firmName;
 
-        iter->second->firmAddress = firmAddress;
+    iter->second->firmAddress = firmAddress;
 
-        iter->second->serviceField = serviceField;
+    iter->second->serviceField = serviceField;
 
-        iter->second->phoneNumber = phoneNumber;
+    iter->second->phoneNumber = phoneNumber;
 
-        iter->second->email = email;
+    iter->second->email = email;
 
-        iter->second->website = website;
+    iter->second->website = website;
 
-        iter->second->authorizedPersonFullname = authorizedPersonFullname;
+    iter->second->authorizedPersonFullname = authorizedPersonFullname;
 
-        iter->second->authorizedPersonDuty = authorizedPersonDuty;
+    iter->second->authorizedPersonDuty = authorizedPersonDuty;
 
-        iter->second->authorizedPersonEmail = authorizedPersonEmail;
+    iter->second->authorizedPersonEmail = authorizedPersonEmail;
 
-        iter->second->authorizedPersonTitle = authorizedPersonTitle;
+    iter->second->authorizedPersonTitle = authorizedPersonTitle;
 
-        iter->second->rdActivityStatus = rdActivityStatus;
+    iter->second->rdActivityStatus = rdActivityStatus;
 
-        iter->second->saturdayWorkStatus = saturdayWorkStatus;
+    iter->second->saturdayWorkStatus = saturdayWorkStatus;
 
-        iter->second->internshipStart = internshipStart;
+    iter->second->internshipStart = internshipStart;
 
-        iter->second->internshipEnd = internshipEnd;
+    iter->second->internshipEnd = internshipEnd;
 
-        iter->second->requestedDays = requestedDays;
+    iter->second->requestedDays = requestedDays;
 
-        return iter->second->GetData();
+    return iter->second->GetData();
 }
 
 std::vector<InternshipApplicationListData> InternshipManager::GetInternshipApplicationsForListing() const
@@ -156,6 +156,11 @@ std::vector<InternshipApplicationListData> InternshipManager::GetInternshipAppli
     }
 
     return data;
+}
+
+std::vector<InternshipApplicationListData> InternshipManager::GetReturnedInternshipApplicationsForListing() const
+{
+    return std::vector<InternshipApplicationListData>();
 }
 
 InternshipApplicationData InternshipManager::GetInternshipApplicationFromId(unsigned long long appId) const

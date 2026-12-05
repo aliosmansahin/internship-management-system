@@ -30,9 +30,16 @@ void EditReturnedApplicationsMenu::OnInit()
     for (const auto &application : applications)
     {
         applicationsGroup->AddInteraction(application.title,
-                                          [application]()
-                                          { MenuManager::GetInstance()
-                                                .NavigateMenu<ApplicationDetailsMenu>(std::make_shared<InternshipApplicationDetailsPayload>(application.id)); });
+                                          [&, application]()
+                                          {
+                                              InitHasApplicationFields(HasApplicationFieldsMode::UPDATE);
+
+                                              InternshipApplicationData data = InternshipManager::GetInstance().GetInternshipApplicationFromId(application.id);
+
+                                              SetFields(data);
+
+                                              EditApplicationFields();
+                                          });
     }
 }
 

@@ -2,7 +2,9 @@
 
 #include "Menu.h"
 
-class EditReturnedApplicationsMenu : public Menu
+#include "Helper/HasApplicationFields.h"
+
+class EditReturnedApplicationsMenu : public virtual Menu, private HasApplicationFields
 {
 public:
     EditReturnedApplicationsMenu() : Menu() {}

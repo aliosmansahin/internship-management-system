@@ -1,0 +1,29 @@
+#include "PendingApplicationsMenu.h"
+
+#include <string>
+
+void PendingApplicationMenu::OnInit()
+{
+	SetGetterCallback([]() {
+		return InternshipManager::GetInstance().GetAllPendingApplications();
+		});
+
+	OnFailure([](InternshipManagerErrorCodes error) {
+		std::cout << "Hata: " << InternshipManager::ErrorCodeToString(error) << std::endl;
+		});
+
+	SetInteractionLabelCallback([](InternshipApplicationListData data) {
+		return std::to_string(data.id) + " (" + data.title + ")";
+		});
+
+	SetInteractionActionCallback([](InternshipApplicationListData data) {
+		//TODO: Handle action to internship application details
+		});
+
+	StartHasListing();
+}
+
+void PendingApplicationMenu::OnShowTitle()
+{
+	std::cout << "====== BEKLEYEN BASVURULAR ======" << std::endl;
+}

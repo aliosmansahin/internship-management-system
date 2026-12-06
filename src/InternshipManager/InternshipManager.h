@@ -84,6 +84,9 @@ public:
     std::vector<InternshipApplicationListData> GetReturnedInternshipApplicationsForListing() const;
 
     InternshipApplicationData GetInternshipApplicationFromId(unsigned long long appId) const;
+
+    std::vector<InternshipApplicationListData> GetAllPendingApplications() const;
+
     /* InternshipManagerErrorCodes -> string_view */
     static constexpr std::string_view ErrorCodeToString(InternshipManagerErrorCodes error) noexcept
     {

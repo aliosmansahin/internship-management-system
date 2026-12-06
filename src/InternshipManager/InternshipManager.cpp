@@ -194,6 +194,27 @@ InternshipApplicationData InternshipManager::GetInternshipApplicationFromId(unsi
     throw InternshipManagerErrorCodes::NOTFOUND404;
 }
 
+std::vector<InternshipApplicationListData> InternshipManager::GetAllPendingApplications() const
+{
+    /*
+        Burada şuan giriş yapmış olan kullanıcının bir komisyon üyesi olup olmadığı kontrol edilecek.
+        Değilse throw UNAUTHORIZED veya NOTFOUND404 dönülebilir ama normalde bunun için FORBIDDEN dönülür.
+
+        sonra tüm bekleyen başvurulardan InternshipApplicationListData oluşturulacak ve vector e push_back edilecek
+        GetReturnedInternshipApplicationsForListing fonksiyonundan bakabilirsin.
+        id olarak kesinlikle başvuru id sini gönder,
+        title olarak ise firma adı veya öğrenci adı gönderilebilir,
+        fakat öğrenci adı göndermek için öğrencilerden isim getirmek gerekiyor. (daha eklenmemiş)
+
+        staj komisyonunun öğrenci ismini görebilmesi gerekiyor,
+        bunun için öğrenci bilgisi getirecek bir sistem yazılacak ama sadece staj komisyonu erişebilecek.
+
+        bu sistemi yazana kadar şimdilik firma adı döndür.
+    */
+
+    return std::vector<InternshipApplicationListData>();
+}
+
 InternshipManager::InternshipManager()
 {
     /*

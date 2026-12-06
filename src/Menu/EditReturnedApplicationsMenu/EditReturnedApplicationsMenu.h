@@ -3,12 +3,17 @@
 #include "Menu.h"
 
 #include "Helper/HasApplicationFields/HasApplicationFields.h"
+#include "Helper/HasListing/HasListing.h"
 
-class EditReturnedApplicationsMenu : public virtual Menu, private HasApplicationFields
+#include "InternshipManager.h"
+
+class EditReturnedApplicationsMenu : public virtual Menu, private HasApplicationFields, private HasListing<InternshipApplicationListData, InternshipManagerErrorCodes>
 {
 public:
     EditReturnedApplicationsMenu() : Menu() {}
 
     void OnInit() override;
     void OnShowTitle() override;
+
+    void OnShowContent() override;
 };

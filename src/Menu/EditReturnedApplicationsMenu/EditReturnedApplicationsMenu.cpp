@@ -1,49 +1,41 @@
 #include "EditReturnedApplicationsMenu.h"
 
-#include "InternshipManager.h"
 #include "MenuManager.h"
 
 void EditReturnedApplicationsMenu::OnInit()
 {
-    std::vector<InternshipApplicationListData> applications;
+    SetGetterCallback([]()
+                      { return InternshipManager::GetInstance().GetReturnedInternshipApplicationsForListing(); });
 
-    bool failedToGetList = false;
+    OnFailure([](InternshipManagerErrorCodes error)
+              { std::cout << "Hata: " << InternshipManager::ErrorCodeToString(error) << std::endl; });
 
-    try
-    {
-        applications = InternshipManager::GetInstance().GetReturnedInternshipApplicationsForListing();
-    }
-    catch (InternshipManagerErrorCodes error)
-    {
-        failedToGetList = true;
-    }
+    SetInteractionLabelCallback([](InternshipApplicationListData data)
+                                { return data.title; });
 
-    auto applicationsGroup = interactionManager->MakeInteractionGroup("applications");
+    SetInteractionActionCallback([&](InternshipApplicationListData application)
+                                 {
+                                    InitHasApplicationFields(HasApplicationFieldsMode::UPDATE);
 
-    interactionManager->UseNextGroup("applications");
+                                    InternshipApplicationData data = InternshipManager::GetInstance().GetInternshipApplicationFromId(application.id);
 
-    if (failedToGetList)
-    {
-        return;
-    }
+                                    SetFields(data);
 
-    for (const auto &application : applications)
-    {
-        applicationsGroup->AddInteraction(application.title,
-                                          [&, application]()
-                                          {
-                                              InitHasApplicationFields(HasApplicationFieldsMode::UPDATE);
+                                    EditApplicationFields(); });
 
-                                              InternshipApplicationData data = InternshipManager::GetInstance().GetInternshipApplicationFromId(application.id);
+    StartHasListing();
 
-                                              SetFields(data);
-
-                                              EditApplicationFields();
-                                          });
-    }
+    if (IsListEmpty())
+        EnableContentSection();
 }
 
 void EditReturnedApplicationsMenu::OnShowTitle()
 {
     std::cout << "=========== IADE EDILEN BASVURUYU DUZENLE ===========" << std::endl;
+}
+
+void EditReturnedApplicationsMenu::OnShowContent()
+{
+    if (IsListEmpty())
+        std::cout << "Iade edilen basvurunuz yok." << std::endl;
 }

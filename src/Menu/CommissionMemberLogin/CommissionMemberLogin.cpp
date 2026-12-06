@@ -32,7 +32,7 @@ void CommissionMemberLogin::Login()
 
     if (SessionManager::GetInstance().LoginAsCommissionMember(username, password))
     {
-        // TODO: MenuManager::GetInstance().NavigateReplacementMenu<StudentPanel>();
+        MenuManager::GetInstance().NavigateReplacementMenu<CommissionMemberPanel>();
     }
     else
     {

@@ -126,4 +126,5 @@ template void MenuManager::NavigateMenu<ApplicationDetailsMenu>(std::shared_ptr<
 template void MenuManager::NavigateMenu<EditReturnedApplicationsMenu>();
 
 template void MenuManager::NavigateReplacementMenu<StudentPanel>();
+template void MenuManager::NavigateReplacementMenu<CommissionMemberPanel>();
 template void MenuManager::NavigateReplacementMenu<HomeMenu>();

@@ -16,6 +16,7 @@ include_directories(
     src/Menu/MyApplicationsMenu
     src/Menu/ApplicationDetailsMenu
     src/Menu/EditReturnedApplicationsMenu
+    src/Menu/CommissionMemberPanel
     src/HasPayload
     src/Payload
     src/Payload/InternshipApplicationDetailsPayload

@@ -12,6 +12,7 @@
 #include "MyApplicationsMenu.h"
 #include "ApplicationDetailsMenu.h"
 #include "EditReturnedApplicationsMenu.h"
+#include "CommissionMemberPanel.h"
 
 #include "IHasPayload.h"
 

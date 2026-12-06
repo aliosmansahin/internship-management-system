@@ -1,42 +1,35 @@
 #include "MyApplicationsMenu.h"
 
-#include "InternshipManager.h"
 #include "MenuManager.h"
 
 void MyApplicationsMenu::OnInit()
 {
-    std::vector<InternshipApplicationListData> applications;
+    SetGetterCallback([]()
+                      { return InternshipManager::GetInstance().GetInternshipApplicationsForListing(); });
 
-    bool failedToGetList = false;
+    OnFailure([](InternshipManagerErrorCodes error)
+              { std::cout << "Hata: " << InternshipManager::ErrorCodeToString(error) << std::endl; });
 
-    try
-    {
-        applications = InternshipManager::GetInstance().GetInternshipApplicationsForListing();
-    }
-    catch (InternshipManagerErrorCodes error)
-    {
-        failedToGetList = true;
-    }
+    SetInteractionLabelCallback([](InternshipApplicationListData data)
+                                { return data.title; });
 
-    auto applicationsGroup = interactionManager->MakeInteractionGroup("applications");
+    SetInteractionActionCallback([](InternshipApplicationListData data)
+                                 { MenuManager::GetInstance()
+                                       .NavigateMenu<ApplicationDetailsMenu>(std::make_shared<InternshipApplicationDetailsPayload>(data.id)); });
 
-    interactionManager->UseNextGroup("applications");
+    StartHasListing();
 
-    if (failedToGetList)
-    {
-        return;
-    }
-
-    for (const auto &application : applications)
-    {
-        applicationsGroup->AddInteraction(application.title,
-                                          [application]()
-                                          { MenuManager::GetInstance()
-                                                .NavigateMenu<ApplicationDetailsMenu>(std::make_shared<InternshipApplicationDetailsPayload>(application.id)); });
-    }
+    if (IsListEmpty())
+        EnableContentSection();
 }
 
 void MyApplicationsMenu::OnShowTitle()
 {
     std::cout << "====== BASVURULARIM ======" << std::endl;
+}
+
+void MyApplicationsMenu::OnShowContent()
+{
+    if (IsListEmpty())
+        std::cout << "Basvuru yapilmamis." << std::endl;
 }

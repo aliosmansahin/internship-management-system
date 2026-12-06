@@ -7,7 +7,9 @@ void CommissionMemberPanel::OnInit()
 {
     auto mainGroup = interactionManager->MakeInteractionGroup("main");
 
-    mainGroup->AddInteraction("Bekleyen Basvurulari Listele", [&]() {});
+    mainGroup->AddInteraction("Bekleyen Basvurulari Listele", [&]() {
+        MenuManager::GetInstance().NavigateMenu<PendingApplicationMenu>();
+    });
 
     mainGroup->AddInteraction("Basvuru Detaylarini Goruntule", [&]() {});
 

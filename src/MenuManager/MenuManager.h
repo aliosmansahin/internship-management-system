@@ -13,6 +13,7 @@
 #include "ApplicationDetailsMenu.h"
 #include "EditReturnedApplicationsMenu.h"
 #include "CommissionMemberPanel.h"
+#include "PendingApplicationsMenu.h"
 
 #include "IHasPayload.h"
 

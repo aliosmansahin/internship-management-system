@@ -12,4 +12,5 @@ public:
     void OnInit() override;
     void OnShowTitle() override;
 
+    void OnShowContent() override;
 };

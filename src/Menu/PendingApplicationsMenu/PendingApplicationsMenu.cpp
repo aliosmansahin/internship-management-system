@@ -21,9 +21,18 @@ void PendingApplicationMenu::OnInit()
 		});
 
 	StartHasListing();
+
+	if (IsListEmpty())
+		EnableContentSection();
 }
 
 void PendingApplicationMenu::OnShowTitle()
 {
 	std::cout << "====== BEKLEYEN BASVURULAR ======" << std::endl;
+}
+
+void PendingApplicationMenu::OnShowContent()
+{
+	if (IsListEmpty())
+		std::cout << "Bekleyen basvuru yok." << std::endl;
 }

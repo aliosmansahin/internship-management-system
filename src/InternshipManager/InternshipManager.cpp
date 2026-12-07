@@ -180,13 +180,19 @@ std::vector<InternshipApplicationListData> InternshipManager::GetReturnedInterns
 
 InternshipApplicationData InternshipManager::GetInternshipApplicationFromId(unsigned long long appId) const
 {
-    int studentId = GetStudentIdFromSession();
+    /*
+        Student and commission member will be able to call this function,
+        But on student sessions, only the internship applications of the current student will be returned
+        On commission member, every student will be to be get
+    */
+
+    int studentId = SessionManager::GetInstance().HasLoggedInAsStudent() ? GetStudentIdFromSession() : -1;
 
     auto iter = internshipApplications.find(appId);
 
     if (iter != internshipApplications.end())
     {
-        if (iter->second->studentId != studentId)
+        if (!SessionManager::GetInstance().HasLoggedInAsCommissionMember() && iter->second->studentId != studentId)
             throw InternshipManagerErrorCodes::NOTFOUND404;
 
         /* Here we are loading the student full name from the student id of the internship */

@@ -35,6 +35,7 @@ include_directories(
     src/InternshipApplication
     src/InternshipManager
     src/InternshipManager/DTO
+    src/DataGetter
 )
 
 file(GLOB_RECURSE SOURCES 

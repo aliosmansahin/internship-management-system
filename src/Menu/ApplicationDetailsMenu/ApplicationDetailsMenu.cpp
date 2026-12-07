@@ -63,6 +63,8 @@ void ApplicationDetailsMenu::OnShowContent()
         std::cout << "--- GENEL BILGILER ---" << std::endl;
         WriteField("Basvuru ID", data.id, labelWidth);
         WriteField("Ogrenci ID", data.studentId, labelWidth);
+        WriteField("Ogrenci Tam Ismi", std::string(data.studentData.studentFirstName + " " + data.studentData.studentLastName), labelWidth);
+        // TODO: Write other fields of student
 
         std::cout << std::setw(labelWidth) << std::left << "Basvuru Durumu" << ": ";
         switch (data.status)

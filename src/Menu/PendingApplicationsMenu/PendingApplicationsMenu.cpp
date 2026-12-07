@@ -2,23 +2,21 @@
 
 #include <string>
 
+#include "MenuManager.h"
+
 void PendingApplicationMenu::OnInit()
 {
-	SetGetterCallback([]() {
-		return InternshipManager::GetInstance().GetAllPendingApplications();
-		});
+	SetGetterCallback([]()
+					  { return InternshipManager::GetInstance().GetAllPendingApplications(); });
 
-	OnFailure([](InternshipManagerErrorCodes error) {
-		std::cout << "Hata: " << InternshipManager::ErrorCodeToString(error) << std::endl;
-		});
+	OnFailure([](InternshipManagerErrorCodes error)
+			  { std::cout << "Hata: " << InternshipManager::ErrorCodeToString(error) << std::endl; });
 
-	SetInteractionLabelCallback([](InternshipApplicationListData data) {
-		return std::to_string(data.id) + " (" + data.title + ")";
-		});
+	SetInteractionLabelCallback([](InternshipApplicationListData data)
+								{ return std::to_string(data.id) + " (" + data.title + ")"; });
 
-	SetInteractionActionCallback([](InternshipApplicationListData data) {
-		//TODO: Handle action to internship application details
-		});
+	SetInteractionActionCallback([](InternshipApplicationListData data)
+								 { MenuManager::GetInstance().NavigateMenu<ApplicationDetailsMenu>(std::make_shared<InternshipApplicationDetailsPayload>(data.id)); });
 
 	StartHasListing();
 

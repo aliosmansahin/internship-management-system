@@ -4,6 +4,8 @@
 
 #include "Date.h"
 
+#include "DataGetter/DTO.h"
+
 enum class InternshipApplicationStatus; // Forward declaration for status
 
 struct InternshipApplicationData
@@ -34,4 +36,8 @@ struct InternshipApplicationData
     int requestedDays;
     int calculatedWorkDays;
     std::string rejectionReason;
+
+    StudentData studentData; /* This field is not filled by the InternshipApplication::GetData()
+        but InternshipManager loads the studentData from the given student id and assigns it into this object.
+    */
 };

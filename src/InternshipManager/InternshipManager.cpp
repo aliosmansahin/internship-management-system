@@ -137,7 +137,7 @@ InternshipApplicationData InternshipManager::UpdateInternshipApplication(
 
     iter->second->requestedDays = requestedDays;
 
-    return iter->second->GetData();
+    return LoadInternshipApplicationData(iter->second.get());
 }
 
 std::vector<InternshipApplicationListData> InternshipManager::GetInternshipApplicationsForListing() const
@@ -189,7 +189,8 @@ InternshipApplicationData InternshipManager::GetInternshipApplicationFromId(unsi
         if (iter->second->studentId != studentId)
             throw InternshipManagerErrorCodes::NOTFOUND404;
 
-        return iter->second->GetData();
+        /* Here we are loading the student full name from the student id of the internship */
+        return LoadInternshipApplicationData(iter->second.get());
     }
 
     throw InternshipManagerErrorCodes::NOTFOUND404;
@@ -288,4 +289,17 @@ int InternshipManager::GetStudentSemesterCountFromSession() const
 
     int semesterCount = student->GetSemesterCount();
     return semesterCount;
+}
+
+InternshipApplicationData InternshipManager::LoadInternshipApplicationData(InternshipApplication* app) const
+{
+    if (!app) return {};
+
+    InternshipApplicationData data = app->GetData();
+    StudentData studentData = DataGetter::GetStudentFromId(data.studentId);
+
+    /* If the manager could not get the student data, return the data without giving the student full name */
+    data.studentData = studentData;
+
+    return data;
 }

@@ -140,6 +140,8 @@ private:
     int GetStudentSemesterCountFromSession() const;
     int GetMajorFromSession() const;
 
+    InternshipApplicationData LoadInternshipApplicationData(InternshipApplication* app) const;
+
 private:
     std::unordered_map<unsigned long long, std::unique_ptr<InternshipApplication>> internshipApplications;
 };

@@ -4,6 +4,7 @@
 #include "Date.h"
 #include "SessionManager.h"
 #include "WorkdayCalculator.h"
+#include "DataGetter.h"
 
 InternshipApplicationData InternshipManager::CreateInternshipApplication(
     const std::string &firmName,
@@ -207,8 +208,18 @@ std::vector<InternshipApplicationListData> InternshipManager::GetAllPendingAppli
         if (!application || application->status != InternshipApplicationStatus::APPLICATION_PENDING)
             continue;
 
-        // TODO: Komisyon için öğrenci bilgisi getirme sistemi yazılınca firmName yerine öğrenci adı gönderilecek
-        data.push_back({application->firmName, id});
+        /* Get student name and insert it into title of data to be respond */
+        StudentData student = DataGetter::GetStudentFromId(application->studentId);
+
+        if (student.studentId == -1)
+        {
+            // Send the data with a student could not get indicator
+            data.push_back({"_STUDENT_NOT_FOUND_", id});
+        }
+        else
+        {
+            data.push_back({student.studentFirstName + " " + student.studentLastName, id});
+        }
     }
 
     return data;

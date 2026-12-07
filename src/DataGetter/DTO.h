@@ -6,9 +6,10 @@
 
 /* This file is included in the DataGetter.h */
 
-struct StudentData {
+struct StudentData
+{
 	std::string studentFirstName;
 	std::string studentLastName;
-	int studentId;
-	// TODO: Add other fields
+	int studentId = -1; // Student id assignment is the main control check to if data was succeed to get
+						// TODO: Add other fields
 };

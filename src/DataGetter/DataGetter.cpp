@@ -7,8 +7,18 @@ std::unordered_map<int, StudentData> DataGetter::idToStudentMap = {};
 
 StudentData DataGetter::GetStudentFromId(int studentId)
 {
-	/* This method can only be called with a commission member session */
-	if (!SessionManager::GetInstance().HasLoggedInAsCommissionMember() || !SessionManager::GetInstance().GetLoggedInCommissionMember())
+	/* This method can only be called with a commission member session, or a student session that is calling its own student data */
+	bool isCommissionMember = SessionManager::GetInstance().HasLoggedInAsCommissionMember() && SessionManager::GetInstance().GetLoggedInCommissionMember();
+	bool studentAllowed = false;
+	if (SessionManager::GetInstance().HasLoggedInAsStudent()) {
+		const Student* student = SessionManager::GetInstance().GetLoggedInStudent();
+
+		if (student) {
+			studentAllowed = (studentId == student->GetStudentId());
+		}
+	}
+
+	if (!isCommissionMember && !studentAllowed)
 		return {};
 
 	/* Student data does never change, so we can only load the data */

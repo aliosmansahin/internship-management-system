@@ -242,13 +242,11 @@ void InternshipManager::ReturnInternshipApplication(unsigned long long appId, co
 
     if (iter != internshipApplications.end())
     {
-        {
-            if (iter->second->status != InternshipApplicationStatus::APPLICATION_PENDING)
-                throw InternshipManagerErrorCodes::NOTFOUND404;
-            iter->second->status = InternshipApplicationStatus::APPLICATION_RETURNED;
+        if (iter->second->status != InternshipApplicationStatus::APPLICATION_PENDING)
+            throw InternshipManagerErrorCodes::NOTFOUND404;
+        iter->second->status = InternshipApplicationStatus::APPLICATION_RETURNED;
 
-            iter->second->rejectionReason = rejectionReason;
-        }
+        iter->second->rejectionReason = rejectionReason;
     }
 }
 
@@ -262,13 +260,11 @@ void InternshipManager::ApproveInternshipApplication(unsigned long long appId) c
 
     if (iter != internshipApplications.end())
     {
-        {
-            if (iter->second->status != InternshipApplicationStatus::APPLICATION_PENDING)
-                throw InternshipManagerErrorCodes::NOTFOUND404;
-            iter->second->status = InternshipApplicationStatus::APPLICATION_APPROVED;
+        if (iter->second->status != InternshipApplicationStatus::APPLICATION_PENDING)
+            throw InternshipManagerErrorCodes::NOTFOUND404;
+        iter->second->status = InternshipApplicationStatus::APPLICATION_APPROVED;
 
-            iter->second->rejectionReason = "";
-        }
+        iter->second->rejectionReason = "";
     }
 }
 

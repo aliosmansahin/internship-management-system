@@ -121,7 +121,7 @@ void HasApplicationFields::ConfirmInputsForCreating()
     std::cout << std::endl;
     std::cout << "Girdileriniz ile basvuru olusturulsun mu?" << std::endl;
 
-    auto confirmGroup = interactionManager->MakeInteractionGroup("confirm", false);
+    auto confirmGroup = interactionManager->MakeInteractionGroup("confirm");
     confirmGroup->AddInteraction("Girdileri Duzenle", [&]()
                                  { EditApplicationFields(); });
     confirmGroup->AddInteraction("Evet", [&]()
@@ -140,7 +140,7 @@ void HasApplicationFields::ConfirmInputsForUpdating()
     std::cout << std::endl;
     std::cout << "Basvuru girdiginiz verilerle guncellensin mi?" << std::endl;
 
-    auto confirmGroup = interactionManager->MakeInteractionGroup("confirm", false);
+    auto confirmGroup = interactionManager->MakeInteractionGroup("confirm");
     confirmGroup->AddInteraction("Girdileri Duzenle", [&]()
                                  { EditApplicationFields(); });
     confirmGroup->AddInteraction("Evet", [&]()

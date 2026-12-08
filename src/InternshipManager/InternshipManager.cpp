@@ -232,7 +232,12 @@ std::vector<InternshipApplicationListData> InternshipManager::GetAllPendingAppli
     return data;
 }
 
-InternshipApplicationData InternshipManager::ApproveInternshipApplication(unsigned long long appId) const
+void InternshipManager::ReturnInternshipApplication(unsigned long long appId, const std::string &rejectionReason)
+{
+    // TODO: Implement this
+}
+
+void InternshipManager::ApproveInternshipApplication(unsigned long long appId) const
 {
     if (!SessionManager::GetInstance().HasLoggedInAsCommissionMember() ||
         !SessionManager::GetInstance().GetLoggedInCommissionMember())

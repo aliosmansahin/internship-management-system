@@ -170,4 +170,40 @@ void ApplicationDetailsMenu::ApproveInternshipApplication()
 
 void ApplicationDetailsMenu::ReturnInternshipApplication()
 {
+    std::string rejectionReason = GetInputFromUser<std::string>("Iade Gerekcesi");
+
+    /*
+        This is the recursive function to return internship application,
+        to not add a new method to the class.
+        If it throws an exception that indicates InternshipManager has failed,
+        it will recall itself if user selects, or backs
+    */
+    std::function<void(const std::string &rr)> recursiveReturnFunc = [&](const std::string &rr)
+    {
+        try
+        {
+            InternshipManager::GetInstance().ReturnInternshipApplication(data.id, rejectionReason);
+        }
+        catch (InternshipManagerErrorCodes error)
+        {
+            std::cout << "Hata: " << InternshipManager::ErrorCodeToString(error) << std::endl;
+
+            auto tryAgainGroup = interactionManager->MakeInteractionGroup("try_again");
+
+            tryAgainGroup->AddInteraction("Tekrar Dene", [&]()
+                                          { recursiveReturnFunc(rr); });
+
+            interactionManager->UseNextGroup("try_again");
+
+            return;
+        }
+
+        std::cout << "Basvuru belirttiginiz gerekceyle reddedildi." << std::endl;
+
+        auto doneGroup = interactionManager->MakeInteractionGroup("done");
+
+        interactionManager->UseNextGroup("done");
+    };
+
+    recursiveReturnFunc(rejectionReason);
 }

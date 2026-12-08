@@ -87,7 +87,7 @@ public:
 
     std::vector<InternshipApplicationListData> GetAllPendingApplications() const;
 
-    void ApproveInternshipApplication(unsigned long long appId) const;
+    InternshipApplicationData ApproveInternshipApplication(unsigned long long appId) const;
 
     void ReturnInternshipApplication(unsigned long long appId, const std::string &rejectionReason);
 

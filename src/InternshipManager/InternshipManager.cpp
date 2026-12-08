@@ -232,6 +232,11 @@ std::vector<InternshipApplicationListData> InternshipManager::GetAllPendingAppli
     return data;
 }
 
+void InternshipManager::ReturnInternshipApplication(unsigned long long appId, const std::string &rejectionReason)
+{
+    // TODO: Implement this
+}
+
 void InternshipManager::ApproveInternshipApplication(unsigned long long appId) const
 {
     // TODO: Implement this

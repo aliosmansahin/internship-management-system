@@ -159,6 +159,10 @@ InternshipApplicationData InternshipManager::UpdateInternshipApplication(
 
     iter->second->requestedDays = requestedDays;
 
+    /* Switch back to pending status after editing the application */
+    iter->second->status = InternshipApplicationStatus::APPLICATION_PENDING;
+    iter->second->rejectionReason = "";
+
     return LoadInternshipApplicationData(iter->second.get());
 }
 

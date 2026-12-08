@@ -262,6 +262,8 @@ void InternshipManager::ApproveInternshipApplication(unsigned long long appId) c
             if (iter->second->status != InternshipApplicationStatus::APPLICATION_PENDING)
                 throw InternshipManagerErrorCodes::NOTFOUND404;
             iter->second->status = InternshipApplicationStatus::APPLICATION_APPROVED;
+
+            iter->second->rejectionReason = "";
         }
     }
 }

@@ -243,13 +243,14 @@ void InternshipManager::ApproveInternshipApplication(unsigned long long appId) c
         !SessionManager::GetInstance().GetLoggedInCommissionMember())
         throw InternshipManagerErrorCodes::UNAUTHORIZED;
 
-        auto iter = internshipApplications.find(appId);
+    auto iter = internshipApplications.find(appId);
 
-    if (iter != internshipApplications.end()) {
+    if (iter != internshipApplications.end())
+    {
         {
             if (iter->second->status != InternshipApplicationStatus::APPLICATION_PENDING)
                 throw InternshipManagerErrorCodes::NOTFOUND404;
-            iter->second->status= InternshipApplicationStatus::APPLICATION_RETURNED;
+            iter->second->status = InternshipApplicationStatus::APPLICATION_APPROVED;
         }
     }
 }

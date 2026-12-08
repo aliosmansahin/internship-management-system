@@ -232,9 +232,20 @@ std::vector<InternshipApplicationListData> InternshipManager::GetAllPendingAppli
     return data;
 }
 
-void InternshipManager::ReturnInternshipApplication(unsigned long long appId, const std::string &rejectionReason)
+std::string InternshipManager::ReturnInternshipApplication(unsigned long long appId, const std::string &rejectionReason)
 {
-    // TODO: Implement this
+    auto iter = internshipApplications.find(appId);
+
+    if (iter != internshipApplications.end())
+    {
+        {
+            if (iter->second->status != InternshipApplicationStatus::APPLICATION_PENDING)
+                throw InternshipManagerErrorCodes::NOTFOUND404;
+            iter->second->status = InternshipApplicationStatus::APPLICATION_RETURNED;
+
+            iter->second->rejectionReason = rejectionReason;
+        }
+    }
 }
 
 void InternshipManager::ApproveInternshipApplication(unsigned long long appId) const

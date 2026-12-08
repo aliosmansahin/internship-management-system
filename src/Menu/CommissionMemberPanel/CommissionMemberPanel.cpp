@@ -11,15 +11,7 @@ void CommissionMemberPanel::OnInit()
         MenuManager::GetInstance().NavigateMenu<PendingApplicationMenu>();
     });
 
-    mainGroup->AddInteraction("Basvuru Detaylarini Goruntule", [&]() {});
-
-    mainGroup->AddInteraction("Basvuruyu Onayla", [&]() {});
-
-    mainGroup->AddInteraction("Basvuruyu Iade Et", [&]() {});
-
     mainGroup->AddInteraction("Sonlandirma Taleplerini Listele", [&]() {});
-
-    mainGroup->AddInteraction("Sonlandirma Talebini Incele", [&]() {});
 
     mainGroup->AddInteraction("Staj Degerlendirmesi Yap", [&]() {});
 

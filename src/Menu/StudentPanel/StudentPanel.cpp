@@ -13,7 +13,7 @@ void StudentPanel::OnInit()
     mainGroup->AddInteraction("Basvurularimi Goruntule", [&]()
                               { MenuManager::GetInstance().NavigateMenu<MyApplicationsMenu>(); });
 
-    mainGroup->AddInteraction("Iade Edilen Basvuruyu Goruntule", [&]()
+    mainGroup->AddInteraction("Iade Edilen Basvurulari Duzenle", [&]()
                               { MenuManager::GetInstance().NavigateMenu<EditReturnedApplicationsMenu>(); });
 
     mainGroup->AddInteraction("Staj Sonlandirma Islemi", []() {});

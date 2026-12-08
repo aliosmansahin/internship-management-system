@@ -234,6 +234,10 @@ std::vector<InternshipApplicationListData> InternshipManager::GetAllPendingAppli
 
 void InternshipManager::ReturnInternshipApplication(unsigned long long appId, const std::string &rejectionReason)
 {
+    if (!SessionManager::GetInstance().HasLoggedInAsCommissionMember() ||
+        !SessionManager::GetInstance().GetLoggedInCommissionMember())
+        throw InternshipManagerErrorCodes::UNAUTHORIZED;
+
     auto iter = internshipApplications.find(appId);
 
     if (iter != internshipApplications.end())

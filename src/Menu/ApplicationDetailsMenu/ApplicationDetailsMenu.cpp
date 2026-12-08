@@ -1,6 +1,7 @@
 #include "ApplicationDetailsMenu.h"
 
 #include "InternshipManager.h"
+#include "SessionManager.h"
 
 void ApplicationDetailsMenu::OnInit()
 {
@@ -38,10 +39,20 @@ void ApplicationDetailsMenu::OnInit()
         InitHasApplicationFields(HasApplicationFieldsMode::UPDATE);
         SetFields(data);
 
-        if (data.status == InternshipApplicationStatus::APPLICATION_RETURNED) {
-            mainGroup->AddInteraction("Duzenle ve Tekrar Gonder", [&]() {
-                EditApplicationFields();
-                });
+        if (data.status == InternshipApplicationStatus::APPLICATION_RETURNED)
+        {
+            mainGroup->AddInteraction("Duzenle ve Tekrar Gonder", [&]()
+                                      { EditApplicationFields(); });
+        }
+
+        if (data.status == InternshipApplicationStatus::APPLICATION_PENDING &&
+            SessionManager::GetInstance().HasLoggedInAsCommissionMember())
+        {
+            mainGroup->AddInteraction("Onayla", [&]()
+                                      { ApproveInternshipApplication(); });
+
+            mainGroup->AddInteraction("Iade Et", [&]()
+                                      { ReturnInternshipApplication(); });
         }
     }
     else
@@ -128,4 +139,35 @@ void ApplicationDetailsMenu::OnShowContent()
     {
         std::cout << "Hata: Istenilen basvuru mevcut degil!" << std::endl;
     }
+}
+
+void ApplicationDetailsMenu::ApproveInternshipApplication()
+{
+    try
+    {
+        InternshipManager::GetInstance().ApproveInternshipApplication(data.id);
+    }
+    catch (InternshipManagerErrorCodes error)
+    {
+        std::cout << "Hata: " << InternshipManager::ErrorCodeToString(error) << std::endl;
+
+        auto tryAgainGroup = interactionManager->MakeInteractionGroup("try_again");
+
+        tryAgainGroup->AddInteraction("Tekrar Dene", [&]()
+                                      { ApproveInternshipApplication(); });
+
+        interactionManager->UseNextGroup("try_again");
+
+        return;
+    }
+
+    std::cout << "Basvuru onaylandi." << std::endl;
+
+    auto doneGroup = interactionManager->MakeInteractionGroup("done");
+
+    interactionManager->UseNextGroup("done");
+}
+
+void ApplicationDetailsMenu::ReturnInternshipApplication()
+{
 }

@@ -87,6 +87,8 @@ public:
 
     std::vector<InternshipApplicationListData> GetAllPendingApplications() const;
 
+    void ApproveInternshipApplication(unsigned long long appId) const;
+
     /* InternshipManagerErrorCodes -> string_view */
     static constexpr std::string_view ErrorCodeToString(InternshipManagerErrorCodes error) noexcept
     {
@@ -140,7 +142,7 @@ private:
     int GetStudentSemesterCountFromSession() const;
     int GetMajorFromSession() const;
 
-    InternshipApplicationData LoadInternshipApplicationData(InternshipApplication* app) const;
+    InternshipApplicationData LoadInternshipApplicationData(InternshipApplication *app) const;
 
 private:
     std::unordered_map<unsigned long long, std::unique_ptr<InternshipApplication>> internshipApplications;

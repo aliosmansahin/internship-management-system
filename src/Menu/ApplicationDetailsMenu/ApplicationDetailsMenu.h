@@ -20,6 +20,9 @@ public:
     void OnShowTitle() override;
     void OnShowContent() override;
 
+    void ApproveInternshipApplication();
+    void ReturnInternshipApplication();
+
 private:
     template <typename T>
     void WriteField(const std::string &title, const T &value, int titleWidth, const std::string &suffix = "", bool is_right = false);

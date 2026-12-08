@@ -232,6 +232,11 @@ std::vector<InternshipApplicationListData> InternshipManager::GetAllPendingAppli
     return data;
 }
 
+void InternshipManager::ApproveInternshipApplication(unsigned long long appId) const
+{
+    // TODO: Implement this
+}
+
 InternshipManager::InternshipManager()
 {
     /*
@@ -297,9 +302,10 @@ int InternshipManager::GetStudentSemesterCountFromSession() const
     return semesterCount;
 }
 
-InternshipApplicationData InternshipManager::LoadInternshipApplicationData(InternshipApplication* app) const
+InternshipApplicationData InternshipManager::LoadInternshipApplicationData(InternshipApplication *app) const
 {
-    if (!app) return {};
+    if (!app)
+        return {};
 
     InternshipApplicationData data = app->GetData();
     StudentData studentData = DataGetter::GetStudentFromId(data.studentId);

@@ -129,6 +129,9 @@ InternshipApplicationData InternshipManager::UpdateInternshipApplication(
     if (iter->second->studentId != studentID)
         throw InternshipManagerErrorCodes::NOTFOUND404;
 
+    if (iter->second->status != InternshipApplicationStatus::APPLICATION_RETURNED)
+        throw InternshipManagerErrorCodes::NOTFOUND404;
+
     iter->second->firmName = firmName;
 
     iter->second->firmAddress = firmAddress;

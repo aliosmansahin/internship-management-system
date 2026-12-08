@@ -40,6 +40,28 @@ InternshipApplicationData InternshipManager::CreateInternshipApplication(
     if (calculcatedWorkdays < 10)
         throw InternshipManagerErrorCodes::MINIMUM_10_DAYS_UNMET;
 
+    /*
+        TODO: (Yapılacak kontroller) (buraya daha eklerim belki)
+
+        - 4 yıl değil 4 yarı yıl olacak (8 i 4 ile değiş)
+        - Diğer kontroller doğru
+        
+        * Eklenecekler:
+        - İş yeri kontrol edilecek ve maks 40 gün izin verilecek (arge de 60 güne çıkacak)
+        - Öğrencinin 60 gün zorunlu stajı (bunun maks değer olup olmadığını bilmiyorum)
+        - Başvurunun staj başlangıcından 20 gün önce açılması gerekiyor (iade sonucundaki düzenlemelerde kontrol edilmeyecek)
+        - Tarihler kendi sistemleri sayesinde uygunluğu kontrol ediliyor (bitişin başlangıçtan sonra olması kontrolü burada yapılacak)
+        - Pazar günleri iş günü olarak sayılmıyor
+        - Cumartesi çalışma kontrol ediliyor
+        - Resmi tatiller kontrol ediliyor
+        - Staj yeri kontrolü (bunun için yetkili kişinin ünvanı kullanılacak,
+            seçenekler belli olduğundan kullanıcının yazı yazmasını engellemek yerine seçenek seçme sistemi eklenebilir)
+        - Stajın yapıldığı tarih dönem içinde olmayacak (burada bize dönem tarihleri verilmemiş,
+            ek olarak istisna tanımlanabilmesi gerekiyorsa bunun sadece belirtilmesi gerekiyor sanırım,
+            yani bir hata dönmek yerine başvuru oluşturulmasına izin verip kontrolü komisyona bırakabiliriz)
+    */
+
+
     // if ()
     //     throw InternshipManagerErrorCodes::SAME_COMPANY_40_DAYS_EXCEEDED;
     //

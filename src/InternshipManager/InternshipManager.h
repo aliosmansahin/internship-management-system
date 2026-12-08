@@ -89,7 +89,7 @@ public:
 
     void ApproveInternshipApplication(unsigned long long appId) const;
 
-    std::string ReturnInternshipApplication(unsigned long long appId, const std::string &rejectionReason);
+    void ReturnInternshipApplication(unsigned long long appId, const std::string &rejectionReason);
 
     /* InternshipManagerErrorCodes -> string_view */
     static constexpr std::string_view ErrorCodeToString(InternshipManagerErrorCodes error) noexcept

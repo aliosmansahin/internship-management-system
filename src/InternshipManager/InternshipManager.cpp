@@ -232,7 +232,7 @@ std::vector<InternshipApplicationListData> InternshipManager::GetAllPendingAppli
     return data;
 }
 
-std::string InternshipManager::ReturnInternshipApplication(unsigned long long appId, const std::string &rejectionReason)
+void InternshipManager::ReturnInternshipApplication(unsigned long long appId, const std::string &rejectionReason)
 {
     auto iter = internshipApplications.find(appId);
 

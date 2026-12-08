@@ -172,38 +172,32 @@ void ApplicationDetailsMenu::ReturnInternshipApplication()
 {
     std::string rejectionReason = GetInputFromUser<std::string>("Iade Gerekcesi");
 
-    /*
-        This is the recursive function to return internship application,
-        to not add a new method to the class.
-        If it throws an exception that indicates InternshipManager has failed,
-        it will recall itself if user selects, or backs
-    */
-    std::function<void(const std::string &rr)> recursiveReturnFunc = [&](const std::string &rr)
+    RecursiveReturnInternshipApplication(rejectionReason);
+}
+
+void ApplicationDetailsMenu::RecursiveReturnInternshipApplication(const std::string &rr)
+{
+    try
     {
-        try
-        {
-            InternshipManager::GetInstance().ReturnInternshipApplication(data.id, rejectionReason);
-        }
-        catch (InternshipManagerErrorCodes error)
-        {
-            std::cout << "Hata: " << InternshipManager::ErrorCodeToString(error) << std::endl;
+        InternshipManager::GetInstance().ReturnInternshipApplication(data.id, rr);
+    }
+    catch (InternshipManagerErrorCodes error)
+    {
+        std::cout << "Hata: " << InternshipManager::ErrorCodeToString(error) << std::endl;
 
-            auto tryAgainGroup = interactionManager->MakeInteractionGroup("try_again");
+        auto tryAgainGroup = interactionManager->MakeInteractionGroup("try_again");
 
-            tryAgainGroup->AddInteraction("Tekrar Dene", [&]()
-                                          { recursiveReturnFunc(rr); });
+        tryAgainGroup->AddInteraction("Tekrar Dene", [&]()
+                                      { RecursiveReturnInternshipApplication(rr); });
 
-            interactionManager->UseNextGroup("try_again");
+        interactionManager->UseNextGroup("try_again");
 
-            return;
-        }
+        return;
+    }
 
-        std::cout << "Basvuru belirttiginiz gerekceyle reddedildi." << std::endl;
+    std::cout << "Basvuru belirttiginiz gerekceyle reddedildi." << std::endl;
 
-        auto doneGroup = interactionManager->MakeInteractionGroup("done");
+    auto doneGroup = interactionManager->MakeInteractionGroup("done");
 
-        interactionManager->UseNextGroup("done");
-    };
-
-    recursiveReturnFunc(rejectionReason);
+    interactionManager->UseNextGroup("done");
 }

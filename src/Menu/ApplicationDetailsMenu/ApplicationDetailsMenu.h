@@ -24,6 +24,9 @@ public:
     void ReturnInternshipApplication();
 
 private:
+    void RecursiveReturnInternshipApplication(const std::string &rr); // Called from the ReturnInternshipApplication after getting the user input for rejection reason (rr)
+
+private:
     template <typename T>
     void WriteField(const std::string &title, const T &value, int titleWidth, const std::string &suffix = "", bool is_right = false);
 

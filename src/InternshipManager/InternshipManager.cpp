@@ -27,57 +27,27 @@ InternshipApplicationData InternshipManager::CreateInternshipApplication(
 
     Date applicationDate;
 
-    int calculcatedWorkdays = WorkdayCalculator::CalculateWorkdayCountBetweenDates(internshipStart, internshipEnd, !saturdayWorkStatus);
+    int calculatedWorkdays = WorkdayCalculator::CalculateWorkdayCountBetweenDates(internshipStart, internshipEnd, !saturdayWorkStatus);
 
-    if (calculcatedWorkdays != requestedDays)
-        throw InternshipManagerErrorCodes::CALCULATED_DAYS_UNEVEN;
+    InternshipApplicationInputData applicationInputData{
+        firmName,
+        firmAddress,
+        serviceField,
+        phoneNumber,
+        email,
+        website,
+        authorizedPersonFullname,
+        authorizedPersonDuty,
+        authorizedPersonEmail,
+        authorizedPersonTitle,
+        rdActivityStatus,
+        saturdayWorkStatus,
+        internshipStart,
+        internshipEnd,
+        requestedDays};
 
-    int semesterCount = GetStudentSemesterCountFromSession();
-
-    if (semesterCount < 8)
-        throw InternshipManagerErrorCodes::DEGREE_NOT_FINISHED;
-
-    if (calculcatedWorkdays < 10)
-        throw InternshipManagerErrorCodes::MINIMUM_10_DAYS_UNMET;
-
-    /*
-        TODO: (Yapılacak kontroller) (buraya daha eklerim belki)
-
-        - 4 yıl değil 4 yarı yıl olacak (8 i 4 ile değiş)
-        - Diğer kontroller doğru
-        
-        * Eklenecekler:
-        - İş yeri kontrol edilecek ve maks 40 gün izin verilecek (arge de 60 güne çıkacak)
-        - Öğrencinin 60 gün zorunlu stajı (bunun maks değer olup olmadığını bilmiyorum)
-        - Başvurunun staj başlangıcından 20 gün önce açılması gerekiyor (iade sonucundaki düzenlemelerde kontrol edilmeyecek)
-        - Tarihler kendi sistemleri sayesinde uygunluğu kontrol ediliyor (bitişin başlangıçtan sonra olması kontrolü burada yapılacak)
-        - Pazar günleri iş günü olarak sayılmıyor
-        - Cumartesi çalışma kontrol ediliyor
-        - Resmi tatiller kontrol ediliyor
-        - Staj yeri kontrolü (bunun için yetkili kişinin ünvanı kullanılacak,
-            seçenekler belli olduğundan kullanıcının yazı yazmasını engellemek yerine seçenek seçme sistemi eklenebilir)
-        - Stajın yapıldığı tarih dönem içinde olmayacak (burada bize dönem tarihleri verilmemiş,
-            ek olarak istisna tanımlanabilmesi gerekiyorsa bunun sadece belirtilmesi gerekiyor sanırım,
-            yani bir hata dönmek yerine başvuru oluşturulmasına izin verip kontrolü komisyona bırakabiliriz)
-    */
-
-
-    // if ()
-    //     throw InternshipManagerErrorCodes::SAME_COMPANY_40_DAYS_EXCEEDED;
-    //
-    // if ()
-    //     throw InternshipManagerErrorCodes::RND_COMPANY_60_DAYS_EXCEEDED;
-    //
-    // if ()
-    //     throw InternshipManagerErrorCodes::UNRELATED_FIELD;
-    //
-    // if ()
-    //     throw InternshipManagerErrorCodes::MISSING_QUALIFIED_ENGINEER;
-    //
-    // TODO:: check for workdays in company and company type, check field and qualified staff
-
-    if (applicationDate.GetDayDifferenceBetween(internshipStart) < 20)
-        throw InternshipManagerErrorCodes::MIN_20_DAYS_NOTICE_UNMET;
+    /* Throws if it fails */
+    CheckForInternshipApplicationInputsForCreating(applicationInputData, applicationDate, calculatedWorkdays);
 
     std::unique_ptr<InternshipApplication>
         newApplication(
@@ -100,7 +70,7 @@ InternshipApplicationData InternshipManager::CreateInternshipApplication(
                 internshipStart,
                 internshipEnd,
                 requestedDays,
-                calculcatedWorkdays));
+                calculatedWorkdays));
 
     InternshipApplicationData data = newApplication->GetData();
 
@@ -131,6 +101,27 @@ InternshipApplicationData InternshipManager::UpdateInternshipApplication(
 
     if (iter->second->status != InternshipApplicationStatus::APPLICATION_RETURNED)
         throw InternshipManagerErrorCodes::NOTFOUND404;
+
+    int calculatedWorkdays = WorkdayCalculator::CalculateWorkdayCountBetweenDates(internshipStart, internshipEnd, !saturdayWorkStatus);
+
+    InternshipApplicationInputData applicationInputData{
+        firmName,
+        firmAddress,
+        serviceField,
+        phoneNumber,
+        email,
+        website,
+        authorizedPersonFullname,
+        authorizedPersonDuty,
+        authorizedPersonEmail,
+        authorizedPersonTitle,
+        rdActivityStatus,
+        saturdayWorkStatus,
+        internshipStart,
+        internshipEnd,
+        requestedDays};
+
+    CheckForInternshipApplicationInputsForUpdating(applicationInputData, calculatedWorkdays);
 
     iter->second->firmName = firmName;
 
@@ -374,4 +365,70 @@ InternshipApplicationData InternshipManager::LoadInternshipApplicationData(Inter
     data.studentData = studentData;
 
     return data;
+}
+
+void InternshipManager::CheckForInternshipApplicationInputsForCreating(const InternshipApplicationInputData &data, const Date &applicationDate, int calculatedWorkdays)
+{
+    /* Checks only the creating fields */
+    if (applicationDate.GetDayDifferenceBetween(data.internshipStart) < 20)
+        throw InternshipManagerErrorCodes::MIN_20_DAYS_NOTICE_UNMET;
+
+    CheckForInternshipApplicationInputsForGeneralFields(data, calculatedWorkdays);
+}
+
+void InternshipManager::CheckForInternshipApplicationInputsForUpdating(const InternshipApplicationInputData &data, int calculatedWorkdays)
+{
+    // TODO: Add checks for update-only fields
+
+    CheckForInternshipApplicationInputsForGeneralFields(data, calculatedWorkdays);
+}
+
+void InternshipManager::CheckForInternshipApplicationInputsForGeneralFields(const InternshipApplicationInputData &data, int calculatedWorkdays)
+{
+    /* Check the general fields (both updating and creating checks them) */
+    if (calculatedWorkdays != data.requestedDays)
+        throw InternshipManagerErrorCodes::CALCULATED_DAYS_UNEVEN;
+
+    int semesterCount = GetStudentSemesterCountFromSession();
+
+    if (semesterCount < 8)
+        throw InternshipManagerErrorCodes::DEGREE_NOT_FINISHED;
+
+    if (calculatedWorkdays < 10)
+        throw InternshipManagerErrorCodes::MINIMUM_10_DAYS_UNMET;
+
+    /*
+        TODO: (Yapılacak kontroller) (buraya daha eklerim belki)
+
+        - 4 yıl değil 4 yarı yıl olacak (8 i 4 ile değiş)
+        - Diğer kontroller doğru
+
+        * Eklenecekler:
+        - İş yeri kontrol edilecek ve maks 40 gün izin verilecek (arge de 60 güne çıkacak)
+        - Öğrencinin 60 gün zorunlu stajı (bunun maks değer olup olmadığını bilmiyorum)
+        - Başvurunun staj başlangıcından 20 gün önce açılması gerekiyor (iade sonucundaki düzenlemelerde kontrol edilmeyecek)
+        - Tarihler kendi sistemleri sayesinde uygunluğu kontrol ediliyor (bitişin başlangıçtan sonra olması kontrolü burada yapılacak)
+        - Pazar günleri iş günü olarak sayılmıyor
+        - Cumartesi çalışma kontrol ediliyor
+        - Resmi tatiller kontrol ediliyor
+        - Staj yeri kontrolü (bunun için yetkili kişinin ünvanı kullanılacak,
+            seçenekler belli olduğundan kullanıcının yazı yazmasını engellemek yerine seçenek seçme sistemi eklenebilir)
+        - Stajın yapıldığı tarih dönem içinde olmayacak (burada bize dönem tarihleri verilmemiş,
+            ek olarak istisna tanımlanabilmesi gerekiyorsa bunun sadece belirtilmesi gerekiyor sanırım,
+            yani bir hata dönmek yerine başvuru oluşturulmasına izin verip kontrolü komisyona bırakabiliriz)
+    */
+
+    // if ()
+    //     throw InternshipManagerErrorCodes::SAME_COMPANY_40_DAYS_EXCEEDED;
+    //
+    // if ()
+    //     throw InternshipManagerErrorCodes::RND_COMPANY_60_DAYS_EXCEEDED;
+    //
+    // if ()
+    //     throw InternshipManagerErrorCodes::UNRELATED_FIELD;
+    //
+    // if ()
+    //     throw InternshipManagerErrorCodes::MISSING_QUALIFIED_ENGINEER;
+    //
+    // TODO:: check for workdays in company and company type, check field and qualified staff
 }

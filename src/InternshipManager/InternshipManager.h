@@ -10,6 +10,7 @@
 
 #include "InternshipApplicationListData.h"
 #include "InternshipApplicationData.h"
+#include "InternshipApplicationInputData.h"
 
 enum class InternshipManagerErrorCodes
 {
@@ -145,6 +146,10 @@ private:
     int GetMajorFromSession() const;
 
     InternshipApplicationData LoadInternshipApplicationData(InternshipApplication *app) const;
+
+    void CheckForInternshipApplicationInputsForCreating(const InternshipApplicationInputData &data, const Date &applicationDate, int calculatedWorkdays); // Throws if it fails
+    void CheckForInternshipApplicationInputsForUpdating(const InternshipApplicationInputData &data, int calculatedWorkdays);
+    void CheckForInternshipApplicationInputsForGeneralFields(const InternshipApplicationInputData &data, int calculatedWorkdays); // To prevent code duplication
 
 private:
     std::unordered_map<unsigned long long, std::unique_ptr<InternshipApplication>> internshipApplications;

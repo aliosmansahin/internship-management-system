@@ -192,6 +192,7 @@ void HasApplicationFields::CreateApplication()
 
     if (!testResult.errors.empty())
     {
+        std::cout << std::endl;
         std::cout << "Basvuru olusturma asagidaki nedenlerle basarisiz oldu:" << std::endl;
 
         for (const auto& error : testResult.errors)
@@ -224,6 +225,10 @@ void HasApplicationFields::CreateApplication()
         }
         catch (InternshipManagerErrorCodes error)
         {
+            std::cout << std::endl;
+            std::cout << "Basvuru olusturulamadi!" << std::endl;
+            std::cout << "HATA: " << InternshipManager::ErrorCodeToString(error) << std::endl;
+
             goto application_creation_failure;
         }
 
@@ -232,10 +237,6 @@ void HasApplicationFields::CreateApplication()
 
 application_creation_failure: // GOTO label for failure
     {
-        std::cout << std::endl;
-        std::cout << "Basvuru olusturulamadi!" << std::endl;
-        //The error loggin here is removed beacuse of the test above
-
         auto errorGroup = interactionManager->MakeInteractionGroup("error");
         errorGroup->AddInteraction("Girdileri Duzenle", [&]()
             { EditApplicationFields(); });
@@ -295,6 +296,7 @@ void HasApplicationFields::UpdateApplication()
 
     if (!testResult.errors.empty())
     {
+        std::cout << std::endl;
         std::cout << "Basvuru guncelleme asagidaki nedenlerle basarisiz oldu:" << std::endl;
 
         for (const auto& error : testResult.errors)
@@ -329,6 +331,10 @@ void HasApplicationFields::UpdateApplication()
         }
         catch (InternshipManagerErrorCodes error)
         {
+            std::cout << std::endl;
+            std::cout << "Basvuru guncellenemedi!" << std::endl;
+            std::cout << "HATA: " << InternshipManager::ErrorCodeToString(error) << std::endl;
+
             goto application_updating_failure;
         }
 
@@ -337,10 +343,6 @@ void HasApplicationFields::UpdateApplication()
 
 application_updating_failure: // GOTO label for failure
     {
-        std::cout << std::endl;
-        std::cout << "Basvuru guncellenemedi!" << std::endl;
-        //The error loggin here is removed beacuse of the test above
-
         auto errorGroup = interactionManager->MakeInteractionGroup("error");
         errorGroup->AddInteraction("Girdileri Duzenle", [&]()
             { EditApplicationFields(); });

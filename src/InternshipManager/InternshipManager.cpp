@@ -270,6 +270,39 @@ void InternshipManager::ReturnInternshipApplication(unsigned long long appId, co
     }
 }
 
+void InternshipManager::TestInternshipApplicationInputsForCreating(const std::string &firmName, const std::string &firmAddress, const std::string &serviceField, unsigned long long phoneNumber, const std::string &email, const std::string &website, const std::string &authorizedPersonFullname, const std::string &authorizedPersonDuty, const std::string &authorizedPersonEmail, const std::string &authorizedPersonTitle, bool rdActivityStatus, bool saturdayWorkStatus, const Date &internshipStart, const Date &internshipEnd, int requestedDays)
+{
+    /* Local error list for this request, ScopeGuard prevents the dangling pointer */
+    DiagnosticCollector<InternshipManagerErrorCodes> errorLocale;
+    ScopeGuard<DiagnosticCollector<InternshipManagerErrorCodes>> errorGuard(errorCollector, errorLocale);
+
+    int studentId = GetStudentIdFromSession();
+
+    Date applicationDate;
+
+    int calculatedWorkdays = WorkdayCalculator::CalculateWorkdayCountBetweenDates(internshipStart, internshipEnd, !saturdayWorkStatus);
+
+    InternshipApplicationInputData applicationInputData{
+        firmName,
+        firmAddress,
+        serviceField,
+        phoneNumber,
+        email,
+        website,
+        authorizedPersonFullname,
+        authorizedPersonDuty,
+        authorizedPersonEmail,
+        authorizedPersonTitle,
+        rdActivityStatus,
+        saturdayWorkStatus,
+        internshipStart,
+        internshipEnd,
+        requestedDays};
+
+    /* Throws if it fails */
+    CheckForInternshipApplicationInputsForCreating(applicationInputData, applicationDate, calculatedWorkdays);
+}
+
 void InternshipManager::ApproveInternshipApplication(unsigned long long appId) const
 {
     if (!SessionManager::GetInstance().HasLoggedInAsCommissionMember() ||

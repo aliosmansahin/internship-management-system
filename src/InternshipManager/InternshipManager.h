@@ -12,6 +12,9 @@
 #include "InternshipApplicationData.h"
 #include "InternshipApplicationInputData.h"
 
+#include "ScopeGuard.h"
+#include "DiagnosticCollector.h"
+
 enum class InternshipManagerErrorCodes
 {
     UNAUTHORIZED,                     // Boyle bir oturum bulunamadi.
@@ -92,6 +95,24 @@ public:
 
     void ReturnInternshipApplication(unsigned long long appId, const std::string &rejectionReason);
 
+public:
+    void TestInternshipApplicationInputsForCreating(const std::string &firmName,
+                                                    const std::string &firmAddress,
+                                                    const std::string &serviceField,
+                                                    unsigned long long phoneNumber,
+                                                    const std::string &email,
+                                                    const std::string &website,
+                                                    const std::string &authorizedPersonFullname,
+                                                    const std::string &authorizedPersonDuty,
+                                                    const std::string &authorizedPersonEmail,
+                                                    const std::string &authorizedPersonTitle,
+                                                    bool rdActivityStatus,
+                                                    bool saturdayWorkStatus,
+                                                    const Date &internshipStart,
+                                                    const Date &internshipEnd,
+                                                    int requestedDays);
+
+public:
     /* InternshipManagerErrorCodes -> string_view */
     static constexpr std::string_view ErrorCodeToString(InternshipManagerErrorCodes error) noexcept
     {
@@ -152,6 +173,19 @@ private:
     void CheckForInternshipApplicationInputsForGeneralFields(const InternshipApplicationInputData &data, int calculatedWorkdays); // To prevent code duplication
 
     bool CheckFirmAllowed(const InternshipApplicationInputData &data); // Throws error code if the max days of work in that firm is exceeded
+
+private:
+    /* Diagnostic collectors (warnings and errors) */
+    /*
+        Why we use class member pointer of error list:
+
+        Each calls for create, update, etc.. (the requests) (actually might occur an error),
+        if there is an error or error list, we will give them to the user,
+        We might use a lot of functions, and in each function, we have to access the error list of the requested
+        process, the solution is to create an error list inside the request function,
+        and with scope guard, we will prevent dangling pointer after the request is over
+    */
+    DiagnosticCollector<InternshipManagerErrorCodes> *errorCollector;
 
 private:
     std::unordered_map<unsigned long long, std::unique_ptr<InternshipApplication>> internshipApplications;

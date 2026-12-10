@@ -15,6 +15,8 @@
 #include "ScopeGuard.h"
 #include "DiagnosticCollector.h"
 
+#include "TestResult.h"
+
 enum class InternshipManagerErrorCodes
 {
     UNAUTHORIZED,                     // Boyle bir oturum bulunamadi.
@@ -96,7 +98,7 @@ public:
     void ReturnInternshipApplication(unsigned long long appId, const std::string &rejectionReason);
 
 public:
-    void TestInternshipApplicationInputsForCreating(const std::string &firmName,
+    TestResult TestInternshipApplicationInputsForCreating(const std::string &firmName,
                                                     const std::string &firmAddress,
                                                     const std::string &serviceField,
                                                     unsigned long long phoneNumber,

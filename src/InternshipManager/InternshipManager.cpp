@@ -89,6 +89,9 @@ InternshipApplicationData InternshipManager::UpdateInternshipApplication(
     const std::string &authorizedPersonEmail, const std::string &authorizedPersonTitle, bool rdActivityStatus,
     bool saturdayWorkStatus, const Date &internshipStart, const Date &internshipEnd, int requestedDays)
 {
+    DiagnosticCollector<InternshipManagerErrorCodes> errorLocal(true); // Any additions throw
+    ScopeGuard<DiagnosticCollector<InternshipManagerErrorCodes>> guard(errorCollector, errorLocal);
+
     int studentID = GetStudentIdFromSession();
 
     auto iter = internshipApplications.find(applicationIdToUpdate);

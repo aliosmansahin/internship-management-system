@@ -391,23 +391,26 @@ void InternshipManager::CheckForInternshipApplicationInputsForGeneralFields(cons
 
     int semesterCount = GetStudentSemesterCountFromSession();
 
-    if (semesterCount < 8)
+    if (semesterCount < 4)
         throw InternshipManagerErrorCodes::DEGREE_NOT_FINISHED;
 
     if (calculatedWorkdays < 10)
         throw InternshipManagerErrorCodes::MINIMUM_10_DAYS_UNMET;
 
+    if (data.internshipStart.IsAfterOrSameAs(data.internshipEnd))
+        throw InternshipManagerErrorCodes::INVALID_DATE_RANGE;
+
     /*
         TODO: (Yapılacak kontroller) (buraya daha eklerim belki)
 
-        - 4 yıl değil 4 yarı yıl olacak (8 i 4 ile değiş)
+        - 4 yıl değil 4 yarı yıl olacak (8 i 4 ile değiş) - Tamam
         - Diğer kontroller doğru
 
         * Eklenecekler:
         - İş yeri kontrol edilecek ve maks 40 gün izin verilecek (arge de 60 güne çıkacak)
         - Öğrencinin 60 gün zorunlu stajı (bunun maks değer olup olmadığını bilmiyorum)
-        - Başvurunun staj başlangıcından 20 gün önce açılması gerekiyor (iade sonucundaki düzenlemelerde kontrol edilmeyecek)
-        - Tarihler kendi sistemleri sayesinde uygunluğu kontrol ediliyor (bitişin başlangıçtan sonra olması kontrolü burada yapılacak)
+        - Başvurunun staj başlangıcından 20 gün önce açılması gerekiyor (iade sonucundaki düzenlemelerde kontrol edilmeyecek) - Tamam
+        - Tarihler kendi sistemleri sayesinde uygunluğu kontrol ediliyor (bitişin başlangıçtan sonra olması kontrolü burada yapılacak) - Tamam
         - Pazar günleri iş günü olarak sayılmıyor
         - Cumartesi çalışma kontrol ediliyor
         - Resmi tatiller kontrol ediliyor
@@ -416,6 +419,11 @@ void InternshipManager::CheckForInternshipApplicationInputsForGeneralFields(cons
         - Stajın yapıldığı tarih dönem içinde olmayacak (burada bize dönem tarihleri verilmemiş,
             ek olarak istisna tanımlanabilmesi gerekiyorsa bunun sadece belirtilmesi gerekiyor sanırım,
             yani bir hata dönmek yerine başvuru oluşturulmasına izin verip kontrolü komisyona bırakabiliriz)
+
+        * 2. Eklemeler:
+        - Burada bir kontrol sırası olacak - hızlı olan kontroller önce
+        - Bazı ek hata kodları eklememiz gerekebilir
+        - Bazı hata kodları da gereksiz sanırım
     */
 
     // if ()

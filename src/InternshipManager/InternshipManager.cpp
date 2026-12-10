@@ -400,6 +400,8 @@ void InternshipManager::CheckForInternshipApplicationInputsForGeneralFields(cons
     if (data.internshipStart.IsAfterOrSameAs(data.internshipEnd))
         throw InternshipManagerErrorCodes::INVALID_DATE_RANGE;
 
+    CheckFirmAllowed(data); // Throws an error code if the check fails, TODO: Returns always true for now
+
     /*
         TODO: (Yapılacak kontroller) (buraya daha eklerim belki)
 
@@ -424,19 +426,46 @@ void InternshipManager::CheckForInternshipApplicationInputsForGeneralFields(cons
         - Burada bir kontrol sırası olacak - hızlı olan kontroller önce
         - Bazı ek hata kodları eklememiz gerekebilir
         - Bazı hata kodları da gereksiz sanırım
+
+        * 3. Eklemeler:
+        - Buraya bazı değerlerin kontrol edilmesi gerekirken eğer karşılamıyorsa
+            uyarı çıkartarak başvurunun oluşturulmasına izin verilmesi gerekiyor (sanırım).
+            Bunun için error codes yanına warning leri de tutabileceğimiz bir warning codes eklenebilir,
+            fakat throw etmek sorun oluşturacaktır, çünkü sadece tek bir warning throw edilebilir,
+            bir throw listesi oluşturup bunu throw edebiliriz. eğer empty değilse throw liste deriz
+            sonra bu listedeki tüm hataları veya uyarıları gösterebiliriz,
+            ek olarak yeni bir fonksiyon ekleyip göndermeden önce test ettirip uyarılar varsa daha
+            create e gelmeden kullanıcıya gösterebiliriz, bu da bize daha iyi bir ui verir.
+            Fakat şu sıkıntıları var, biz daha önce hep tek uyarı ya da hata gönderdik,
+            bunu yaparsak throwing mekanizmasından vazgeçmemiz gerekiyor. Parametre temelli listeye geçebiliriz belki
+            aslında throwing mekanizmasını arkaplanda kendisi listeye ekleyen bir sistem yapsak güzel olabilir.
+            sanırım yapılabilir.......
+            Buraya nedeni olmayan error 418 yazcam.
+            Test fonksiyonunu ise kullanıcı tarafında öncelikle çağırıp bir sorun varmı diye döneceğiz.
+
+        - Bazı kontrollerin sanırım derecelendirme de de uygulanması gerekecek, ama şuan için düşünmeye gerek yok
     */
 
-    // if ()
-    //     throw InternshipManagerErrorCodes::SAME_COMPANY_40_DAYS_EXCEEDED;
-    //
-    // if ()
-    //     throw InternshipManagerErrorCodes::RND_COMPANY_60_DAYS_EXCEEDED;
-    //
     // if ()
     //     throw InternshipManagerErrorCodes::UNRELATED_FIELD;
     //
     // if ()
     //     throw InternshipManagerErrorCodes::MISSING_QUALIFIED_ENGINEER;
-    //
-    // TODO:: check for workdays in company and company type, check field and qualified staff
+}
+
+bool InternshipManager::CheckFirmAllowed(const InternshipApplicationInputData &data)
+{
+    /* TODO: Should ask the teacher to find out what type of application are counted here */
+
+    /* NOTE: This function only checks the names of the firms */
+
+    int studentId = GetStudentIdFromSession();
+    std::string firmToWork = data.firmName;
+
+    /* For each all internships of the student */
+    for (const auto &[id, app] : internshipApplications)
+    {
+    }
+
+    return true; // TODO: Return the real result
 }

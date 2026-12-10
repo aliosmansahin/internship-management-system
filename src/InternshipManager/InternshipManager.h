@@ -151,6 +151,8 @@ private:
     void CheckForInternshipApplicationInputsForUpdating(const InternshipApplicationInputData &data, int calculatedWorkdays);
     void CheckForInternshipApplicationInputsForGeneralFields(const InternshipApplicationInputData &data, int calculatedWorkdays); // To prevent code duplication
 
+    bool CheckFirmAllowed(const InternshipApplicationInputData &data); // Throws error code if the max days of work in that firm is exceeded
+
 private:
     std::unordered_map<unsigned long long, std::unique_ptr<InternshipApplication>> internshipApplications;
 };

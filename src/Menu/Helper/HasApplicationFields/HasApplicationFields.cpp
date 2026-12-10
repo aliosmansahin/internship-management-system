@@ -272,51 +272,96 @@ void HasApplicationFields::EditApplicationFields()
 
 void HasApplicationFields::UpdateApplication()
 {
-    try
+    /*
+        Same as creation logic, See CreateApplication function
+    */
+    TestResult testResult = InternshipManager::GetInstance()
+        .TestInternshipApplicationInputsForUpdating(id,
+            firmName,
+            firmAddress,
+            serviceField,
+            phoneNumber,
+            email,
+            website,
+            authorizedPersonFullname,
+            authorizedPersonDuty,
+            authorizedPersonEmail,
+            authorizedPersonTitle,
+            rdActivityStatus,
+            saturdayWorkStatus,
+            internshipStart,
+            internshipEnd,
+            requestedDays);
+
+    if (!testResult.errors.empty())
     {
-         InternshipManager::GetInstance()
-             .UpdateInternshipApplication(
-                 id,
-                 firmName,
-                 firmAddress,
-                 serviceField,
-                 phoneNumber,
-                 email,
-                 website,
-                 authorizedPersonFullname,
-                 authorizedPersonDuty,
-                 authorizedPersonEmail,
-                 authorizedPersonTitle,
-                 rdActivityStatus,
-                 saturdayWorkStatus,
-                 internshipStart,
-                 internshipEnd,
-                 requestedDays);
+        std::cout << "Basvuru guncelleme asagidaki nedenlerle basarisiz oldu:" << std::endl;
+
+        for (const auto& error : testResult.errors)
+        {
+            std::cout << " - " << InternshipManager::ErrorCodeToString(error) << std::endl;
+        }
+
+        goto application_updating_failure;
     }
-    catch (InternshipManagerErrorCodes error)
+    else
+    {
+        try
+        {
+            InternshipManager::GetInstance()
+                .UpdateInternshipApplication(
+                    id,
+                    firmName,
+                    firmAddress,
+                    serviceField,
+                    phoneNumber,
+                    email,
+                    website,
+                    authorizedPersonFullname,
+                    authorizedPersonDuty,
+                    authorizedPersonEmail,
+                    authorizedPersonTitle,
+                    rdActivityStatus,
+                    saturdayWorkStatus,
+                    internshipStart,
+                    internshipEnd,
+                    requestedDays);
+        }
+        catch (InternshipManagerErrorCodes error)
+        {
+            goto application_updating_failure;
+        }
+
+        goto application_updating_success;
+    }
+
+application_updating_failure: // GOTO label for failure
     {
         std::cout << std::endl;
         std::cout << "Basvuru guncellenemedi!" << std::endl;
-        std::cout << "Hata: " << InternshipManager::ErrorCodeToString(error) << std::endl;
+        //The error loggin here is removed beacuse of the test above
 
         auto errorGroup = interactionManager->MakeInteractionGroup("error");
         errorGroup->AddInteraction("Girdileri Duzenle", [&]()
-                                   { EditApplicationFields(); });
+            { EditApplicationFields(); });
         errorGroup->AddInteraction("Yeniden Dene", [&]()
-                                   { HandleApplicationByMode(); });
+            { HandleApplicationByMode(); });
 
         interactionManager->UseNextGroup("error");
 
         return;
     }
 
-    std::cout << std::endl;
+application_updating_success: // GOTO label for success
+    {
+        std::cout << std::endl;
 
-    std::cout << "Basvuru guncellendi" << std::endl;
+        std::cout << "Basvuru guncellendi" << std::endl;
 
-    auto doneGroup = interactionManager->MakeInteractionGroup("done");
+        auto doneGroup = interactionManager->MakeInteractionGroup("done");
 
-    interactionManager->UseNextGroup("done");
+        interactionManager->UseNextGroup("done");
+    }
 }
 
 void HasApplicationFields::MakeApplicationFieldGroup()

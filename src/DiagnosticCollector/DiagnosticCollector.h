@@ -6,9 +6,21 @@ template <typename DiagnosticType>
 class DiagnosticCollector
 {
 public:
+    DiagnosticCollector() : throwWhenAdding(false) {}
+    explicit DiagnosticCollector(bool throwWhenAdding) : throwWhenAdding(throwWhenAdding) {}
+
+public:
     void Add(DiagnosticType diag)
     {
-        items.push_back(diag);
+        /* While adding, if user marked this collector to throw the diagnostic, do not push_back (just throw) */
+        if (throwWhenAdding)
+        {
+            throw diag;
+        }
+        else
+        {
+            items.push_back(diag);
+        }
     }
 
     bool Empty() const { return items.empty(); }
@@ -17,4 +29,7 @@ public:
 
 private:
     std::vector<DiagnosticType> items;
+
+private:
+    bool throwWhenAdding; // TODO: Consider making it compile time calculated
 };

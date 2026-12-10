@@ -318,6 +318,56 @@ TestResult InternshipManager::TestInternshipApplicationInputsForCreating(const s
     return testResult;
 }
 
+TestResult InternshipManager::TestInternshipApplicationInputsForUpdating(unsigned long long applicationIdToUpdate, const std::string& firmName, const std::string& firmAddress, const std::string& serviceField, unsigned long long phoneNumber, const std::string& email, const std::string& website, const std::string& authorizedPersonFullname, const std::string& authorizedPersonDuty, const std::string& authorizedPersonEmail, const std::string& authorizedPersonTitle, bool rdActivityStatus, bool saturdayWorkStatus, const Date& internshipStart, const Date& internshipEnd, int requestedDays)
+{
+    /* Local error list for this request, ScopeGuard prevents the dangling pointer */
+    DiagnosticCollector<InternshipManagerErrorCodes> errorLocal;
+    ScopeGuard<DiagnosticCollector<InternshipManagerErrorCodes>> errorGuard(errorCollector, errorLocal);
+
+    int studentID = -1;
+    try {
+        studentID = GetStudentIdFromSession();
+    }
+    catch (InternshipManagerErrorCodes error) {
+        return TestResult{ /*vector<InternshipManagerErrorCodes>*/{ InternshipManagerErrorCodes::UNAUTHORIZED } };
+    }
+
+    auto iter = internshipApplications.find(applicationIdToUpdate);
+    // Check if the logged in user created this application
+    if (iter == internshipApplications.end() ||
+        !iter->second || !iter->second.get() ||
+        iter->second->studentId != studentID ||
+        iter->second->status != InternshipApplicationStatus::APPLICATION_RETURNED)
+        return TestResult{ /*vector<InternshipManagerErrorCodes>*/{ InternshipManagerErrorCodes::NOTFOUND404 } };
+
+    int calculatedWorkdays = WorkdayCalculator::CalculateWorkdayCountBetweenDates(internshipStart, internshipEnd, !saturdayWorkStatus);
+
+    InternshipApplicationInputData applicationInputData{
+        firmName,
+        firmAddress,
+        serviceField,
+        phoneNumber,
+        email,
+        website,
+        authorizedPersonFullname,
+        authorizedPersonDuty,
+        authorizedPersonEmail,
+        authorizedPersonTitle,
+        rdActivityStatus,
+        saturdayWorkStatus,
+        internshipStart,
+        internshipEnd,
+        requestedDays };
+
+    CheckForInternshipApplicationInputsForUpdating(applicationInputData, calculatedWorkdays);
+
+    std::vector<InternshipManagerErrorCodes> errors = errorLocal.GetDiagnostics();
+
+    TestResult testResult{ errors };
+
+    return testResult;
+}
+
 void InternshipManager::ApproveInternshipApplication(unsigned long long appId) const
 {
     if (!SessionManager::GetInstance().HasLoggedInAsCommissionMember() ||

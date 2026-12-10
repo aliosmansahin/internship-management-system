@@ -162,50 +162,101 @@ void HasApplicationFields::HandleApplicationByMode()
 
 void HasApplicationFields::CreateApplication()
 {
-    try
+    /*
+        Updated logic here:
+
+        From now on, InternshipManager provides tests for creation and updating
+        internship applications. So we have done some updates here,
+        Test functions return an error list which can be usable while showing them to user.
+        We call them before the main logic,
+        thats because they throw the first error that happens.
+        We can think that if the test gives us no error, so the main logic will be run properly
+    */
+
+    TestResult testResult = InternshipManager::GetInstance()
+        .TestInternshipApplicationInputsForCreating(firmName,
+            firmAddress,
+            serviceField,
+            phoneNumber,
+            email,
+            website,
+            authorizedPersonFullname,
+            authorizedPersonDuty,
+            authorizedPersonEmail,
+            authorizedPersonTitle,
+            rdActivityStatus,
+            saturdayWorkStatus,
+            internshipStart,
+            internshipEnd,
+            requestedDays);
+
+    if (!testResult.errors.empty())
     {
-        InternshipManager::GetInstance()
-            .CreateInternshipApplication(
-                firmName,
-                firmAddress,
-                serviceField,
-                phoneNumber,
-                email,
-                website,
-                authorizedPersonFullname,
-                authorizedPersonDuty,
-                authorizedPersonEmail,
-                authorizedPersonTitle,
-                rdActivityStatus,
-                saturdayWorkStatus,
-                internshipStart,
-                internshipEnd,
-                requestedDays);
+        std::cout << "Basvuru olusturma asagidaki nedenlerle basarisiz oldu:" << std::endl;
+
+        for (const auto& error : testResult.errors)
+        {
+            std::cout << " - " << InternshipManager::ErrorCodeToString(error) << std::endl;
+        }
+
+        goto application_creation_failure;
     }
-    catch (InternshipManagerErrorCodes error)
+    else {
+        try
+        {
+            InternshipManager::GetInstance()
+                .CreateInternshipApplication(
+                    firmName,
+                    firmAddress,
+                    serviceField,
+                    phoneNumber,
+                    email,
+                    website,
+                    authorizedPersonFullname,
+                    authorizedPersonDuty,
+                    authorizedPersonEmail,
+                    authorizedPersonTitle,
+                    rdActivityStatus,
+                    saturdayWorkStatus,
+                    internshipStart,
+                    internshipEnd,
+                    requestedDays);
+        }
+        catch (InternshipManagerErrorCodes error)
+        {
+            goto application_creation_failure;
+        }
+
+        goto application_creation_success;
+    }
+
+application_creation_failure: // GOTO label for failure
     {
         std::cout << std::endl;
         std::cout << "Basvuru olusturulamadi!" << std::endl;
-        std::cout << "Hata: " << InternshipManager::ErrorCodeToString(error) << std::endl;
+        //The error loggin here is removed beacuse of the test above
 
         auto errorGroup = interactionManager->MakeInteractionGroup("error");
         errorGroup->AddInteraction("Girdileri Duzenle", [&]()
-                                   { EditApplicationFields(); });
+            { EditApplicationFields(); });
         errorGroup->AddInteraction("Yeniden Dene", [&]()
-                                   { HandleApplicationByMode(); });
+            { HandleApplicationByMode(); });
 
         interactionManager->UseNextGroup("error");
 
         return;
     }
 
-    std::cout << std::endl;
+application_creation_success: // GOTO label for success
+    {
+        std::cout << std::endl;
 
-    std::cout << "Basvuru olusturuldu" << std::endl;
+        std::cout << "Basvuru olusturuldu" << std::endl;
 
-    auto doneGroup = interactionManager->MakeInteractionGroup("done");
+        auto doneGroup = interactionManager->MakeInteractionGroup("done");
 
-    interactionManager->UseNextGroup("done");
+        interactionManager->UseNextGroup("done");
+    }
 }
 
 void HasApplicationFields::EditApplicationFields()

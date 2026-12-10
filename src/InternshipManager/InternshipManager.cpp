@@ -30,7 +30,14 @@ InternshipApplicationData InternshipManager::CreateInternshipApplication(
 
     Date applicationDate;
 
-    int calculatedWorkdays = WorkdayCalculator::CalculateWorkdayCountBetweenDates(internshipStart, internshipEnd, !saturdayWorkStatus);
+    int calculatedWorkdays = -1;
+
+    try {
+        calculatedWorkdays = WorkdayCalculator::CalculateWorkdayCountBetweenDates(internshipStart, internshipEnd, !saturdayWorkStatus);
+    }
+    catch (std::exception e) {
+        throw InternshipManagerErrorCodes::INVALID_DATE_RANGE;
+    }
 
     InternshipApplicationInputData applicationInputData{
         firmName,
@@ -108,7 +115,14 @@ InternshipApplicationData InternshipManager::UpdateInternshipApplication(
     if (iter->second->status != InternshipApplicationStatus::APPLICATION_RETURNED)
         throw InternshipManagerErrorCodes::NOTFOUND404;
 
-    int calculatedWorkdays = WorkdayCalculator::CalculateWorkdayCountBetweenDates(internshipStart, internshipEnd, !saturdayWorkStatus);
+    int calculatedWorkdays = -1;
+
+    try {
+        calculatedWorkdays = WorkdayCalculator::CalculateWorkdayCountBetweenDates(internshipStart, internshipEnd, !saturdayWorkStatus);
+    }
+    catch (std::exception e) {
+        throw InternshipManagerErrorCodes::INVALID_DATE_RANGE;
+    }
 
     InternshipApplicationInputData applicationInputData{
         firmName,
@@ -288,7 +302,14 @@ TestResult InternshipManager::TestInternshipApplicationInputsForCreating(const s
 
     Date applicationDate;
 
-    int calculatedWorkdays = WorkdayCalculator::CalculateWorkdayCountBetweenDates(internshipStart, internshipEnd, !saturdayWorkStatus);
+    int calculatedWorkdays = -1;
+    
+    try {
+        calculatedWorkdays = WorkdayCalculator::CalculateWorkdayCountBetweenDates(internshipStart, internshipEnd, !saturdayWorkStatus);
+    }
+    catch (std::exception e) {
+        errorLocal.Add(InternshipManagerErrorCodes::INVALID_DATE_RANGE);
+    }
 
     InternshipApplicationInputData applicationInputData{
         firmName,
@@ -340,7 +361,14 @@ TestResult InternshipManager::TestInternshipApplicationInputsForUpdating(unsigne
         iter->second->status != InternshipApplicationStatus::APPLICATION_RETURNED)
         return TestResult{ /*vector<InternshipManagerErrorCodes>*/{ InternshipManagerErrorCodes::NOTFOUND404 } };
 
-    int calculatedWorkdays = WorkdayCalculator::CalculateWorkdayCountBetweenDates(internshipStart, internshipEnd, !saturdayWorkStatus);
+    int calculatedWorkdays = -1;
+
+    try {
+        calculatedWorkdays = WorkdayCalculator::CalculateWorkdayCountBetweenDates(internshipStart, internshipEnd, !saturdayWorkStatus);
+    }
+    catch (std::exception e) {
+        errorLocal.Add(InternshipManagerErrorCodes::INVALID_DATE_RANGE);
+    }
 
     InternshipApplicationInputData applicationInputData{
         firmName,
@@ -495,7 +523,7 @@ void InternshipManager::CheckForInternshipApplicationInputsForGeneralFields(cons
     if (calculatedWorkdays < 10)
         errorCollector->Add(InternshipManagerErrorCodes::MINIMUM_10_DAYS_UNMET);
 
-    if (data.internshipStart.IsAfterOrSameAs(data.internshipEnd))
+    if (calculatedWorkdays != -1 && data.internshipStart.IsAfterOrSameAs(data.internshipEnd)) // If calculatedWorkdays is -1, we have already been added this error, because it has not been changed
         errorCollector->Add(InternshipManagerErrorCodes::INVALID_DATE_RANGE);
 
     CheckFirmAllowed(data); // Throws an error code if the check fails, TODO: Returns always true for now

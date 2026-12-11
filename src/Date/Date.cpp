@@ -230,7 +230,7 @@ int Date::CalculateTotalDays() const
     int total = 365 * yearsToCalc + leapYearCount;
 
     /* Calculate from months */
-    for (int i = 1; i <= month; ++i)
+    for (int i = 1; i < month; ++i)
     {
         total += months[i];
     }

@@ -570,6 +570,25 @@ void InternshipManager::CheckForInternshipApplicationInputsForGeneralFields(cons
             Test fonksiyonunu ise kullanıcı tarafında öncelikle çağırıp bir sorun varmı diye döneceğiz.
 
         - Bazı kontrollerin sanırım derecelendirme de de uygulanması gerekecek, ama şuan için düşünmeye gerek yok
+
+        * 4.Eklemeler:
+        (Buraya şu andan itibaren eklenecek kontrolleri yazıyorum.)
+        - Aynı iş yerinde max 40 gün (arge 60 gün) (buna bir warning sistemi yapıp yinede oluşturmaya onay verebiliriz.)
+            Buradaki kontrolü ne ile yapacağımıza karar vermemiz lazım, değerlendirilen stajlar üzerinden yapabiliriz.
+            Tabi bu defa kullanıcının sonraki değerlendirmelerinde bunu kullanmamız gerekebilir.
+            60 gün sınırını da böyle çözeriz, yani bu sistemde kullanıcının ilk 60 günü kurallara uygunsa zorunlu staj olarak hesaplanır.
+            Uygulamada zaten stajın zorunluluğu ayrımı yok.
+            Kullanıcı stajı oluştururken eğer başvuru ile birlikte 60 günü geçiyorsa bir uyarı çıkartılır.
+            Ya da:
+            Bir başvuru sadece 40 ya da 60 gün max olabilecek (Bu bir başvuru için).
+            Kurumun toplamıda hesaplanacak.
+        - Staj yeri kontrolünü sanıyorumki yetkili mühendisin unvanını kontrol ederek yapacağız.
+            (Öğrencinin majör bilgisi ne işe yarayacak bilmiyorum çözemedim xd.)
+        - Stajın talep edilme tarihlerinin dönem içine denk gelmemesi.
+            Bu konuda dönem başlangıcı ile bitişini nasıl tutacağız onu düşünmeliyiz,
+            ama ek olarak istisna yapılabilmelidir diyor.
+            Bu yüzden acaba oluşturmaya izin versek kontrolü staj komisyonuna bağlasak daha sürdürülebilir bir sistem olur gibi.
+            Ya da biz ek dosya doluşturup dönem başlangıcı ile bitişlerini tutacağız.
     */
 
     // if ()

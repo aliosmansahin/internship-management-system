@@ -190,28 +190,31 @@ int Date::GetWeekday() const
 
 void Date::ForEach(const Date &start, const Date &end, std::function<void(const Date &)> callback)
 {
+    if (end < start)
+        return;
+
     int currentYear = start.GetYear();
     int currentMonth = start.GetMonth();
     int currentDay = start.GetDay();
 
     Date current(currentDay, currentMonth, currentYear);
 
-    int months[] = {0, 31, current.IsLeapYear() ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
-
     while (current <= end)
     {
         callback(current);
+
+        int months[] = {0, 31, current.IsLeapYear() ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
 
         currentDay++;
 
         if (months[currentMonth] < currentDay)
         {
-            currentDay %= months[currentMonth];
+            currentDay = 1;
             currentMonth++;
 
             if (currentMonth > 12)
             {
-                currentMonth %= 12;
+                currentMonth = 1;
                 currentYear++;
             }
         }

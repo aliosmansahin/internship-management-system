@@ -152,7 +152,7 @@ public:
         case InternshipManagerErrorCodes::RND_COMPANY_60_DAYS_EXCEEDED:
             return "AR-GE kurumlarinda izin verilen maksimum 60 gunluk staj suresi gecilmistir.";
         case InternshipManagerErrorCodes::MIN_20_DAYS_NOTICE_UNMET:
-            return "Staj basvurusu stajin baslangicindan en az 20 gun önce yapılmamistir.";
+            return "Staj basvurusu stajin baslangicindan en az 20 gun once yapilmamistir.";
         case InternshipManagerErrorCodes::INVALID_DATE_RANGE:
             return "Girilen tarih araligi gecersizdir.";
         case InternshipManagerErrorCodes::SUNDAY_INCLUDED_AS_WORKDAY:
@@ -166,7 +166,7 @@ public:
         case InternshipManagerErrorCodes::MISSING_QUALIFIED_ENGINEER:
             return "Secili kurumda yetkili muhendis personeli calismadigindan girdi sayilmamistir.";
         case InternshipManagerErrorCodes::TERM_TIME_INTERNSHIP_NOT_ALLOWED:
-            return "Girilen tarih araligi tatil doneminde olmadigndan veya istisnai izin alinmadigindan kabul edilmemistir.";
+            return "Girilen tarih araligi tatil doneminde olmadigindan veya istisnai izin alinmadigindan kabul edilmemistir.";
         case InternshipManagerErrorCodes::NOTFOUND404:
             return "Boyle bir istek bulunamadi.";
         default:

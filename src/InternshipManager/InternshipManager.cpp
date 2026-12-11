@@ -23,11 +23,21 @@ InternshipApplicationData InternshipManager::CreateInternshipApplication(
     const Date &internshipEnd,
     int requestedDays)
 {
+    DiagnosticCollector<InternshipManagerErrorCodes> errorLocal(true); // Any additions throw
+    ScopeGuard<DiagnosticCollector<InternshipManagerErrorCodes>> guard(errorCollector, errorLocal);
+
     int studentId = GetStudentIdFromSession();
 
     Date applicationDate;
 
-    int calculatedWorkdays = WorkdayCalculator::CalculateWorkdayCountBetweenDates(internshipStart, internshipEnd, !saturdayWorkStatus);
+    int calculatedWorkdays = -1;
+
+    try {
+        calculatedWorkdays = WorkdayCalculator::CalculateWorkdayCountBetweenDates(internshipStart, internshipEnd, !saturdayWorkStatus);
+    }
+    catch (std::exception e) {
+        throw InternshipManagerErrorCodes::INVALID_DATE_RANGE;
+    }
 
     InternshipApplicationInputData applicationInputData{
         firmName,
@@ -46,7 +56,7 @@ InternshipApplicationData InternshipManager::CreateInternshipApplication(
         internshipEnd,
         requestedDays};
 
-    /* Throws if it fails */
+    /* Because we marked to throw the errorCollector, it will throw */
     CheckForInternshipApplicationInputsForCreating(applicationInputData, applicationDate, calculatedWorkdays);
 
     std::unique_ptr<InternshipApplication>
@@ -86,6 +96,9 @@ InternshipApplicationData InternshipManager::UpdateInternshipApplication(
     const std::string &authorizedPersonEmail, const std::string &authorizedPersonTitle, bool rdActivityStatus,
     bool saturdayWorkStatus, const Date &internshipStart, const Date &internshipEnd, int requestedDays)
 {
+    DiagnosticCollector<InternshipManagerErrorCodes> errorLocal(true); // Any additions throw
+    ScopeGuard<DiagnosticCollector<InternshipManagerErrorCodes>> guard(errorCollector, errorLocal);
+
     int studentID = GetStudentIdFromSession();
 
     auto iter = internshipApplications.find(applicationIdToUpdate);
@@ -102,7 +115,14 @@ InternshipApplicationData InternshipManager::UpdateInternshipApplication(
     if (iter->second->status != InternshipApplicationStatus::APPLICATION_RETURNED)
         throw InternshipManagerErrorCodes::NOTFOUND404;
 
-    int calculatedWorkdays = WorkdayCalculator::CalculateWorkdayCountBetweenDates(internshipStart, internshipEnd, !saturdayWorkStatus);
+    int calculatedWorkdays = -1;
+
+    try {
+        calculatedWorkdays = WorkdayCalculator::CalculateWorkdayCountBetweenDates(internshipStart, internshipEnd, !saturdayWorkStatus);
+    }
+    catch (std::exception e) {
+        throw InternshipManagerErrorCodes::INVALID_DATE_RANGE;
+    }
 
     InternshipApplicationInputData applicationInputData{
         firmName,
@@ -270,6 +290,112 @@ void InternshipManager::ReturnInternshipApplication(unsigned long long appId, co
     }
 }
 
+TestResult InternshipManager::TestInternshipApplicationInputsForCreating(const std::string &firmName, const std::string &firmAddress, const std::string &serviceField, unsigned long long phoneNumber, const std::string &email, const std::string &website, const std::string &authorizedPersonFullname, const std::string &authorizedPersonDuty, const std::string &authorizedPersonEmail, const std::string &authorizedPersonTitle, bool rdActivityStatus, bool saturdayWorkStatus, const Date &internshipStart, const Date &internshipEnd, int requestedDays)
+{
+    /* Local error list for this request, ScopeGuard prevents the dangling pointer */
+    DiagnosticCollector<InternshipManagerErrorCodes> errorLocal;
+    ScopeGuard<DiagnosticCollector<InternshipManagerErrorCodes>> errorGuard(errorCollector, errorLocal);
+
+    // The first check is the session, we can initially return if there is no proper session
+    if (!SessionManager::GetInstance().HasLoggedInAsStudent() || !SessionManager::GetInstance().GetLoggedInStudent())
+        return TestResult{ /*vector<InternshipManagerErrorCodes>*/{InternshipManagerErrorCodes::UNAUTHORIZED}};
+
+    Date applicationDate;
+
+    int calculatedWorkdays = -1;
+    
+    try {
+        calculatedWorkdays = WorkdayCalculator::CalculateWorkdayCountBetweenDates(internshipStart, internshipEnd, !saturdayWorkStatus);
+    }
+    catch (std::exception e) {
+        errorLocal.Add(InternshipManagerErrorCodes::INVALID_DATE_RANGE);
+    }
+
+    InternshipApplicationInputData applicationInputData{
+        firmName,
+        firmAddress,
+        serviceField,
+        phoneNumber,
+        email,
+        website,
+        authorizedPersonFullname,
+        authorizedPersonDuty,
+        authorizedPersonEmail,
+        authorizedPersonTitle,
+        rdActivityStatus,
+        saturdayWorkStatus,
+        internshipStart,
+        internshipEnd,
+        requestedDays};
+
+    // After run, a list of error will be able to get via the local error collector
+    CheckForInternshipApplicationInputsForCreating(applicationInputData, applicationDate, calculatedWorkdays);
+
+    // TODO: Prevent copying
+    std::vector<InternshipManagerErrorCodes> errors = errorLocal.GetDiagnostics();
+
+    TestResult testResult{ errors };
+
+    return testResult;
+}
+
+TestResult InternshipManager::TestInternshipApplicationInputsForUpdating(unsigned long long applicationIdToUpdate, const std::string& firmName, const std::string& firmAddress, const std::string& serviceField, unsigned long long phoneNumber, const std::string& email, const std::string& website, const std::string& authorizedPersonFullname, const std::string& authorizedPersonDuty, const std::string& authorizedPersonEmail, const std::string& authorizedPersonTitle, bool rdActivityStatus, bool saturdayWorkStatus, const Date& internshipStart, const Date& internshipEnd, int requestedDays)
+{
+    /* Local error list for this request, ScopeGuard prevents the dangling pointer */
+    DiagnosticCollector<InternshipManagerErrorCodes> errorLocal;
+    ScopeGuard<DiagnosticCollector<InternshipManagerErrorCodes>> errorGuard(errorCollector, errorLocal);
+
+    int studentID = -1;
+    try {
+        studentID = GetStudentIdFromSession();
+    }
+    catch (InternshipManagerErrorCodes error) {
+        return TestResult{ /*vector<InternshipManagerErrorCodes>*/{ InternshipManagerErrorCodes::UNAUTHORIZED } };
+    }
+
+    auto iter = internshipApplications.find(applicationIdToUpdate);
+    // Check if the logged in user created this application
+    if (iter == internshipApplications.end() ||
+        !iter->second || !iter->second.get() ||
+        iter->second->studentId != studentID ||
+        iter->second->status != InternshipApplicationStatus::APPLICATION_RETURNED)
+        return TestResult{ /*vector<InternshipManagerErrorCodes>*/{ InternshipManagerErrorCodes::NOTFOUND404 } };
+
+    int calculatedWorkdays = -1;
+
+    try {
+        calculatedWorkdays = WorkdayCalculator::CalculateWorkdayCountBetweenDates(internshipStart, internshipEnd, !saturdayWorkStatus);
+    }
+    catch (std::exception e) {
+        errorLocal.Add(InternshipManagerErrorCodes::INVALID_DATE_RANGE);
+    }
+
+    InternshipApplicationInputData applicationInputData{
+        firmName,
+        firmAddress,
+        serviceField,
+        phoneNumber,
+        email,
+        website,
+        authorizedPersonFullname,
+        authorizedPersonDuty,
+        authorizedPersonEmail,
+        authorizedPersonTitle,
+        rdActivityStatus,
+        saturdayWorkStatus,
+        internshipStart,
+        internshipEnd,
+        requestedDays };
+
+    CheckForInternshipApplicationInputsForUpdating(applicationInputData, calculatedWorkdays);
+
+    std::vector<InternshipManagerErrorCodes> errors = errorLocal.GetDiagnostics();
+
+    TestResult testResult{ errors };
+
+    return testResult;
+}
+
 void InternshipManager::ApproveInternshipApplication(unsigned long long appId) const
 {
     if (!SessionManager::GetInstance().HasLoggedInAsCommissionMember() ||
@@ -371,7 +497,7 @@ void InternshipManager::CheckForInternshipApplicationInputsForCreating(const Int
 {
     /* Checks only the creating fields */
     if (applicationDate.GetDayDifferenceBetween(data.internshipStart) < 20)
-        throw InternshipManagerErrorCodes::MIN_20_DAYS_NOTICE_UNMET;
+        errorCollector->Add(InternshipManagerErrorCodes::MIN_20_DAYS_NOTICE_UNMET);
 
     CheckForInternshipApplicationInputsForGeneralFields(data, calculatedWorkdays);
 }
@@ -387,27 +513,32 @@ void InternshipManager::CheckForInternshipApplicationInputsForGeneralFields(cons
 {
     /* Check the general fields (both updating and creating checks them) */
     if (calculatedWorkdays != data.requestedDays)
-        throw InternshipManagerErrorCodes::CALCULATED_DAYS_UNEVEN;
+        errorCollector->Add(InternshipManagerErrorCodes::CALCULATED_DAYS_UNEVEN);
 
     int semesterCount = GetStudentSemesterCountFromSession();
 
-    if (semesterCount < 8)
-        throw InternshipManagerErrorCodes::DEGREE_NOT_FINISHED;
+    if (semesterCount < 4)
+        errorCollector->Add(InternshipManagerErrorCodes::DEGREE_NOT_FINISHED);
 
     if (calculatedWorkdays < 10)
-        throw InternshipManagerErrorCodes::MINIMUM_10_DAYS_UNMET;
+        errorCollector->Add(InternshipManagerErrorCodes::MINIMUM_10_DAYS_UNMET);
+
+    if (calculatedWorkdays != -1 && data.internshipStart.IsAfterOrSameAs(data.internshipEnd)) // If calculatedWorkdays is -1, we have already been added this error, because it has not been changed
+        errorCollector->Add(InternshipManagerErrorCodes::INVALID_DATE_RANGE);
+
+    CheckFirmAllowed(data); // Throws an error code if the check fails, TODO: Returns always true for now
 
     /*
         TODO: (Yapılacak kontroller) (buraya daha eklerim belki)
 
-        - 4 yıl değil 4 yarı yıl olacak (8 i 4 ile değiş)
+        - 4 yıl değil 4 yarı yıl olacak (8 i 4 ile değiş) - Tamam
         - Diğer kontroller doğru
 
         * Eklenecekler:
         - İş yeri kontrol edilecek ve maks 40 gün izin verilecek (arge de 60 güne çıkacak)
         - Öğrencinin 60 gün zorunlu stajı (bunun maks değer olup olmadığını bilmiyorum)
-        - Başvurunun staj başlangıcından 20 gün önce açılması gerekiyor (iade sonucundaki düzenlemelerde kontrol edilmeyecek)
-        - Tarihler kendi sistemleri sayesinde uygunluğu kontrol ediliyor (bitişin başlangıçtan sonra olması kontrolü burada yapılacak)
+        - Başvurunun staj başlangıcından 20 gün önce açılması gerekiyor (iade sonucundaki düzenlemelerde kontrol edilmeyecek) - Tamam
+        - Tarihler kendi sistemleri sayesinde uygunluğu kontrol ediliyor (bitişin başlangıçtan sonra olması kontrolü burada yapılacak) - Tamam
         - Pazar günleri iş günü olarak sayılmıyor
         - Cumartesi çalışma kontrol ediliyor
         - Resmi tatiller kontrol ediliyor
@@ -416,19 +547,51 @@ void InternshipManager::CheckForInternshipApplicationInputsForGeneralFields(cons
         - Stajın yapıldığı tarih dönem içinde olmayacak (burada bize dönem tarihleri verilmemiş,
             ek olarak istisna tanımlanabilmesi gerekiyorsa bunun sadece belirtilmesi gerekiyor sanırım,
             yani bir hata dönmek yerine başvuru oluşturulmasına izin verip kontrolü komisyona bırakabiliriz)
+
+        * 2. Eklemeler:
+        - Burada bir kontrol sırası olacak - hızlı olan kontroller önce
+        - Bazı ek hata kodları eklememiz gerekebilir
+        - Bazı hata kodları da gereksiz sanırım
+
+        * 3. Eklemeler:
+        - Buraya bazı değerlerin kontrol edilmesi gerekirken eğer karşılamıyorsa
+            uyarı çıkartarak başvurunun oluşturulmasına izin verilmesi gerekiyor (sanırım).
+            Bunun için error codes yanına warning leri de tutabileceğimiz bir warning codes eklenebilir,
+            fakat throw etmek sorun oluşturacaktır, çünkü sadece tek bir warning throw edilebilir,
+            bir throw listesi oluşturup bunu throw edebiliriz. eğer empty değilse throw liste deriz
+            sonra bu listedeki tüm hataları veya uyarıları gösterebiliriz,
+            ek olarak yeni bir fonksiyon ekleyip göndermeden önce test ettirip uyarılar varsa daha
+            create e gelmeden kullanıcıya gösterebiliriz, bu da bize daha iyi bir ui verir.
+            Fakat şu sıkıntıları var, biz daha önce hep tek uyarı ya da hata gönderdik,
+            bunu yaparsak throwing mekanizmasından vazgeçmemiz gerekiyor. Parametre temelli listeye geçebiliriz belki
+            aslında throwing mekanizmasını arkaplanda kendisi listeye ekleyen bir sistem yapsak güzel olabilir.
+            sanırım yapılabilir.......
+            Buraya nedeni olmayan error 418 yazcam.
+            Test fonksiyonunu ise kullanıcı tarafında öncelikle çağırıp bir sorun varmı diye döneceğiz.
+
+        - Bazı kontrollerin sanırım derecelendirme de de uygulanması gerekecek, ama şuan için düşünmeye gerek yok
     */
 
-    // if ()
-    //     throw InternshipManagerErrorCodes::SAME_COMPANY_40_DAYS_EXCEEDED;
-    //
-    // if ()
-    //     throw InternshipManagerErrorCodes::RND_COMPANY_60_DAYS_EXCEEDED;
-    //
     // if ()
     //     throw InternshipManagerErrorCodes::UNRELATED_FIELD;
     //
     // if ()
     //     throw InternshipManagerErrorCodes::MISSING_QUALIFIED_ENGINEER;
-    //
-    // TODO:: check for workdays in company and company type, check field and qualified staff
+}
+
+bool InternshipManager::CheckFirmAllowed(const InternshipApplicationInputData &data)
+{
+    /* TODO: Should ask the teacher to find out what type of application are counted here */
+
+    /* NOTE: This function only checks the names of the firms */
+
+    int studentId = GetStudentIdFromSession();
+    std::string firmToWork = data.firmName;
+
+    /* For each all internships of the student */
+    for (const auto &[id, app] : internshipApplications)
+    {
+    }
+
+    return true; // TODO: Return the real result
 }

@@ -22,6 +22,8 @@ include_directories(
     src/Payload
     src/Payload/InternshipApplicationDetailsPayload
     src/MenuManager
+    src/DiagnosticCollector
+    src/ScopeGuard
     src/Interaction
     src/FileHandler
     src/InteractionManager

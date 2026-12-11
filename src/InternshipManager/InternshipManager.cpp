@@ -496,7 +496,7 @@ InternshipApplicationData InternshipManager::LoadInternshipApplicationData(Inter
 void InternshipManager::CheckForInternshipApplicationInputsForCreating(const InternshipApplicationInputData &data, const Date &applicationDate, int calculatedWorkdays)
 {
     /* Checks only the creating fields */
-    if (applicationDate.GetDayDifferenceBetween(data.internshipStart) < 20)
+    if (!applicationDate.IsBeforeOf(data.internshipStart) || applicationDate.GetDayDifferenceBetween(data.internshipStart) < 20)
         errorCollector->Add(InternshipManagerErrorCodes::MIN_20_DAYS_NOTICE_UNMET);
 
     CheckForInternshipApplicationInputsForGeneralFields(data, calculatedWorkdays);

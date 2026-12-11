@@ -526,7 +526,7 @@ void InternshipManager::CheckForInternshipApplicationInputsForGeneralFields(cons
     if (calculatedWorkdays != -1 && data.internshipStart.IsAfterOrSameAs(data.internshipEnd)) // If calculatedWorkdays is -1, we have already been added this error, because it has not been changed
         errorCollector->Add(InternshipManagerErrorCodes::INVALID_DATE_RANGE);
 
-    CheckFirmAllowed(data); // Throws an error code if the check fails, TODO: Returns always true for now
+    CheckFirmAllowed(data, calculatedWorkdays); // Throws an error code if the check fails
 
     /*
         TODO: (Yapılacak kontroller) (buraya daha eklerim belki)
@@ -598,19 +598,35 @@ void InternshipManager::CheckForInternshipApplicationInputsForGeneralFields(cons
     //     throw InternshipManagerErrorCodes::MISSING_QUALIFIED_ENGINEER;
 }
 
-bool InternshipManager::CheckFirmAllowed(const InternshipApplicationInputData &data)
+void InternshipManager::CheckFirmAllowed(const InternshipApplicationInputData &data, int calculatedWorkdays)
 {
     /* TODO: Should ask the teacher to find out what type of application are counted here */
 
     /* NOTE: This function only checks the names of the firms */
+    /* NOTE II: This function only checks the reviewed amount of internship workdays */
+    /* NOTE III: This function firstly checks the workday count for only this application */
+    /* NOTE 20... ??? */
 
     int studentId = GetStudentIdFromSession();
     std::string firmToWork = data.firmName;
 
+    /* Checks for only this application */
+    if(data.rdActivityStatus) {
+        /* R&D -> 60 days allowed */
+
+        if (calculatedWorkdays > 60)
+            errorCollector->Add(InternshipManagerErrorCodes::RND_COMPANY_60_DAYS_EXCEEDED);
+    }
+    else {
+        /* Regular -> 40 days allowed */
+
+        if (calculatedWorkdays > 40)
+            errorCollector->Add(InternshipManagerErrorCodes::SAME_COMPANY_40_DAYS_EXCEEDED);
+    }
+
     /* For each all internships of the student */
     for (const auto &[id, app] : internshipApplications)
     {
+        
     }
-
-    return true; // TODO: Return the real result
 }

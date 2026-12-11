@@ -191,7 +191,7 @@ private:
     void CheckForInternshipApplicationInputsForUpdating(const InternshipApplicationInputData &data, int calculatedWorkdays);
     void CheckForInternshipApplicationInputsForGeneralFields(const InternshipApplicationInputData &data, int calculatedWorkdays); // To prevent code duplication
 
-    bool CheckFirmAllowed(const InternshipApplicationInputData &data); // Throws error code if the max days of work in that firm is exceeded
+    void CheckFirmAllowed(const InternshipApplicationInputData &data, int calculatedWorkdays); // Throws error code if the max days of work in that firm is exceeded
 
 private:
     /* Diagnostic collectors (warnings and errors) */

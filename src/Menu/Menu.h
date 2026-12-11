@@ -120,6 +120,10 @@ inline Date Menu::GetInputFromUser<Date>(const std::string &label)
         std::cout << label << " | (GG.AA.YYYY): ";
         std::cin >> input; // We are using string here, so we do not have to use GetLabeledInput here
 
+        // To ignore \n
+        std::cin.clear();
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+
         try {
             date = Date(input); // Date constructor might throw an exception, so we are catching it here
         }

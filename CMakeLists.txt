@@ -37,6 +37,7 @@ include_directories(
     src/InternshipApplication
     src/InternshipManager
     src/InternshipManager/DTO
+    src/InternshipManager/TestCodes
     src/DataGetter
     src/SemesterHandler
 )

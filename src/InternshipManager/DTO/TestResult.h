@@ -2,10 +2,10 @@
 
 #include <vector>
 
-enum class InternshipManagerErrorCodes;
-enum class InternshipManagerWarningCodes;
+#include "TestCodes.h"
 
-struct TestResult {
+struct TestResult
+{
 	std::vector<InternshipManagerErrorCodes> errors;
 	std::vector<InternshipManagerWarningCodes> warnings;
 };

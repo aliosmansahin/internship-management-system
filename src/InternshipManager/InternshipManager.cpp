@@ -32,10 +32,12 @@ InternshipApplicationData InternshipManager::CreateInternshipApplication(
 
     int calculatedWorkdays = -1;
 
-    try {
+    try
+    {
         calculatedWorkdays = WorkdayCalculator::CalculateWorkdayCountBetweenDates(internshipStart, internshipEnd, !saturdayWorkStatus);
     }
-    catch (std::exception e) {
+    catch (std::exception e)
+    {
         throw InternshipManagerErrorCodes::INVALID_DATE_RANGE;
     }
 
@@ -117,10 +119,12 @@ InternshipApplicationData InternshipManager::UpdateInternshipApplication(
 
     int calculatedWorkdays = -1;
 
-    try {
+    try
+    {
         calculatedWorkdays = WorkdayCalculator::CalculateWorkdayCountBetweenDates(internshipStart, internshipEnd, !saturdayWorkStatus);
     }
-    catch (std::exception e) {
+    catch (std::exception e)
+    {
         throw InternshipManagerErrorCodes::INVALID_DATE_RANGE;
     }
 
@@ -298,16 +302,18 @@ TestResult InternshipManager::TestInternshipApplicationInputsForCreating(const s
 
     // The first check is the session, we can initially return if there is no proper session
     if (!SessionManager::GetInstance().HasLoggedInAsStudent() || !SessionManager::GetInstance().GetLoggedInStudent())
-        return TestResult{ /*vector<InternshipManagerErrorCodes>*/{InternshipManagerErrorCodes::UNAUTHORIZED}};
+        return TestResult{/*vector<InternshipManagerErrorCodes>*/ {InternshipManagerErrorCodes::UNAUTHORIZED}};
 
     Date applicationDate;
 
     int calculatedWorkdays = -1;
-    
-    try {
+
+    try
+    {
         calculatedWorkdays = WorkdayCalculator::CalculateWorkdayCountBetweenDates(internshipStart, internshipEnd, !saturdayWorkStatus);
     }
-    catch (std::exception e) {
+    catch (std::exception e)
+    {
         errorLocal.Add(InternshipManagerErrorCodes::INVALID_DATE_RANGE);
     }
 
@@ -334,23 +340,25 @@ TestResult InternshipManager::TestInternshipApplicationInputsForCreating(const s
     // TODO: Prevent copying
     std::vector<InternshipManagerErrorCodes> errors = errorLocal.GetDiagnostics();
 
-    TestResult testResult{ errors };
+    TestResult testResult{errors};
 
     return testResult;
 }
 
-TestResult InternshipManager::TestInternshipApplicationInputsForUpdating(unsigned long long applicationIdToUpdate, const std::string& firmName, const std::string& firmAddress, const std::string& serviceField, unsigned long long phoneNumber, const std::string& email, const std::string& website, const std::string& authorizedPersonFullname, const std::string& authorizedPersonDuty, const std::string& authorizedPersonEmail, const std::string& authorizedPersonTitle, bool rdActivityStatus, bool saturdayWorkStatus, const Date& internshipStart, const Date& internshipEnd, int requestedDays)
+TestResult InternshipManager::TestInternshipApplicationInputsForUpdating(unsigned long long applicationIdToUpdate, const std::string &firmName, const std::string &firmAddress, const std::string &serviceField, unsigned long long phoneNumber, const std::string &email, const std::string &website, const std::string &authorizedPersonFullname, const std::string &authorizedPersonDuty, const std::string &authorizedPersonEmail, const std::string &authorizedPersonTitle, bool rdActivityStatus, bool saturdayWorkStatus, const Date &internshipStart, const Date &internshipEnd, int requestedDays)
 {
     /* Local error list for this request, ScopeGuard prevents the dangling pointer */
     DiagnosticCollector<InternshipManagerErrorCodes> errorLocal;
     ScopeGuard<DiagnosticCollector<InternshipManagerErrorCodes>> errorGuard(errorCollector, errorLocal);
 
     int studentID = -1;
-    try {
+    try
+    {
         studentID = GetStudentIdFromSession();
     }
-    catch (InternshipManagerErrorCodes error) {
-        return TestResult{ /*vector<InternshipManagerErrorCodes>*/{ InternshipManagerErrorCodes::UNAUTHORIZED } };
+    catch (InternshipManagerErrorCodes error)
+    {
+        return TestResult{/*vector<InternshipManagerErrorCodes>*/ {InternshipManagerErrorCodes::UNAUTHORIZED}};
     }
 
     auto iter = internshipApplications.find(applicationIdToUpdate);
@@ -359,14 +367,16 @@ TestResult InternshipManager::TestInternshipApplicationInputsForUpdating(unsigne
         !iter->second || !iter->second.get() ||
         iter->second->studentId != studentID ||
         iter->second->status != InternshipApplicationStatus::APPLICATION_RETURNED)
-        return TestResult{ /*vector<InternshipManagerErrorCodes>*/{ InternshipManagerErrorCodes::NOTFOUND404 } };
+        return TestResult{/*vector<InternshipManagerErrorCodes>*/ {InternshipManagerErrorCodes::NOTFOUND404}};
 
     int calculatedWorkdays = -1;
 
-    try {
+    try
+    {
         calculatedWorkdays = WorkdayCalculator::CalculateWorkdayCountBetweenDates(internshipStart, internshipEnd, !saturdayWorkStatus);
     }
-    catch (std::exception e) {
+    catch (std::exception e)
+    {
         errorLocal.Add(InternshipManagerErrorCodes::INVALID_DATE_RANGE);
     }
 
@@ -385,13 +395,13 @@ TestResult InternshipManager::TestInternshipApplicationInputsForUpdating(unsigne
         saturdayWorkStatus,
         internshipStart,
         internshipEnd,
-        requestedDays };
+        requestedDays};
 
     CheckForInternshipApplicationInputsForUpdating(applicationInputData, calculatedWorkdays);
 
     std::vector<InternshipManagerErrorCodes> errors = errorLocal.GetDiagnostics();
 
-    TestResult testResult{ errors };
+    TestResult testResult{errors};
 
     return testResult;
 }
@@ -611,13 +621,15 @@ void InternshipManager::CheckFirmAllowed(const InternshipApplicationInputData &d
     std::string firmToWork = data.firmName;
 
     /* Checks for only this application */
-    if(data.rdActivityStatus) {
+    if (data.rdActivityStatus)
+    {
         /* R&D -> 60 days allowed */
 
         if (calculatedWorkdays > 60)
             errorCollector->Add(InternshipManagerErrorCodes::RND_COMPANY_60_DAYS_EXCEEDED);
     }
-    else {
+    else
+    {
         /* Regular -> 40 days allowed */
 
         if (calculatedWorkdays > 40)
@@ -627,6 +639,5 @@ void InternshipManager::CheckFirmAllowed(const InternshipApplicationInputData &d
     /* For each all internships of the student */
     for (const auto &[id, app] : internshipApplications)
     {
-        
     }
 }

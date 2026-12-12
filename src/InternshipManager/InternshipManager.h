@@ -27,7 +27,6 @@ enum class InternshipManagerErrorCodes
     RND_COMPANY_60_DAYS_EXCEEDED,  // AR-GE kurumlarinda maximum 60 gunluk sure gecilmis.
     MIN_20_DAYS_NOTICE_UNMET,      // Basvuru baslangıctan en az 20 gun önce yapılmamis.
     INVALID_DATE_RANGE,            // Girilen tarih araligi gecersiz
-    MISSING_QUALIFIED_ENGINEER,    // Kurumda uygun muhendislik personeli bulunmuyor.
     NOTFOUND404,                   // Istek bulunamamistir.
 };
 
@@ -35,6 +34,7 @@ enum class InternshipManagerWarningCodes
 {
     TERM_TIME_INTERNSHIP_DETECTED, // Ogrenci staji tatil disinda veya istisnasiz olabilecek bir surecte olusturdu.
     MAXIMUM_60_DAYS_EXCEEDED,      // En cok 60 gun olan zorunlu staj suresi gecilmis.
+    MISSING_QUALIFIED_ENGINEER,    // Kurumda uygun muhendislik personeli bulunmuyor.
 };
 
 class InternshipManager
@@ -153,8 +153,6 @@ public:
             return "Staj basvurusu stajin baslangicindan en az 20 gun once yapilmamistir.";
         case InternshipManagerErrorCodes::INVALID_DATE_RANGE:
             return "Girilen tarih araligi gecersizdir.";
-        case InternshipManagerErrorCodes::MISSING_QUALIFIED_ENGINEER:
-            return "Secili kurumda yetkili muhendis personeli calismadigindan girdi sayilmamistir.";
         case InternshipManagerErrorCodes::NOTFOUND404:
             return "Boyle bir istek bulunamadi.";
         default:
@@ -171,6 +169,8 @@ public:
             return "Girilen tarih araligi tatil donemindedir veya istisnai olmayabilir.";
         case InternshipManagerWarningCodes::MAXIMUM_60_DAYS_EXCEEDED:
             return "En cok 60 gun olan zorunlu staj suresi gecilmistir.";
+        case InternshipManagerWarningCodes::MISSING_QUALIFIED_ENGINEER:
+            return "Secili kurumda yetkili muhendis personeli calismamaktadir.";
         default:
             return "Bilinmeyen uyarı";
         }

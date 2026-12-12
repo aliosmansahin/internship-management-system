@@ -19,22 +19,22 @@
 
 enum class InternshipManagerErrorCodes
 {
-    UNAUTHORIZED,                     // Boyle bir oturum bulunamadi.
-    CALCULATED_DAYS_UNEVEN,           // Hesaplanan gun ile talep edilen gun sayisi uyusmuyor.
-    DEGREE_NOT_FINISHED,              // Ogrneci 4 yillik egitimini tamamlamamis.
-    MINIMUM_10_DAYS_UNMET,            // En az 10 gunluk sure doldurulmamis.
-    MAXIMUM_60_DAYS_EXCEEDED,         // En cok 60 gun olan staj suresi gecilmis.
-    SAME_COMPANY_40_DAYS_EXCEEDED,    // Ayni is yerinde maximum olan 40 gunluk sure gecilmis.
-    RND_COMPANY_60_DAYS_EXCEEDED,     // AR-GE kurumlarinda maximum 60 gunluk sure gecilmis.
-    MIN_20_DAYS_NOTICE_UNMET,         // Basvuru baslangıctan en az 20 gun önce yapılmamis.
-    INVALID_DATE_RANGE,               // Girilen tarih araligi gecersiz
-    SUNDAY_INCLUDED_AS_WORKDAY,       // Pazar gunu is gunu olarak secildi/hesaplandi
-    SATURDAY_WORK_NOT_SUPPORTED,      // Kurum cumartesi gunlerinde calismiyor, is gunu gecersiz
-    PUBLIC_HOLIDAY_INCLUDED,          // Resmi tatil is gunu hesabina dahil edildi
-    UNRELATED_FIELD,                  // Kurum ile ogrencinin bolumu-alani alakasizdir.
-    MISSING_QUALIFIED_ENGINEER,       // Kurumda uygun muhendislik personeli bulunmuyor.
-    TERM_TIME_INTERNSHIP_NOT_ALLOWED, // Ogrenci staji tatil disinda veya istisnasiz bir surecte olusturdu.
-    NOTFOUND404,                      // Istek bulunamamistir.
+    UNAUTHORIZED,                  // Boyle bir oturum bulunamadi.
+    CALCULATED_DAYS_UNEVEN,        // Hesaplanan gun ile talep edilen gun sayisi uyusmuyor.
+    DEGREE_NOT_FINISHED,           // Ogrneci 4 yillik egitimini tamamlamamis.
+    MINIMUM_10_DAYS_UNMET,         // En az 10 gunluk sure doldurulmamis.
+    SAME_COMPANY_40_DAYS_EXCEEDED, // Ayni is yerinde maximum olan 40 gunluk sure gecilmis.
+    RND_COMPANY_60_DAYS_EXCEEDED,  // AR-GE kurumlarinda maximum 60 gunluk sure gecilmis.
+    MIN_20_DAYS_NOTICE_UNMET,      // Basvuru baslangıctan en az 20 gun önce yapılmamis.
+    INVALID_DATE_RANGE,            // Girilen tarih araligi gecersiz
+    MISSING_QUALIFIED_ENGINEER,    // Kurumda uygun muhendislik personeli bulunmuyor.
+    NOTFOUND404,                   // Istek bulunamamistir.
+};
+
+enum class InternshipManagerWarningCodes
+{
+    TERM_TIME_INTERNSHIP_DETECTED, // Ogrenci staji tatil disinda veya istisnasiz olabilecek bir surecte olusturdu.
+    MAXIMUM_60_DAYS_EXCEEDED,      // En cok 60 gun olan zorunlu staj suresi gecilmis.
 };
 
 class InternshipManager
@@ -99,37 +99,37 @@ public:
 
 public:
     TestResult TestInternshipApplicationInputsForCreating(const std::string &firmName,
-                                                    const std::string &firmAddress,
-                                                    const std::string &serviceField,
-                                                    unsigned long long phoneNumber,
-                                                    const std::string &email,
-                                                    const std::string &website,
-                                                    const std::string &authorizedPersonFullname,
-                                                    const std::string &authorizedPersonDuty,
-                                                    const std::string &authorizedPersonEmail,
-                                                    const std::string &authorizedPersonTitle,
-                                                    bool rdActivityStatus,
-                                                    bool saturdayWorkStatus,
-                                                    const Date &internshipStart,
-                                                    const Date &internshipEnd,
-                                                    int requestedDays);
+                                                          const std::string &firmAddress,
+                                                          const std::string &serviceField,
+                                                          unsigned long long phoneNumber,
+                                                          const std::string &email,
+                                                          const std::string &website,
+                                                          const std::string &authorizedPersonFullname,
+                                                          const std::string &authorizedPersonDuty,
+                                                          const std::string &authorizedPersonEmail,
+                                                          const std::string &authorizedPersonTitle,
+                                                          bool rdActivityStatus,
+                                                          bool saturdayWorkStatus,
+                                                          const Date &internshipStart,
+                                                          const Date &internshipEnd,
+                                                          int requestedDays);
 
     TestResult TestInternshipApplicationInputsForUpdating(unsigned long long applicationIdToUpdate,
-                                                    const std::string& firmName,
-                                                    const std::string& firmAddress,
-                                                    const std::string& serviceField,
-                                                    unsigned long long phoneNumber,
-                                                    const std::string& email,
-                                                    const std::string& website,
-                                                    const std::string& authorizedPersonFullname,
-                                                    const std::string& authorizedPersonDuty,
-                                                    const std::string& authorizedPersonEmail,
-                                                    const std::string& authorizedPersonTitle,
-                                                    bool rdActivityStatus,
-                                                    bool saturdayWorkStatus,
-                                                    const Date& internshipStart,
-                                                    const Date& internshipEnd,
-                                                    int requestedDays);
+                                                          const std::string &firmName,
+                                                          const std::string &firmAddress,
+                                                          const std::string &serviceField,
+                                                          unsigned long long phoneNumber,
+                                                          const std::string &email,
+                                                          const std::string &website,
+                                                          const std::string &authorizedPersonFullname,
+                                                          const std::string &authorizedPersonDuty,
+                                                          const std::string &authorizedPersonEmail,
+                                                          const std::string &authorizedPersonTitle,
+                                                          bool rdActivityStatus,
+                                                          bool saturdayWorkStatus,
+                                                          const Date &internshipStart,
+                                                          const Date &internshipEnd,
+                                                          int requestedDays);
 
 public:
     /* InternshipManagerErrorCodes -> string_view */
@@ -145,8 +145,6 @@ public:
             return "Ogrenci 4 yillik egitimini bitirmemistir.";
         case InternshipManagerErrorCodes::MINIMUM_10_DAYS_UNMET:
             return "En az 10 gunluk olan staj suresi doldurulmamistir.";
-        case InternshipManagerErrorCodes::MAXIMUM_60_DAYS_EXCEEDED:
-            return "En cok 60 gun olan staj suresi gecilmistir.";
         case InternshipManagerErrorCodes::SAME_COMPANY_40_DAYS_EXCEEDED:
             return "Ayni is yerinde maksimum olan 40 gunluk staj suresi gecilmistir.";
         case InternshipManagerErrorCodes::RND_COMPANY_60_DAYS_EXCEEDED:
@@ -155,22 +153,26 @@ public:
             return "Staj basvurusu stajin baslangicindan en az 20 gun once yapilmamistir.";
         case InternshipManagerErrorCodes::INVALID_DATE_RANGE:
             return "Girilen tarih araligi gecersizdir.";
-        case InternshipManagerErrorCodes::SUNDAY_INCLUDED_AS_WORKDAY:
-            return "Pazar gunleri is gunu olarak sayilmadigindan girdi sayilmamistir.";
-        case InternshipManagerErrorCodes::SATURDAY_WORK_NOT_SUPPORTED:
-            return "Secili kurumda cumartesi gunleri calisma olmadigi icin girdi sayilmamistir.";
-        case InternshipManagerErrorCodes::PUBLIC_HOLIDAY_INCLUDED:
-            return "Secili gunler resmi tatil gunlerine denk geldigi icin girdi sayilmamistir.";
-        case InternshipManagerErrorCodes::UNRELATED_FIELD:
-            return "Secili kurumun calismalari ile ogrencinin bolumu-alani uyusmadigindan girdi sayilmamistir.";
         case InternshipManagerErrorCodes::MISSING_QUALIFIED_ENGINEER:
             return "Secili kurumda yetkili muhendis personeli calismadigindan girdi sayilmamistir.";
-        case InternshipManagerErrorCodes::TERM_TIME_INTERNSHIP_NOT_ALLOWED:
-            return "Girilen tarih araligi tatil doneminde olmadigindan veya istisnai izin alinmadigindan kabul edilmemistir.";
         case InternshipManagerErrorCodes::NOTFOUND404:
             return "Boyle bir istek bulunamadi.";
         default:
             return "Bilinmeyen hata";
+        }
+    }
+
+    /* InternshipManagerWarningCodes -> string_view */
+    static constexpr std::string_view WarningCodeToString(InternshipManagerWarningCodes warning) noexcept
+    {
+        switch (warning)
+        {
+        case InternshipManagerWarningCodes::TERM_TIME_INTERNSHIP_DETECTED:
+            return "Girilen tarih araligi tatil donemindedir veya istisnai olmayabilir.";
+        case InternshipManagerWarningCodes::MAXIMUM_60_DAYS_EXCEEDED:
+            return "En cok 60 gun olan zorunlu staj suresi gecilmistir.";
+        default:
+            return "Bilinmeyen uyarı";
         }
     }
 

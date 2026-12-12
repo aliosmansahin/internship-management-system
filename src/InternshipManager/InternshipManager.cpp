@@ -1,5 +1,7 @@
 #include "InternshipManager.h"
 
+#include <array>
+
 #include "FileHandler.h"
 #include "Date.h"
 #include "SessionManager.h"
@@ -642,10 +644,10 @@ void InternshipManager::CheckFirmAllowed(const InternshipApplicationInputData &d
     }
 
     constexpr std::array<std::string_view, 5> qualifiedRoles = {
-        "Bilgisayar Muhendisligi"
-        "Yazilim Muhendisligi"
-        "Elektronik Muhendisligi"
-        "Elektrik - Elektronik Muhendisligi"
+        "Bilgisayar Muhendisligi",
+        "Yazilim Muhendisligi",
+        "Elektronik Muhendisligi",
+        "Elektrik - Elektronik Muhendisligi",
         "Elektronik - Haberlesme Muhendisligi"};
 
     bool bulunduMu = false;

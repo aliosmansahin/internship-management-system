@@ -346,8 +346,9 @@ TestResult InternshipManager::TestInternshipApplicationInputsForCreating(const s
 
     // TODO: Prevent copying
     std::vector<InternshipManagerErrorCodes> errors = DIAGNOSTIC_GET(errorCollector);
+    std::vector<InternshipManagerWarningCodes> warnings = DIAGNOSTIC_GET(warningCollector);
 
-    TestResult testResult{errors};
+    TestResult testResult{errors, warnings};
 
     return testResult;
 }
@@ -409,8 +410,9 @@ TestResult InternshipManager::TestInternshipApplicationInputsForUpdating(unsigne
     CheckForInternshipApplicationInputsForUpdating(applicationInputData, calculatedWorkdays);
 
     std::vector<InternshipManagerErrorCodes> errors = DIAGNOSTIC_GET(errorCollector);
+    std::vector<InternshipManagerWarningCodes> warnings = DIAGNOSTIC_GET(warningCollector);
 
-    TestResult testResult{errors};
+    TestResult testResult{ errors, warnings };
 
     return testResult;
 }

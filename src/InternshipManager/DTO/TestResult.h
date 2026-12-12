@@ -3,8 +3,9 @@
 #include <vector>
 
 enum class InternshipManagerErrorCodes;
+enum class InternshipManagerWarningCodes;
 
 struct TestResult {
 	std::vector<InternshipManagerErrorCodes> errors;
-	// TODO: Consider adding warnings
+	std::vector<InternshipManagerWarningCodes> warnings;
 };

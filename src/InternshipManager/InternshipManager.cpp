@@ -11,6 +11,8 @@
 #include "DiagnosticMacro.h"
 #include "ScopeGuard.h"
 
+#include "SemesterHandler.h"
+
 InternshipApplicationData InternshipManager::CreateInternshipApplication(
     const std::string &firmName,
     const std::string &firmAddress,
@@ -544,6 +546,11 @@ void InternshipManager::CheckForInternshipApplicationInputsForGeneralFields(cons
         DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::INVALID_DATE_RANGE);
 
     CheckFirmAllowed(data, calculatedWorkdays); // Throws an error code if the check fails
+
+    if (SemesterHandler::CheckIfDatesInSemester(data.internshipStart, data.internshipEnd))
+    {
+        DIAGNOSTIC_ADD(warningCollector, InternshipManagerWarningCodes::TERM_TIME_INTERNSHIP_DETECTED);
+    }
 
     /*
         TODO: (Yapılacak kontroller) (buraya daha eklerim belki)

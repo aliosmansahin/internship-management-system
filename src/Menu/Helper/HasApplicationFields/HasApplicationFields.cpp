@@ -125,7 +125,7 @@ void HasApplicationFields::ConfirmInputsForCreating()
     confirmGroup->AddInteraction("Girdileri Duzenle", [&]()
                                  { EditApplicationFields(); });
     confirmGroup->AddInteraction("Evet", [&]()
-                                 { CreateApplication(); });
+                                 { HandleApplicationByMode(); });
 
     interactionManager->UseNextGroup("confirm");
 }
@@ -149,18 +149,18 @@ void HasApplicationFields::ConfirmInputsForUpdating()
     interactionManager->UseNextGroup("confirm");
 }
 
-void HasApplicationFields::HandleApplicationByMode()
+void HasApplicationFields::HandleApplicationByMode(bool ignoreWarnings)
 {
     switch (currentMode)
     {
     case HasApplicationFieldsMode::CREATE:
-        return CreateApplication();
+        return CreateApplication(ignoreWarnings);
     case HasApplicationFieldsMode::UPDATE:
-        return UpdateApplication();
+        return UpdateApplication(ignoreWarnings);
     }
 }
 
-void HasApplicationFields::CreateApplication()
+void HasApplicationFields::CreateApplication(bool ignoreWarnings)
 {
     /*
         Updated logic here:
@@ -171,6 +171,11 @@ void HasApplicationFields::CreateApplication()
         We call them before the main logic,
         thats because they throw the first error that happens.
         We can think that if the test gives us no error, so the main logic will be run properly
+
+        Updated logic here 2:
+        InternshipManager will provide a warning list, which will make the user confirm.
+
+        NOTE: If there is an error, the ui do NOT show the warnings
     */
 
     TestResult testResult = InternshipManager::GetInstance()
@@ -201,6 +206,21 @@ void HasApplicationFields::CreateApplication()
         }
 
         goto application_creation_failure;
+    }
+    else if (!testResult.warnings.empty() && !ignoreWarnings)
+    {
+        std::cout << std::endl;
+        std::cout << "Basvuru olusturma bazi uyarilarla karsilasti:" << std::endl;
+
+        for (const auto& warning : testResult.warnings)
+        {
+            std::cout << " - " << InternshipManager::WarningCodeToString(warning) << std::endl;
+        }
+
+        std::cout << std::endl;
+        std::cout << "Halen daha basvuru yapabilirsiniz, fakat uyarilari dikkate alin." << std::endl;
+
+        goto application_creation_warns;
     }
     else {
         try
@@ -233,6 +253,21 @@ void HasApplicationFields::CreateApplication()
         }
 
         goto application_creation_success;
+    }
+
+application_creation_warns: // GOTO label for warnings
+    {
+        auto warningGroup = interactionManager->MakeInteractionGroup("warning");
+        warningGroup->AddInteraction("Girdileri Duzenle", [&]()
+            { EditApplicationFields(); });
+        warningGroup->AddInteraction("Yeniden Dene", [&]()
+            { HandleApplicationByMode(); });
+        warningGroup->AddInteraction("Basvuruyu Yinede Gonder", [&]()
+            { HandleApplicationByMode(true); }); // Retry with warning ignorances
+
+        interactionManager->UseNextGroup("warning");
+
+        return;
     }
 
 application_creation_failure: // GOTO label for failure
@@ -271,7 +306,7 @@ void HasApplicationFields::EditApplicationFields()
     MakeApplicationFieldGroup();
 }
 
-void HasApplicationFields::UpdateApplication()
+void HasApplicationFields::UpdateApplication(bool ignoreWarnings)
 {
     /*
         Same as creation logic, See CreateApplication function
@@ -306,6 +341,21 @@ void HasApplicationFields::UpdateApplication()
 
         goto application_updating_failure;
     }
+    else if (!testResult.warnings.empty() && !ignoreWarnings)
+    {
+        std::cout << std::endl;
+        std::cout << "Basvuru guncelleme bazi uyarilarla karsilasti:" << std::endl;
+
+        for (const auto& warning : testResult.warnings)
+        {
+            std::cout << " - " << InternshipManager::WarningCodeToString(warning) << std::endl;
+        }
+
+        std::cout << std::endl;
+        std::cout << "Halen daha basvuruyu guncelleyebilirsiniz, fakat uyarilari dikkate alin." << std::endl;
+
+        goto application_updating_warns;
+    }
     else
     {
         try
@@ -339,6 +389,21 @@ void HasApplicationFields::UpdateApplication()
         }
 
         goto application_updating_success;
+    }
+
+application_updating_warns: // GOTO label for warnings
+    {
+        auto warningGroup = interactionManager->MakeInteractionGroup("warning");
+        warningGroup->AddInteraction("Girdileri Duzenle", [&]()
+            { EditApplicationFields(); });
+        warningGroup->AddInteraction("Yeniden Dene", [&]()
+            { HandleApplicationByMode(); });
+        warningGroup->AddInteraction("Basvuruyu Yinede Guncelle", [&]()
+            { HandleApplicationByMode(true); }); // Retry with warning ignorances
+
+        interactionManager->UseNextGroup("warning");
+
+        return;
     }
 
 application_updating_failure: // GOTO label for failure

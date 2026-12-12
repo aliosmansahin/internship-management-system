@@ -43,9 +43,10 @@ protected:
     void ConfirmInputsForCreating();
     void ConfirmInputsForUpdating();
 
-    void HandleApplicationByMode(); // This is the base function to call CreateApplication or UpdateApplication by currentMode
-    void CreateApplication();
-    void UpdateApplication();
+    /* ignoreWarnings passes the warnings ui */
+    void HandleApplicationByMode(bool ignoreWarnings = false); // This is the base function to call CreateApplication or UpdateApplication by currentMode
+    void CreateApplication(bool ignoreWarnings);
+    void UpdateApplication(bool ignoreWarnings);
 
     void EditApplicationFields();
     void MakeApplicationFieldGroup();

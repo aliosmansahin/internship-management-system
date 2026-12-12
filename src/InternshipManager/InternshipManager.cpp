@@ -636,7 +636,7 @@ void InternshipManager::CheckFirmAllowed(const InternshipApplicationInputData &d
             errorCollector->Add(InternshipManagerErrorCodes::SAME_COMPANY_40_DAYS_EXCEEDED);
     }
 
-    constexpr std::array<std::string_view, 31>  qualifiedRoles = {
+    constexpr std::array<std::string_view, 5> qualifiedRoles = {
         "Bilgisayar Muhendisligi"
         "Yazilim Muhendisligi"
         "Elektronik Muhendisligi"
@@ -645,14 +645,17 @@ void InternshipManager::CheckFirmAllowed(const InternshipApplicationInputData &d
 
     bool bulunduMu = false;
 
-    for (const auto &role : qualifiedRoles) {
-        if (data.authorizedPersonTitle == role) {
+    for (const auto &role : qualifiedRoles)
+    {
+        if (data.authorizedPersonTitle == role)
+        {
             bulunduMu = true;
             break;
         }
     }
-    if (!bulunduMu) {
-        //TODO: warning collector
+    if (!bulunduMu)
+    {
+        // TODO: warning collector
     }
 
     /* For each all internships of the student */

@@ -6,6 +6,9 @@
 #include "WorkdayCalculator.h"
 #include "DataGetter.h"
 
+#include "DiagnosticMacro.h"
+#include "ScopeGuard.h"
+
 InternshipApplicationData InternshipManager::CreateInternshipApplication(
     const std::string &firmName,
     const std::string &firmAddress,
@@ -23,8 +26,7 @@ InternshipApplicationData InternshipManager::CreateInternshipApplication(
     const Date &internshipEnd,
     int requestedDays)
 {
-    DiagnosticCollector<InternshipManagerErrorCodes> errorLocal(true); // Any additions throw
-    ScopeGuard<DiagnosticCollector<InternshipManagerErrorCodes>> guard(errorCollector, errorLocal);
+    DIAGNOSTIC_INIT_THROWS(InternshipManagerErrorCodes, errorCollector); // Any additions throws
 
     int studentId = GetStudentIdFromSession();
 
@@ -98,8 +100,7 @@ InternshipApplicationData InternshipManager::UpdateInternshipApplication(
     const std::string &authorizedPersonEmail, const std::string &authorizedPersonTitle, bool rdActivityStatus,
     bool saturdayWorkStatus, const Date &internshipStart, const Date &internshipEnd, int requestedDays)
 {
-    DiagnosticCollector<InternshipManagerErrorCodes> errorLocal(true); // Any additions throw
-    ScopeGuard<DiagnosticCollector<InternshipManagerErrorCodes>> guard(errorCollector, errorLocal);
+    DIAGNOSTIC_INIT_THROWS(InternshipManagerErrorCodes, errorCollector); // Any additions throw
 
     int studentID = GetStudentIdFromSession();
 
@@ -297,8 +298,10 @@ void InternshipManager::ReturnInternshipApplication(unsigned long long appId, co
 TestResult InternshipManager::TestInternshipApplicationInputsForCreating(const std::string &firmName, const std::string &firmAddress, const std::string &serviceField, unsigned long long phoneNumber, const std::string &email, const std::string &website, const std::string &authorizedPersonFullname, const std::string &authorizedPersonDuty, const std::string &authorizedPersonEmail, const std::string &authorizedPersonTitle, bool rdActivityStatus, bool saturdayWorkStatus, const Date &internshipStart, const Date &internshipEnd, int requestedDays)
 {
     /* Local error list for this request, ScopeGuard prevents the dangling pointer */
-    DiagnosticCollector<InternshipManagerErrorCodes> errorLocal;
-    ScopeGuard<DiagnosticCollector<InternshipManagerErrorCodes>> errorGuard(errorCollector, errorLocal);
+    DIAGNOSTIC_INIT(InternshipManagerErrorCodes, errorCollector);
+
+    /* Local warning list */
+    DIAGNOSTIC_INIT(InternshipManagerWarningCodes, warningCollector);
 
     // The first check is the session, we can initially return if there is no proper session
     if (!SessionManager::GetInstance().HasLoggedInAsStudent() || !SessionManager::GetInstance().GetLoggedInStudent())
@@ -314,7 +317,7 @@ TestResult InternshipManager::TestInternshipApplicationInputsForCreating(const s
     }
     catch (std::exception e)
     {
-        errorLocal.Add(InternshipManagerErrorCodes::INVALID_DATE_RANGE);
+        DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::INVALID_DATE_RANGE);
     }
 
     InternshipApplicationInputData applicationInputData{
@@ -338,7 +341,7 @@ TestResult InternshipManager::TestInternshipApplicationInputsForCreating(const s
     CheckForInternshipApplicationInputsForCreating(applicationInputData, applicationDate, calculatedWorkdays);
 
     // TODO: Prevent copying
-    std::vector<InternshipManagerErrorCodes> errors = errorLocal.GetDiagnostics();
+    std::vector<InternshipManagerErrorCodes> errors = DIAGNOSTIC_GET(errorCollector);
 
     TestResult testResult{errors};
 
@@ -348,8 +351,10 @@ TestResult InternshipManager::TestInternshipApplicationInputsForCreating(const s
 TestResult InternshipManager::TestInternshipApplicationInputsForUpdating(unsigned long long applicationIdToUpdate, const std::string &firmName, const std::string &firmAddress, const std::string &serviceField, unsigned long long phoneNumber, const std::string &email, const std::string &website, const std::string &authorizedPersonFullname, const std::string &authorizedPersonDuty, const std::string &authorizedPersonEmail, const std::string &authorizedPersonTitle, bool rdActivityStatus, bool saturdayWorkStatus, const Date &internshipStart, const Date &internshipEnd, int requestedDays)
 {
     /* Local error list for this request, ScopeGuard prevents the dangling pointer */
-    DiagnosticCollector<InternshipManagerErrorCodes> errorLocal;
-    ScopeGuard<DiagnosticCollector<InternshipManagerErrorCodes>> errorGuard(errorCollector, errorLocal);
+    DIAGNOSTIC_INIT(InternshipManagerErrorCodes, errorCollector);
+
+    /* Local warning list */
+    DIAGNOSTIC_INIT(InternshipManagerWarningCodes, warningCollector);
 
     int studentID = -1;
     try
@@ -377,7 +382,7 @@ TestResult InternshipManager::TestInternshipApplicationInputsForUpdating(unsigne
     }
     catch (std::exception e)
     {
-        errorLocal.Add(InternshipManagerErrorCodes::INVALID_DATE_RANGE);
+        DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::INVALID_DATE_RANGE);
     }
 
     InternshipApplicationInputData applicationInputData{
@@ -399,7 +404,7 @@ TestResult InternshipManager::TestInternshipApplicationInputsForUpdating(unsigne
 
     CheckForInternshipApplicationInputsForUpdating(applicationInputData, calculatedWorkdays);
 
-    std::vector<InternshipManagerErrorCodes> errors = errorLocal.GetDiagnostics();
+    std::vector<InternshipManagerErrorCodes> errors = DIAGNOSTIC_GET(errorCollector);
 
     TestResult testResult{errors};
 
@@ -507,7 +512,7 @@ void InternshipManager::CheckForInternshipApplicationInputsForCreating(const Int
 {
     /* Checks only the creating fields */
     if (!applicationDate.IsBeforeOf(data.internshipStart) || applicationDate.GetDayDifferenceBetween(data.internshipStart) < 20)
-        errorCollector->Add(InternshipManagerErrorCodes::MIN_20_DAYS_NOTICE_UNMET);
+        DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::MIN_20_DAYS_NOTICE_UNMET);
 
     CheckForInternshipApplicationInputsForGeneralFields(data, calculatedWorkdays);
 }
@@ -523,18 +528,18 @@ void InternshipManager::CheckForInternshipApplicationInputsForGeneralFields(cons
 {
     /* Check the general fields (both updating and creating checks them) */
     if (calculatedWorkdays != data.requestedDays)
-        errorCollector->Add(InternshipManagerErrorCodes::CALCULATED_DAYS_UNEVEN);
+        DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::CALCULATED_DAYS_UNEVEN);
 
     int semesterCount = GetStudentSemesterCountFromSession();
 
     if (semesterCount < 4)
-        errorCollector->Add(InternshipManagerErrorCodes::DEGREE_NOT_FINISHED);
+        DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::DEGREE_NOT_FINISHED);
 
     if (calculatedWorkdays < 10)
-        errorCollector->Add(InternshipManagerErrorCodes::MINIMUM_10_DAYS_UNMET);
+        DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::MINIMUM_10_DAYS_UNMET);
 
     if (calculatedWorkdays != -1 && data.internshipStart.IsAfterOrSameAs(data.internshipEnd)) // If calculatedWorkdays is -1, we have already been added this error, because it has not been changed
-        errorCollector->Add(InternshipManagerErrorCodes::INVALID_DATE_RANGE);
+        DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::INVALID_DATE_RANGE);
 
     CheckFirmAllowed(data, calculatedWorkdays); // Throws an error code if the check fails
 
@@ -626,14 +631,14 @@ void InternshipManager::CheckFirmAllowed(const InternshipApplicationInputData &d
         /* R&D -> 60 days allowed */
 
         if (calculatedWorkdays > 60)
-            errorCollector->Add(InternshipManagerErrorCodes::RND_COMPANY_60_DAYS_EXCEEDED);
+            DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::RND_COMPANY_60_DAYS_EXCEEDED);
     }
     else
     {
         /* Regular -> 40 days allowed */
 
         if (calculatedWorkdays > 40)
-            errorCollector->Add(InternshipManagerErrorCodes::SAME_COMPANY_40_DAYS_EXCEEDED);
+            DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::SAME_COMPANY_40_DAYS_EXCEEDED);
     }
 
     constexpr std::array<std::string_view, 5> qualifiedRoles = {
@@ -655,7 +660,7 @@ void InternshipManager::CheckFirmAllowed(const InternshipApplicationInputData &d
     }
     if (!bulunduMu)
     {
-        // TODO: warning collector
+        DIAGNOSTIC_ADD(warningCollector, InternshipManagerWarningCodes::MISSING_QUALIFIED_ENGINEER);
     }
 
     /* For each all internships of the student */

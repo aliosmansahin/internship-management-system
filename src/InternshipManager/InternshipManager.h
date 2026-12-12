@@ -12,7 +12,6 @@
 #include "InternshipApplicationData.h"
 #include "InternshipApplicationInputData.h"
 
-#include "ScopeGuard.h"
 #include "DiagnosticCollector.h"
 
 #include "TestResult.h"
@@ -207,6 +206,7 @@ private:
         and with scope guard, we will prevent dangling pointer after the request is over
     */
     DiagnosticCollector<InternshipManagerErrorCodes> *errorCollector;
+    DiagnosticCollector<InternshipManagerWarningCodes> *warningCollector;
 
 private:
     std::unordered_map<unsigned long long, std::unique_ptr<InternshipApplication>> internshipApplications;

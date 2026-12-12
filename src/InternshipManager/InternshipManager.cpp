@@ -606,7 +606,7 @@ void InternshipManager::CheckForInternshipApplicationInputsForGeneralFields(cons
             Uygulamada zaten stajın zorunluluğu ayrımı yok.
             Kullanıcı stajı oluştururken eğer başvuru ile birlikte 60 günü geçiyorsa bir uyarı çıkartılır.
             Ya da:
-            Bir başvuru sadece 40 ya da 60 gün max olabilecek (Bu bir başvuru için).
+            Bir başvuru sadece 40 ya da 60 gün max olabilecek (Bu bir başvuru için). - Tamam
             Kurumun toplamıda hesaplanacak.
         - Staj yeri kontrolünü sanıyorumki yetkili mühendisin unvanını kontrol ederek yapacağız.
             (Öğrencinin majör bilgisi ne işe yarayacak bilmiyorum çözemedim xd.)
@@ -615,13 +615,15 @@ void InternshipManager::CheckForInternshipApplicationInputsForGeneralFields(cons
             ama ek olarak istisna yapılabilmelidir diyor.
             Bu yüzden acaba oluşturmaya izin versek kontrolü staj komisyonuna bağlasak daha sürdürülebilir bir sistem olur gibi.
             Ya da biz ek dosya doluşturup dönem başlangıcı ile bitişlerini tutacağız.
-    */
 
-    // if ()
-    //     throw InternshipManagerErrorCodes::UNRELATED_FIELD;
-    //
-    // if ()
-    //     throw InternshipManagerErrorCodes::MISSING_QUALIFIED_ENGINEER;
+        * 5.Eklemeler:
+        - Staj yeri kontrolü ile stajın aralığının uygunluğu kontrolleri tamam.
+
+        (Sadece)
+        - Kullanıcı stajı oluştururken eğer başvuru ile birlikte 60 günü geçiyorsa bir uyarı çıkartılacak. -> SONRA
+        - Aynı iş yerinde çalışma sınırları tüm stajlar gözetilerek hesaplanacak. -> SONRA
+            Bunun için değerlendirilen stajlara ihtiyacımız var.
+    */
 }
 
 void InternshipManager::CheckFirmAllowed(const InternshipApplicationInputData &data, int calculatedWorkdays)

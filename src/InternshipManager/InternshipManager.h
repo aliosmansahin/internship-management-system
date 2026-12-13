@@ -7,6 +7,7 @@
 #include <string_view>
 
 #include "InternshipApplication.h"
+#include "InternshipTermination.h"
 
 #include "InternshipApplicationListData.h"
 #include "InternshipApplicationData.h"
@@ -162,6 +163,7 @@ private:
 
 private:
     void LoadAllInternshipApplications();
+    void LoadAllInternshipTerminations();
     InternshipId GenerateUniqueApplicationId() const;
     StudentId GetStudentIdFromSession() const;
     int GetStudentSemesterCountFromSession() const;
@@ -191,4 +193,5 @@ private:
 
 private:
     std::unordered_map<InternshipId, std::unique_ptr<InternshipApplication>> internshipApplications;
+    std::unordered_map<InternshipId, std::unique_ptr<InternshipTermination>> internshipTerminations;
 };

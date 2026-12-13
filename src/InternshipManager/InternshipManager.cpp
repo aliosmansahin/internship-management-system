@@ -444,6 +444,7 @@ InternshipManager::InternshipManager()
     */
 
     LoadAllInternshipApplications();
+    LoadAllInternshipTerminations();
 }
 
 InternshipManager::~InternshipManager()
@@ -465,6 +466,25 @@ void InternshipManager::LoadAllInternshipApplications()
         std::unique_ptr<InternshipApplication> internshipApplication(new InternshipApplication(handler));
 
         internshipApplications.insert({internshipApplication->GetApplicationId(), std::move(internshipApplication)});
+    }
+}
+
+void InternshipManager::LoadAllInternshipTerminations()
+{
+    for (const auto& application : internshipApplications) {
+
+        /* Get the file name for termination */
+        InternshipId appId = application.first;
+        std::string terminationFileName = "test_data/sonlandirma_" + std::to_string(appId) + ".txt";
+
+        /* This file contains data for only this termination */
+        FileHandler handler(terminationFileName, "=", FileHandlerMode::READ);
+        if (!handler.IsOpen())
+            continue;
+
+        std::unique_ptr<InternshipTermination> internshipTermination(new InternshipTermination(handler));
+
+        internshipTerminations.insert({ internshipTermination->GetInternshipId(), std::move(internshipTermination) });;
     }
 }
 

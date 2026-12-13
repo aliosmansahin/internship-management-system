@@ -7,6 +7,8 @@
 
 #include "InternshipApplicationData.h"
 
+#include "Types.h"
+
 class InternshipManager; // Forward declaration to mark as friend
 
 enum class InternshipApplicationStatus
@@ -24,8 +26,8 @@ class InternshipApplication
 private:
     InternshipApplication() = delete;
     InternshipApplication(
-        unsigned long long id,
-        int studentId,
+        InternshipId id,
+        StudentId studentId,
         const std::string &firmName,
         const std::string &firmAddress,
         const std::string &serviceField,
@@ -80,15 +82,15 @@ private:
     }
 
 public:
-    unsigned long long GetApplicationId() const { return id; }
+    InternshipId GetApplicationId() const { return id; }
 
     friend class InternshipManager;
 
 private:
     /* Managed by internship manager */
-    unsigned long long id;
+    InternshipId id;
     InternshipApplicationStatus status;
-    int studentId;
+    StudentId studentId;
 
     /* Got from the student */
     std::string firmName;

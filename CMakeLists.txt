@@ -35,11 +35,13 @@ include_directories(
     src/Date
     src/WorkdayCalculator
     src/InternshipApplication
+    src/InternshipTermination
     src/InternshipManager
     src/InternshipManager/DTO
     src/InternshipManager/TestCodes
     src/DataGetter
     src/SemesterHandler
+    src/Types
 )
 
 file(GLOB_RECURSE SOURCES 

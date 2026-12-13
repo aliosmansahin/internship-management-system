@@ -1,8 +1,8 @@
 #include "InternshipApplication.h"
 
 InternshipApplication::InternshipApplication(
-    unsigned long long id,
-    int studentId,
+    InternshipId id,
+    StudentId studentId,
     const std::string &firmName,
     const std::string &firmAddress,
     const std::string &serviceField,
@@ -96,9 +96,9 @@ InternshipApplication::InternshipApplication(FileHandler &handler)
 
         /* key-value sequence */
         if (key == "basvuruNo")
-            id = handler.ReadNext<unsigned long long>();
+            id = handler.ReadNext<InternshipId>();
         else if (key == "ogrenciNo")
-            studentId = handler.ReadNext<int>();
+            studentId = handler.ReadNext<StudentId>();
         else if (key == "kurumAdi")
             firmName = handler.ReadNext<std::string>();
         else if (key == "kurumAdresi")

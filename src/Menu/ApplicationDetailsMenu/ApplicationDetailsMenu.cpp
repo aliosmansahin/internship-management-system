@@ -7,7 +7,7 @@ void ApplicationDetailsMenu::OnInit()
 {
     auto payload = GetPayload();
 
-    unsigned long long appId = payload->GetApplicationId();
+    InternshipId appId = payload->GetApplicationId();
     try
     {
         data = InternshipManager::GetInstance().GetInternshipApplicationFromId(appId);

@@ -4,6 +4,8 @@
 
 #include "DTO.h"
 
+#include "Types.h"
+
 /*
 	This class holds some methods to get data from the database files. (in this project: .txt files)
 
@@ -27,8 +29,8 @@ public:
 	DataGetter() = delete;
 	~DataGetter() = delete;
 
-	static StudentData GetStudentFromId(int studentId);
+	static StudentData GetStudentFromId(StudentId studentId);
 
 private:
-	static std::unordered_map<int, StudentData> idToStudentMap; // This will work as like a basic cache
+	static std::unordered_map<StudentId, StudentData> idToStudentMap; // This will work as like a basic cache
 };

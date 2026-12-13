@@ -1,6 +1,6 @@
 #include "InternshipApplicationDetailsPayload.h"
 
-InternshipApplicationDetailsPayload::InternshipApplicationDetailsPayload(unsigned long long applicationId)
+InternshipApplicationDetailsPayload::InternshipApplicationDetailsPayload(InternshipId applicationId)
     : Payload()
 {
     this->applicationId = applicationId;

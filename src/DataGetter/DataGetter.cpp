@@ -3,9 +3,9 @@
 #include "SessionManager.h"
 #include "FileHandler.h"
 
-std::unordered_map<int, StudentData> DataGetter::idToStudentMap = {};
+std::unordered_map<StudentId, StudentData> DataGetter::idToStudentMap = {};
 
-StudentData DataGetter::GetStudentFromId(int studentId)
+StudentData DataGetter::GetStudentFromId(StudentId studentId)
 {
 	/* This method can only be called with a commission member session, or a student session that is calling its own student data */
 	bool isCommissionMember = SessionManager::GetInstance().HasLoggedInAsCommissionMember() && SessionManager::GetInstance().GetLoggedInCommissionMember();
@@ -34,7 +34,7 @@ StudentData DataGetter::GetStudentFromId(int studentId)
 
 	while (!handler.IsEndOfFile())
 	{
-		if (handler.ReadNext<int>() == studentId)
+		if (handler.ReadNext<StudentId>() == studentId)
 		{
 			std::string firstName = handler.ReadNext<std::string>();
 			std::string lastName = handler.ReadNext<std::string>();

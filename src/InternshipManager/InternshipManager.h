@@ -48,7 +48,7 @@ public:
         int requestedDays);
 
     InternshipApplicationData UpdateInternshipApplication(
-        unsigned long long applicationIdToUpdate,
+        InternshipId applicationIdToUpdate,
         const std::string &firmName,
         const std::string &firmAddress,
         const std::string &serviceField,
@@ -69,13 +69,13 @@ public:
 
     std::vector<InternshipApplicationListData> GetReturnedInternshipApplicationsForListing() const;
 
-    InternshipApplicationData GetInternshipApplicationFromId(unsigned long long appId) const;
+    InternshipApplicationData GetInternshipApplicationFromId(InternshipId appId) const;
 
     std::vector<InternshipApplicationListData> GetAllPendingApplications() const;
 
-    void ApproveInternshipApplication(unsigned long long appId) const;
+    void ApproveInternshipApplication(InternshipId appId) const;
 
-    void ReturnInternshipApplication(unsigned long long appId, const std::string &rejectionReason);
+    void ReturnInternshipApplication(InternshipId appId, const std::string &rejectionReason);
 
 public:
     TestResult TestInternshipApplicationInputsForCreating(const std::string &firmName,
@@ -94,7 +94,7 @@ public:
                                                           const Date &internshipEnd,
                                                           int requestedDays);
 
-    TestResult TestInternshipApplicationInputsForUpdating(unsigned long long applicationIdToUpdate,
+    TestResult TestInternshipApplicationInputsForUpdating(InternshipId applicationIdToUpdate,
                                                           const std::string &firmName,
                                                           const std::string &firmAddress,
                                                           const std::string &serviceField,
@@ -162,8 +162,8 @@ private:
 
 private:
     void LoadAllInternshipApplications();
-    unsigned long long GenerateUniqueApplicationId() const;
-    int GetStudentIdFromSession() const;
+    InternshipId GenerateUniqueApplicationId() const;
+    StudentId GetStudentIdFromSession() const;
     int GetStudentSemesterCountFromSession() const;
     int GetMajorFromSession() const;
 
@@ -190,5 +190,5 @@ private:
     DiagnosticCollector<InternshipManagerWarningCodes> *warningCollector;
 
 private:
-    std::unordered_map<unsigned long long, std::unique_ptr<InternshipApplication>> internshipApplications;
+    std::unordered_map<InternshipId, std::unique_ptr<InternshipApplication>> internshipApplications;
 };

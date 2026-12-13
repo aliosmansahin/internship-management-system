@@ -5,5 +5,5 @@
 struct InternshipApplicationListData
 {
     std::string title;
-    unsigned long long id;
+    InternshipId id;
 };

@@ -11,9 +11,9 @@ enum class InternshipApplicationStatus; // Forward declaration for status
 struct InternshipApplicationData
 {
     /* Managed by internship manager */
-    unsigned long long id;
+    InternshipId id;
     InternshipApplicationStatus status;
-    int studentId;
+    StudentId studentId;
 
     /* Got from the student */
     std::string firmName;

@@ -2,20 +2,22 @@
 
 #include "User.h"
 
+#include "Types.h"
+
 class Student : public User
 {
 public:
     Student() = delete;
-    Student(std::string firstName, std::string lastName, std::string major, int studentId, int semesterCount);
+    Student(std::string firstName, std::string lastName, std::string major, StudentId studentId, int semesterCount);
     ~Student() = default;
 
 public:
-    int GetStudentId() const { return studentId; }
+    StudentId GetStudentId() const { return studentId; }
     int GetSemesterCount() const { return semesterCount; }
     std::string GetMajor() const { return major; }
 
 private:
     std::string major;
-    int studentId;
+    StudentId studentId;
     int semesterCount;
 };

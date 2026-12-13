@@ -2,14 +2,16 @@
 
 #include "Payload.h"
 
+#include "Types.h"
+
 class InternshipApplicationDetailsPayload : public Payload
 {
 public:
-    InternshipApplicationDetailsPayload(unsigned long long applicationId);
+    InternshipApplicationDetailsPayload(InternshipId applicationId);
 
 public:
-    unsigned long long GetApplicationId() const { return applicationId; }
+    InternshipId GetApplicationId() const { return applicationId; }
 
 private:
-    unsigned long long applicationId;
+    InternshipId applicationId;
 };

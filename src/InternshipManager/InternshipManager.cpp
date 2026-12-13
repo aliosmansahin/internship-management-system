@@ -32,7 +32,7 @@ InternshipApplicationData InternshipManager::CreateInternshipApplication(
 {
     DIAGNOSTIC_INIT_THROWS(InternshipManagerErrorCodes, errorCollector); // Any additions throws
 
-    int studentId = GetStudentIdFromSession();
+    StudentId studentId = GetStudentIdFromSession();
 
     Date applicationDate;
 
@@ -98,7 +98,7 @@ InternshipApplicationData InternshipManager::CreateInternshipApplication(
 }
 
 InternshipApplicationData InternshipManager::UpdateInternshipApplication(
-    unsigned long long applicationIdToUpdate, const std::string &firmName, const std::string &firmAddress,
+    InternshipId applicationIdToUpdate, const std::string &firmName, const std::string &firmAddress,
     const std::string &serviceField, unsigned long long phoneNumber, const std::string &email,
     const std::string &website, const std::string &authorizedPersonFullname, const std::string &authorizedPersonDuty,
     const std::string &authorizedPersonEmail, const std::string &authorizedPersonTitle, bool rdActivityStatus,
@@ -106,7 +106,7 @@ InternshipApplicationData InternshipManager::UpdateInternshipApplication(
 {
     DIAGNOSTIC_INIT_THROWS(InternshipManagerErrorCodes, errorCollector); // Any additions throw
 
-    int studentID = GetStudentIdFromSession();
+    StudentId studentID = GetStudentIdFromSession();
 
     auto iter = internshipApplications.find(applicationIdToUpdate);
     // Check if the logged in user created this application
@@ -192,7 +192,7 @@ InternshipApplicationData InternshipManager::UpdateInternshipApplication(
 std::vector<InternshipApplicationListData> InternshipManager::GetInternshipApplicationsForListing() const
 {
     /* Get current student to take applications of */
-    int studentId = GetStudentIdFromSession();
+    StudentId studentId = GetStudentIdFromSession();
 
     /* A minimal data of internship applications for listing */
     std::vector<InternshipApplicationListData> data;
@@ -211,7 +211,7 @@ std::vector<InternshipApplicationListData> InternshipManager::GetInternshipAppli
 std::vector<InternshipApplicationListData> InternshipManager::GetReturnedInternshipApplicationsForListing() const
 {
     /* Get current student to take applications of */
-    int studentId = GetStudentIdFromSession();
+    StudentId studentId = GetStudentIdFromSession();
 
     /* A minimal data of internship applications for listing */
     std::vector<InternshipApplicationListData> data;
@@ -227,7 +227,7 @@ std::vector<InternshipApplicationListData> InternshipManager::GetReturnedInterns
     return data;
 }
 
-InternshipApplicationData InternshipManager::GetInternshipApplicationFromId(unsigned long long appId) const
+InternshipApplicationData InternshipManager::GetInternshipApplicationFromId(InternshipId appId) const
 {
     /*
         Student and commission member will be able to call this function,
@@ -235,7 +235,7 @@ InternshipApplicationData InternshipManager::GetInternshipApplicationFromId(unsi
         On commission member, every student will be to be get
     */
 
-    int studentId = SessionManager::GetInstance().HasLoggedInAsStudent() ? GetStudentIdFromSession() : -1;
+    StudentId studentId = SessionManager::GetInstance().HasLoggedInAsStudent() ? GetStudentIdFromSession() : -1;
 
     auto iter = internshipApplications.find(appId);
 
@@ -281,7 +281,7 @@ std::vector<InternshipApplicationListData> InternshipManager::GetAllPendingAppli
     return data;
 }
 
-void InternshipManager::ReturnInternshipApplication(unsigned long long appId, const std::string &rejectionReason)
+void InternshipManager::ReturnInternshipApplication(InternshipId appId, const std::string &rejectionReason)
 {
     if (!SessionManager::GetInstance().HasLoggedInAsCommissionMember() ||
         !SessionManager::GetInstance().GetLoggedInCommissionMember())
@@ -353,7 +353,7 @@ TestResult InternshipManager::TestInternshipApplicationInputsForCreating(const s
     return testResult;
 }
 
-TestResult InternshipManager::TestInternshipApplicationInputsForUpdating(unsigned long long applicationIdToUpdate, const std::string &firmName, const std::string &firmAddress, const std::string &serviceField, unsigned long long phoneNumber, const std::string &email, const std::string &website, const std::string &authorizedPersonFullname, const std::string &authorizedPersonDuty, const std::string &authorizedPersonEmail, const std::string &authorizedPersonTitle, bool rdActivityStatus, bool saturdayWorkStatus, const Date &internshipStart, const Date &internshipEnd, int requestedDays)
+TestResult InternshipManager::TestInternshipApplicationInputsForUpdating(InternshipId applicationIdToUpdate, const std::string &firmName, const std::string &firmAddress, const std::string &serviceField, unsigned long long phoneNumber, const std::string &email, const std::string &website, const std::string &authorizedPersonFullname, const std::string &authorizedPersonDuty, const std::string &authorizedPersonEmail, const std::string &authorizedPersonTitle, bool rdActivityStatus, bool saturdayWorkStatus, const Date &internshipStart, const Date &internshipEnd, int requestedDays)
 {
     /* Local error list for this request, ScopeGuard prevents the dangling pointer */
     DIAGNOSTIC_INIT(InternshipManagerErrorCodes, errorCollector);
@@ -361,7 +361,7 @@ TestResult InternshipManager::TestInternshipApplicationInputsForUpdating(unsigne
     /* Local warning list */
     DIAGNOSTIC_INIT(InternshipManagerWarningCodes, warningCollector);
 
-    int studentID = -1;
+    StudentId studentID = -1;
     try
     {
         studentID = GetStudentIdFromSession();
@@ -417,7 +417,7 @@ TestResult InternshipManager::TestInternshipApplicationInputsForUpdating(unsigne
     return testResult;
 }
 
-void InternshipManager::ApproveInternshipApplication(unsigned long long appId) const
+void InternshipManager::ApproveInternshipApplication(InternshipId appId) const
 {
     if (!SessionManager::GetInstance().HasLoggedInAsCommissionMember() ||
         !SessionManager::GetInstance().GetLoggedInCommissionMember())
@@ -468,9 +468,9 @@ void InternshipManager::LoadAllInternshipApplications()
     }
 }
 
-unsigned long long InternshipManager::GenerateUniqueApplicationId() const
+InternshipId InternshipManager::GenerateUniqueApplicationId() const
 {
-    unsigned long long currentTest = 1001;
+    InternshipId currentTest = 1001;
 
     while (internshipApplications.find(currentTest) != internshipApplications.end())
         currentTest++;
@@ -478,7 +478,7 @@ unsigned long long InternshipManager::GenerateUniqueApplicationId() const
     return currentTest;
 }
 
-int InternshipManager::GetStudentIdFromSession() const
+StudentId InternshipManager::GetStudentIdFromSession() const
 {
     if (!SessionManager::GetInstance().HasLoggedInAsStudent())
         throw InternshipManagerErrorCodes::UNAUTHORIZED;
@@ -488,7 +488,7 @@ int InternshipManager::GetStudentIdFromSession() const
     if (!student)
         throw InternshipManagerErrorCodes::UNAUTHORIZED;
 
-    int studentId = student->GetStudentId();
+    StudentId studentId = student->GetStudentId();
     return studentId;
 }
 
@@ -635,7 +635,7 @@ void InternshipManager::CheckFirmAllowed(const InternshipApplicationInputData &d
     /* NOTE III: This function firstly checks the workday count for only this application */
     /* NOTE 20... ??? */
 
-    int studentId = GetStudentIdFromSession();
+    StudentId studentId = GetStudentIdFromSession();
     std::string firmToWork = data.firmName;
 
     /* Checks for only this application */

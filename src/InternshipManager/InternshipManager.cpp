@@ -308,9 +308,25 @@ std::vector<InternshipTerminationListData> InternshipManager::GetAllApprovedAppl
 
 InternshipTerminationData InternshipManager::GetInternshipTerminationFromId(InternshipId appId) const
 {
-    /* TODO: Implement this */
+    /*
+       Student and commission member will be able to call this function,
+       But on student sessions, only the internship terminations of the current student will be returned
+       On commission member, every student will be to be get
+    */
+    StudentId studentId = SessionManager::GetInstance().HasLoggedInAsStudent() ? GetStudentIdFromSession() : -1;
 
-    return InternshipTerminationData();
+    auto iter = internshipTerminations.find(appId);
+
+    if (iter != internshipTerminations.end())
+    {
+        if (!SessionManager::GetInstance().HasLoggedInAsCommissionMember() && iter->second->studentId != studentId)
+            throw InternshipManagerErrorCodes::NOTFOUND404;
+
+        /* Return data copy DTO of the termination */
+        return iter->second.get()->GetData();
+    }
+
+    throw InternshipManagerErrorCodes::NOTFOUND404;
 }
 
 TestResult InternshipManager::TestInternshipApplicationInputsForCreating(const std::string &firmName, const std::string &firmAddress, const std::string &serviceField, unsigned long long phoneNumber, const std::string &email, const std::string &website, const std::string &authorizedPersonFullname, const std::string &authorizedPersonDuty, const std::string &authorizedPersonEmail, const std::string &authorizedPersonTitle, bool rdActivityStatus, bool saturdayWorkStatus, const Date &internshipStart, const Date &internshipEnd, int requestedDays)

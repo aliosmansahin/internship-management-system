@@ -16,7 +16,7 @@ void InternshipTerminationMenu::OnInit()
 		{ return std::to_string(data.id) + " (" + data.title + ")"; });
 
 	SetInteractionActionCallback([](InternshipTerminationListData data)
-		{ /*MenuManager::GetInstance().NavigateMenu<ApplicationDetailsMenu>(std::make_shared<InternshipApplicationDetailsPayload>(data.id));*/ });
+		{ MenuManager::GetInstance().NavigateMenu<InternshipTerminationDetailsMenu>(std::make_shared<InternshipTerminationDetailsPayload>(data.id)); });
 
 	StartHasListing();
 

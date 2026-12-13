@@ -19,9 +19,11 @@ include_directories(
     src/Menu/CommissionMemberPanel
     src/Menu/PendingApplicationsMenu
     src/Menu/InternshipTerminationMenu
+    src/Menu/InternshipTerminationDetailsMenu
     src/HasPayload
     src/Payload
     src/Payload/InternshipApplicationDetailsPayload
+    src/Payload/InternshipTerminationDetailsPayload
     src/MenuManager
     src/DiagnosticCollector
     src/ScopeGuard

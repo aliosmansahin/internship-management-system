@@ -658,8 +658,8 @@ void InternshipManager::CheckFirmAllowed(const InternshipApplicationInputData &d
         "Bilgisayar Muhendisligi",
         "Yazilim Muhendisligi",
         "Elektronik Muhendisligi",
-        "Elektrik - Elektronik Muhendisligi",
-        "Elektronik - Haberlesme Muhendisligi"};
+        "Elektrik-Elektronik Muhendisligi",
+        "Elektronik-Haberlesme Muhendisligi"};
 
     bool bulunduMu = false;
 

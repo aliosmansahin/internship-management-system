@@ -7,6 +7,7 @@ A console-based **Internship Management System** written in modern **C++17**, de
 ## Table of Contents
 
 - [Features](#features)
+- [Menus & Navigation](#menus--navigation)
 - [Validation & Business Rules](#validation--business-rules)
 - [Architecture & OOP Design](#architecture--oop-design)
 - [Prerequisites](#prerequisites)
@@ -17,20 +18,33 @@ A console-based **Internship Management System** written in modern **C++17**, de
 
 ## Features
 
-### Role-Based Authentication
-- **Student Login:** Authenticate using a registered Student ID (`ogrenciler.txt`).
-- **Commission Member Login:** Authenticate using a username and password (`komisyon.txt`).
+- **Role-Based Authentication:** Supports student login via Student ID (`ogrenciler.txt`) and internship commission member login via username and password (`komisyon.txt`).
+- **Internship Application Lifecycle:** Students can create new internship applications, review their submitted applications, inspect details, and edit or resubmit returned applications.
+- **Commission Review Workflow:** Commission members can inspect pending applications, approve valid submissions, or return applications to students with a rejection reason.
+- **Automated Rule & Workday Engine:** Calculates workdays between dates while accounting for Sundays, optional Saturday work, official holidays (`resmi_tatiller.txt`), academic semester periods (`donemler.txt`), minimum/maximum durations, advance notice, and company day limits.
+- **Rule-Based Flat-File Persistence:** Reads and writes structured text records in `test_data/` using custom delimiter rules and `key=value` application blocks.
 
-### Student Panel
-- **Create New Application:** Interactive form for submitting company details, authorized personnel info, R&D / Saturday work status, and internship dates with live field editing before submission.
-- **View My Applications:** List all submitted applications and inspect detailed status and metadata.
-- **Edit Returned Applications:** View rejection reasons for returned applications, modify fields, and resubmit for review.
-- **Planned / In-Progress:** Internship completion submission and final internship result viewing.
+---
 
-### Commission Member Panel
-- **Review Pending Applications:** List all applications awaiting commission review.
-- **Approve or Return Applications:** Inspect full application details and either approve the application or return it to the student with a custom rejection reason.
-- **Planned / In-Progress:** Listing completion requests, entering evaluation scores, and listing final internship results.
+## Menus & Navigation
+
+Screen flow is driven by `MenuManager` using a stack-based navigation model (`NORMAL`, `REPLACEMENT`, `BACK`, and `NOTHING`) with optional payload passing (`IHasPayload` / `HasPayload<T>`).
+
+### Entry & Authentication Menus
+- `HomeMenu` — Main entry point to choose between student login, commission member login, or exiting.
+- `StudentLogin` — Prompts for a student ID and authenticates the session.
+- `CommissionMemberLogin` — Prompts for credentials and authenticates a commission member session.
+
+### Student Menus
+- `StudentPanel` — Main student dashboard.
+- `NewInternshipApplicationMenu` — Guided form for entering company, contact, R&D/Saturday, and date fields with interactive editing before creation.
+- `MyApplicationsMenu` — Lists the logged-in student's applications.
+- `EditReturnedApplicationsMenu` — Lists returned applications so the student can inspect rejection reasons, update fields, and resubmit.
+
+### Commission Member & Shared Detail Menus
+- `CommissionMemberPanel` — Main commission dashboard.
+- `PendingApplicationsMenu` — Lists applications waiting for commission review.
+- `ApplicationDetailsMenu` — Displays full application metadata and provides commission approval or return actions.
 
 ---
 
@@ -59,8 +73,8 @@ This project emphasizes clean modular architecture and idiomatic C++17 OOP techn
 
 - **Singleton Pattern:** Core managers (`InternshipManager`, `MenuManager`, `SessionManager`) use Meyer's Singleton with deleted copy constructors and copy assignment operators.
 - **Inheritance & Polymorphism:**
-    - `User` base class extended by `Student` and `CommissionMember`.
-    - Abstract `Menu` base class implementing a **Template Method** workflow (`OnInit`, `OnShowTitle`, `OnShowContent`, `Show`).
+  - `User` base class extended by `Student` and `CommissionMember`.
+  - Abstract `Menu` base class implementing a **Template Method** workflow (`OnInit`, `OnShowTitle`, `OnShowContent`, `Show`).
 - **Mixins & Virtual Inheritance:** Reusable UI behaviors (`HasListing<ListType, ErrorType>` and `HasApplicationFields`) virtually inherit from `Menu` to avoid code duplication across screens.
 - **Type-Safe Payload Navigation (SFINAE):** `MenuManager` uses `std::enable_if_t` with `IHasPayload` / `HasPayload<PayloadType>` to enforce compile-time checks when passing payloads between stack-based menus.
 - **Command / Callback Pattern:** `Interaction`, `InteractionGroup`, and `InteractionManager` encapsulate CLI menu options using `std::function<void()>`.

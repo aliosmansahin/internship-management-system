@@ -71,9 +71,9 @@ void InternshipTerminationDetailsMenu::OnShowContent()
     if (succeedToGetData)
     {
         std::cout << "--- GENEL BILGILER ---" << std::endl;
-        WriteField("Basvuru ID", applicationData.id, labelWidth);
-        WriteField("Ogrenci ID", applicationData.studentId, labelWidth);
-        WriteField("Ogrenci Tam Ismi", std::string(applicationData.studentData.studentFirstName + " " + applicationData.studentData.studentLastName), labelWidth);
+        WriteField("Basvuru ID", applicationData.id);
+        WriteField("Ogrenci ID", applicationData.studentId);
+        WriteField("Ogrenci Tam Ismi", std::string(applicationData.studentData.studentFirstName + " " + applicationData.studentData.studentLastName));
         // TODO: Write other fields of student
 
         std::cout << std::setw(labelWidth) << std::left << "Basvuru Durumu" << ": ";
@@ -96,7 +96,7 @@ void InternshipTerminationDetailsMenu::OnShowContent()
             break;
         case InternshipApplicationStatus::REVIEWED:
             std::cout << "DEGERLENDIRILDI";
-            break;
+            break; 
         default:
             std::cout << "BILINMIYOR";
             break;
@@ -105,40 +105,40 @@ void InternshipTerminationDetailsMenu::OnShowContent()
         std::cout << "---------------------------------------------------------" << std::endl;
 
         std::cout << "--- FIRMA BILGILERI ---" << std::endl;
-        WriteField("Firma Adi", applicationData.firmName, labelWidth);
-        WriteField("Faaliyet Alani", applicationData.serviceField, labelWidth);
-        WriteField("Adres", applicationData.firmAddress, labelWidth);
-        WriteField("Web Sitesi", applicationData.website, labelWidth);
-        WriteField("E-posta", applicationData.email, labelWidth);
-        WriteField("Telefon", "0" + std::to_string(applicationData.phoneNumber), labelWidth);
+        WriteField("Firma Adi", applicationData.firmName);
+        WriteField("Faaliyet Alani", applicationData.serviceField);
+        WriteField("Adres", applicationData.firmAddress);
+        WriteField("Web Sitesi", applicationData.website);
+        WriteField("E-posta", applicationData.email);
+        WriteField("Telefon", "0" + std::to_string(applicationData.phoneNumber));
         std::cout << "---------------------------------------------------------" << std::endl;
 
         std::cout << "--- YETKILI KISI BILGILERI ---" << std::endl;
-        WriteField("Ad Soyad", applicationData.authorizedPersonFullname, labelWidth);
-        WriteField("Unvani", applicationData.authorizedPersonTitle, labelWidth);
-        WriteField("Gorevi", applicationData.authorizedPersonDuty, labelWidth);
-        WriteField("E-posta", applicationData.authorizedPersonEmail, labelWidth);
+        WriteField("Ad Soyad", applicationData.authorizedPersonFullname);
+        WriteField("Unvani", applicationData.authorizedPersonTitle);
+        WriteField("Gorevi", applicationData.authorizedPersonDuty);
+        WriteField("E-posta", applicationData.authorizedPersonEmail);
         std::cout << "---------------------------------------------------------" << std::endl;
 
         std::cout << "--- STAJ VE CALISMA DETAYLARI ---" << std::endl;
-        WriteField("Basvuru Tarihi", applicationData.applicationDate.GetDateFormatted(), labelWidth);
-        WriteField("Baslangic Tarihi", applicationData.internshipStart.GetDateFormatted(), labelWidth);
-        WriteField("Bitis Tarihi", applicationData.internshipEnd.GetDateFormatted(), labelWidth);
+        WriteField("Basvuru Tarihi", applicationData.applicationDate.GetDateFormatted());
+        WriteField("Baslangic Tarihi", applicationData.internshipStart.GetDateFormatted());
+        WriteField("Bitis Tarihi", applicationData.internshipEnd.GetDateFormatted());
         WriteField("Talep Edilen Gun", applicationData.requestedDays, labelWidth, " gun");
         WriteField("Hesaplanan Gun", applicationData.calculatedWorkDays, labelWidth, " gun");
-        WriteField("Ar-Ge Faaliyeti", (applicationData.rdActivityStatus ? "Var" : "Yok"), labelWidth);
-        WriteField("Cumartesi Calisma", (applicationData.saturdayWorkStatus ? "Var" : "Yok"), labelWidth);
+        WriteField("Ar-Ge Faaliyeti", (applicationData.rdActivityStatus ? "Var" : "Yok"));
+        WriteField("Cumartesi Calisma", (applicationData.saturdayWorkStatus ? "Var" : "Yok"));
 
         std::cout << "------ SONLANDIRMA BILGILERI ------" << std::endl;
-        WriteField("Staj Defteri Teslim", (terminationData.internshipLogbook ? "Evet" : "Hayir"), labelWidth);
-        WriteField("Muhendis Belgesi Teslim", (terminationData.engineerFile ? "Evet" : "Hayir"), labelWidth);
-        WriteField("Imzalar Tam", (terminationData.signatures ? "Evet" : "Hayir"), labelWidth);
-        WriteField("Sigorta Uygun", (terminationData.insurance ? "Evet" : "Hayir"), labelWidth);
+        WriteField("Staj Defteri Teslim", (terminationData.internshipLogbook ? "Evet" : "Hayir"));
+        WriteField("Muhendis Belgesi Teslim", (terminationData.engineerFile ? "Evet" : "Hayir"));
+        WriteField("Imzalar Tam", (terminationData.signatures ? "Evet" : "Hayir"));
+        WriteField("Sigorta Uygun", (terminationData.insurance ? "Evet" : "Hayir"));
         WriteField("Fiili Staj Gunu", terminationData.actualInternshipDays, labelWidth, " gun");
-        WriteField("Proje Adi", terminationData.projectName, labelWidth);
-        WriteField("Proje Aciklamasi", terminationData.projectDescription, labelWidth);
-        WriteField("Rapor Aciklamasi", terminationData.reportDescription, labelWidth);
-        WriteField("Is Yeri Puani", terminationData.firmPoints, labelWidth);
+        WriteField("Proje Adi", terminationData.projectName);
+        WriteField("Proje Aciklamasi", terminationData.projectDescription);
+        WriteField("Rapor Aciklamasi", terminationData.reportDescription);
+        WriteField("Is Yeri Puani", terminationData.firmPoints);
 
         if (applicationData.status == InternshipApplicationStatus::ENDING_RETURNED && !applicationData.rejectionReason.empty())
         {

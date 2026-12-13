@@ -57,8 +57,9 @@ protected:
     void EnableContentSection() { showsContent = true; }
 
 public:
+    // titleWidth: -1 means to use labelWidth
     template <typename T>
-    void WriteField(const std::string& title, const T& value, int titleWidth, const std::string& suffix = "", bool is_right = false);
+    void WriteField(const std::string& title, const T& value, int titleWidth = -1, const std::string& suffix = "", bool is_right = false);
 
 protected:
     /* Utils for menus */
@@ -149,6 +150,8 @@ inline Date Menu::GetInputFromUser<Date>(const std::string &label)
 template <typename T>
 inline void Menu::WriteField(const std::string& title, const T& value, int titleWidth, const std::string& suffix, bool is_right)
 {
+    if (titleWidth == -1) titleWidth = labelWidth;
+
     std::cout << std::setw(titleWidth) << (is_right ? std::right : std::left) << title << ": " << value;
 
     if (!suffix.empty())

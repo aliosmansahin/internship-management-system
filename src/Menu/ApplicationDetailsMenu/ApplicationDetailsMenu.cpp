@@ -72,9 +72,9 @@ void ApplicationDetailsMenu::OnShowContent()
     if (succeedToGetApplication)
     {
         std::cout << "--- GENEL BILGILER ---" << std::endl;
-        WriteField("Basvuru ID", data.id, labelWidth);
-        WriteField("Ogrenci ID", data.studentId, labelWidth);
-        WriteField("Ogrenci Tam Ismi", std::string(data.studentData.studentFirstName + " " + data.studentData.studentLastName), labelWidth);
+        WriteField("Basvuru ID", data.id);
+        WriteField("Ogrenci ID", data.studentId);
+        WriteField("Ogrenci Tam Ismi", std::string(data.studentData.studentFirstName + " " + data.studentData.studentLastName));
         // TODO: Write other fields of student
 
         std::cout << std::setw(labelWidth) << std::left << "Basvuru Durumu" << ": ";
@@ -106,29 +106,29 @@ void ApplicationDetailsMenu::OnShowContent()
         std::cout << "---------------------------------------------------------" << std::endl;
 
         std::cout << "--- FIRMA BILGILERI ---" << std::endl;
-        WriteField("Firma Adi", data.firmName, labelWidth);
-        WriteField("Faaliyet Alani", data.serviceField, labelWidth);
-        WriteField("Adres", data.firmAddress, labelWidth);
-        WriteField("Web Sitesi", data.website, labelWidth);
-        WriteField("E-posta", data.email, labelWidth);
-        WriteField("Telefon", "0" + std::to_string(data.phoneNumber), labelWidth);
+        WriteField("Firma Adi", data.firmName);
+        WriteField("Faaliyet Alani", data.serviceField);
+        WriteField("Adres", data.firmAddress);
+        WriteField("Web Sitesi", data.website);
+        WriteField("E-posta", data.email);
+        WriteField("Telefon", "0" + std::to_string(data.phoneNumber));
         std::cout << "---------------------------------------------------------" << std::endl;
 
         std::cout << "--- YETKILI KISI BILGILERI ---" << std::endl;
-        WriteField("Ad Soyad", data.authorizedPersonFullname, labelWidth);
-        WriteField("Unvani", data.authorizedPersonTitle, labelWidth);
-        WriteField("Gorevi", data.authorizedPersonDuty, labelWidth);
-        WriteField("E-posta", data.authorizedPersonEmail, labelWidth);
+        WriteField("Ad Soyad", data.authorizedPersonFullname);
+        WriteField("Unvani", data.authorizedPersonTitle);
+        WriteField("Gorevi", data.authorizedPersonDuty);
+        WriteField("E-posta", data.authorizedPersonEmail);
         std::cout << "---------------------------------------------------------" << std::endl;
 
         std::cout << "--- STAJ VE CALISMA DETAYLARI ---" << std::endl;
-        WriteField("Basvuru Tarihi", data.applicationDate.GetDateFormatted(), labelWidth);
-        WriteField("Baslangic Tarihi", data.internshipStart.GetDateFormatted(), labelWidth);
-        WriteField("Bitis Tarihi", data.internshipEnd.GetDateFormatted(), labelWidth);
+        WriteField("Basvuru Tarihi", data.applicationDate.GetDateFormatted());
+        WriteField("Baslangic Tarihi", data.internshipStart.GetDateFormatted());
+        WriteField("Bitis Tarihi", data.internshipEnd.GetDateFormatted());
         WriteField("Talep Edilen Gun", data.requestedDays, labelWidth, " gun");
         WriteField("Hesaplanan Gun", data.calculatedWorkDays, labelWidth, " gun");
-        WriteField("Ar-Ge Faaliyeti", (data.rdActivityStatus ? "Var" : "Yok"), labelWidth);
-        WriteField("Cumartesi Calisma", (data.saturdayWorkStatus ? "Var" : "Yok"), labelWidth);
+        WriteField("Ar-Ge Faaliyeti", (data.rdActivityStatus ? "Var" : "Yok"));
+        WriteField("Cumartesi Calisma", (data.saturdayWorkStatus ? "Var" : "Yok"));
 
         if (data.status == InternshipApplicationStatus::APPLICATION_RETURNED && !data.rejectionReason.empty())
         {

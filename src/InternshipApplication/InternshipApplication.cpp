@@ -42,49 +42,6 @@ InternshipApplication::InternshipApplication(
 {
 }
 
-// InternshipApplication::InternshipApplication(
-//     const InternshipApplicationStatus status,
-//     int studentId,
-//     const std::string &firmName,
-//     const std::string &firmAddress,
-//     const std::string &serviceField,
-//     unsigned long long phoneNumber,
-//     const std::string &email,
-//     const std::string &website,
-//     const std::string &authorizedPersonFullname,
-//     const std::string &authorizedPersonDuty,
-//     const std::string &authorizedPersonEmail,
-//     const std::string &authorizedPersonTitle,
-//     bool rdActivityStatus,
-//     bool saturdayWorkStatus,
-//     const Date &applicationDate,
-//     const Date &internshipStart,
-//     const Date &internshipEnd,
-//     int requestedDays,
-//     int calculatedWorkDays,
-//     const std::string &rejectionReason) : status(status),
-//                                           studentId(studentId),
-//                                           firmName(firmName),
-//                                           firmAddress(firmAddress),
-//                                           serviceField(serviceField),
-//                                           phoneNumber(phoneNumber),
-//                                           email(email),
-//                                           website(website),
-//                                           authorizedPersonFullname(authorizedPersonFullname),
-//                                           authorizedPersonDuty(authorizedPersonDuty),
-//                                           authorizedPersonEmail(authorizedPersonEmail),
-//                                           authorizedPersonTitle(authorizedPersonTitle),
-//                                           rdActivityStatus(rdActivityStatus),
-//                                           saturdayWorkStatus(saturdayWorkStatus),
-//                                           applicationDate(applicationDate),
-//                                           internshipStart(internshipStart),
-//                                           internshipEnd(internshipEnd),
-//                                           requestedDays(requestedDays),
-//                                           calculatedWorkDays(calculatedWorkDays),
-//                                           rejectionReason(rejectionReason)
-// {
-// }
-
 InternshipApplication::InternshipApplication(FileHandler &handler)
 {
     do

@@ -329,6 +329,13 @@ InternshipTerminationData InternshipManager::GetInternshipTerminationFromId(Inte
     throw InternshipManagerErrorCodes::NOTFOUND404;
 }
 
+void InternshipManager::SendTerminationToReview(InternshipId appId)
+{
+    DIAGNOSTIC_INIT_THROWS(InternshipManagerErrorCodes, errorCollector); // Any additions throw
+
+    /* TODO: Implement this */
+}
+
 TestResult InternshipManager::TestInternshipApplicationInputsForCreating(const std::string &firmName, const std::string &firmAddress, const std::string &serviceField, unsigned long long phoneNumber, const std::string &email, const std::string &website, const std::string &authorizedPersonFullname, const std::string &authorizedPersonDuty, const std::string &authorizedPersonEmail, const std::string &authorizedPersonTitle, bool rdActivityStatus, bool saturdayWorkStatus, const Date &internshipStart, const Date &internshipEnd, int requestedDays)
 {
     /* Local error list for this request, ScopeGuard prevents the dangling pointer */
@@ -438,6 +445,24 @@ TestResult InternshipManager::TestInternshipApplicationInputsForUpdating(Interns
         requestedDays};
 
     CheckForInternshipApplicationInputsForUpdating(applicationInputData, calculatedWorkdays);
+
+    std::vector<InternshipManagerErrorCodes> errors = DIAGNOSTIC_GET(errorCollector);
+    std::vector<InternshipManagerWarningCodes> warnings = DIAGNOSTIC_GET(warningCollector);
+
+    TestResult testResult{ errors, warnings };
+
+    return testResult;
+}
+
+TestResult InternshipManager::TestInternshipTermination(InternshipId applicationId)
+{
+    /* Local error list for this request, ScopeGuard prevents the dangling pointer */
+    DIAGNOSTIC_INIT(InternshipManagerErrorCodes, errorCollector);
+
+    /* Local warning list */
+    DIAGNOSTIC_INIT(InternshipManagerWarningCodes, warningCollector);
+
+    /* TODO: Implement this */
 
     std::vector<InternshipManagerErrorCodes> errors = DIAGNOSTIC_GET(errorCollector);
     std::vector<InternshipManagerWarningCodes> warnings = DIAGNOSTIC_GET(warningCollector);

@@ -40,8 +40,13 @@ void InternshipTerminationDetailsMenu::OnInit()
     {
         if (applicationData.status == InternshipApplicationStatus::ENDING_RETURNED)
         {
-            mainGroup->AddInteraction("Tekrar Gonder", [&]()
-                { /*EditApplicationFields();*/ });
+            mainGroup->AddInteraction("Tekrar Incelemeye Gonder", [&]()
+                { SendTerminationToReview(); });
+        }
+        else if (applicationData.status == InternshipApplicationStatus::APPLICATION_APPROVED)
+        {
+            mainGroup->AddInteraction("Incelemeye Gonder", [&]()
+                { SendTerminationToReview(); });
         }
 
         if (applicationData.status == InternshipApplicationStatus::ENDING_PENDING &&
@@ -148,5 +153,91 @@ void InternshipTerminationDetailsMenu::OnShowContent()
     else
     {
         std::cout << "Hata: Istenilen basvuru mevcut degil!" << std::endl;
+    }
+}
+
+void InternshipTerminationDetailsMenu::SendTerminationToReview(bool ignoreWarnings)
+{
+    TestResult testResult = InternshipManager::GetInstance()
+        .TestInternshipTermination(terminationData.internshipId);
+
+    if (!testResult.errors.empty())
+    {
+        std::cout << std::endl;
+        std::cout << "Sonlandirmanin incelemeye gonderilmesi asagidaki nedenlerle basarisiz oldu:" << std::endl;
+
+        for (const auto& error : testResult.errors)
+        {
+            std::cout << " - " << InternshipManager::ErrorCodeToString(error) << std::endl;
+        }
+
+        goto termination_sending_failure;
+    }
+    else if (!testResult.warnings.empty() && !ignoreWarnings)
+    {
+        std::cout << std::endl;
+        std::cout << "Sonlandirmanin incelemeye gonderilmesi bazi uyarilarla karsilasti:" << std::endl;
+
+        for (const auto& warning : testResult.warnings)
+        {
+            std::cout << " - " << InternshipManager::WarningCodeToString(warning) << std::endl;
+        }
+
+        std::cout << std::endl;
+        std::cout << "Halen daha sonlandirmayi gonderebilirsiniz, fakat uyarilari dikkate alin." << std::endl;
+
+        goto termination_sending_warns;
+    }
+    else
+    {
+        try
+        {
+            InternshipManager::GetInstance().SendTerminationToReview(terminationData.internshipId);
+        }
+        catch (InternshipManagerErrorCodes error)
+        {
+            std::cout << std::endl;
+            std::cout << "Staj sonlandirma incelemeye gonderilemedi!" << std::endl;
+            std::cout << "HATA: " << InternshipManager::ErrorCodeToString(error) << std::endl;
+
+            goto termination_sending_failure;
+        }
+
+        goto termination_sending_success;
+    }
+
+termination_sending_warns: // GOTO label for warnings
+    {
+        auto warningGroup = interactionManager->MakeInteractionGroup("warning");
+        warningGroup->AddInteraction("Yeniden Dene", [&]()
+            { SendTerminationToReview(); });
+        warningGroup->AddInteraction("Sonlandirma Talebini Yinede Gonder", [&]()
+            { SendTerminationToReview(true); }); // Retry with warning ignorances
+
+        interactionManager->UseNextGroup("warning");
+
+        return;
+    }
+
+termination_sending_failure: // GOTO label for failure
+    {
+        auto errorGroup = interactionManager->MakeInteractionGroup("error");
+        errorGroup->AddInteraction("Yeniden Dene", [&]()
+            { SendTerminationToReview(); });
+
+        interactionManager->UseNextGroup("error");
+
+        return;
+    }
+
+termination_sending_success: // GOTO label for success
+    {
+        std::cout << std::endl;
+
+        std::cout << "Sonlandirma talebi incelemeye gonderildi" << std::endl;
+
+        auto doneGroup = interactionManager->MakeInteractionGroup("done");
+
+        interactionManager->UseNextGroup("done");
     }
 }

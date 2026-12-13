@@ -84,6 +84,8 @@ public:
 
     InternshipTerminationData GetInternshipTerminationFromId(InternshipId appId) const;
 
+    void SendTerminationToReview(InternshipId appId);
+
 public:
     TestResult TestInternshipApplicationInputsForCreating(const std::string &firmName,
                                                           const std::string &firmAddress,
@@ -117,6 +119,8 @@ public:
                                                           const Date &internshipStart,
                                                           const Date &internshipEnd,
                                                           int requestedDays);
+
+    TestResult TestInternshipTermination(InternshipId applicationId);
 
 public:
     /* InternshipManagerErrorCodes -> string_view */

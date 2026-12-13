@@ -20,6 +20,9 @@ public:
 	void OnShowContent() override;
 
 private:
+	void SendTerminationToReview(bool ignoreWarnings = false);
+
+private:
 	InternshipApplicationData applicationData;
 	InternshipTerminationData terminationData;
 

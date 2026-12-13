@@ -1,5 +1,6 @@
 #pragma once
 
+#include <iomanip>
 #include <iostream>
 #include <cassert>
 #include <limits>
@@ -35,6 +36,7 @@ class Menu
 public:
     virtual ~Menu();
     Menu();
+    Menu(int labelWidth); // Label width constructor overload
 
     Menu(const Menu &) = delete;
     Menu &operator=(const Menu &) = delete;
@@ -53,6 +55,10 @@ protected:
     virtual void OnShowContent() {};
 
     void EnableContentSection() { showsContent = true; }
+
+public:
+    template <typename T>
+    void WriteField(const std::string& title, const T& value, int titleWidth, const std::string& suffix = "", bool is_right = false);
 
 protected:
     /* Utils for menus */
@@ -91,6 +97,9 @@ protected:
 
 private:
     bool showsContent;
+
+protected:
+    const int labelWidth;
 };
 
 template <>
@@ -135,4 +144,15 @@ inline Date Menu::GetInputFromUser<Date>(const std::string &label)
     }
 
     return std::move(date);
+}
+
+template <typename T>
+inline void Menu::WriteField(const std::string& title, const T& value, int titleWidth, const std::string& suffix, bool is_right)
+{
+    std::cout << std::setw(titleWidth) << (is_right ? std::right : std::left) << title << ": " << value;
+
+    if (!suffix.empty())
+        std::cout << " " << suffix;
+
+    std::cout << std::endl;
 }

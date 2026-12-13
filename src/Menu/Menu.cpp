@@ -10,6 +10,14 @@ Menu::~Menu()
 }
 
 Menu::Menu()
+    : labelWidth(0)
+{
+    interactionManager = new InteractionManager();
+    this->showsContent = false;
+}
+
+Menu::Menu(int labelWidth)
+    : labelWidth(labelWidth)
 {
     interactionManager = new InteractionManager();
     this->showsContent = false;

@@ -16,7 +16,9 @@ void StudentPanel::OnInit()
     mainGroup->AddInteraction("Iade Edilen Basvurulari Duzenle", [&]()
                               { MenuManager::GetInstance().NavigateMenu<EditReturnedApplicationsMenu>(); });
 
-    mainGroup->AddInteraction("Staj Sonlandirma Islemi", []() {});
+    mainGroup->AddInteraction("Staj Sonlandirma Islemi", [&]()
+                              { MenuManager::GetInstance().NavigateMenu<InternshipTerminationMenu>(); });
+
     mainGroup->AddInteraction("Staj Sonucumu Goruntule", []() {});
     mainGroup->AddInteraction("Hesaptan Cik", [&]()
                               { Logout(); });

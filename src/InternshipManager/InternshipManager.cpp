@@ -299,6 +299,20 @@ void InternshipManager::ReturnInternshipApplication(InternshipId appId, const st
     }
 }
 
+std::vector<InternshipTerminationListData> InternshipManager::GetAllApprovedApplications() const
+{
+    /* TODO: Implement this */
+
+    return std::vector<InternshipTerminationListData>();
+}
+
+InternshipTerminationData InternshipManager::GetInternshipTerminationFromId(InternshipId appId) const
+{
+    /* TODO: Implement this */
+
+    return InternshipTerminationData();
+}
+
 TestResult InternshipManager::TestInternshipApplicationInputsForCreating(const std::string &firmName, const std::string &firmAddress, const std::string &serviceField, unsigned long long phoneNumber, const std::string &email, const std::string &website, const std::string &authorizedPersonFullname, const std::string &authorizedPersonDuty, const std::string &authorizedPersonEmail, const std::string &authorizedPersonTitle, bool rdActivityStatus, bool saturdayWorkStatus, const Date &internshipStart, const Date &internshipEnd, int requestedDays)
 {
     /* Local error list for this request, ScopeGuard prevents the dangling pointer */

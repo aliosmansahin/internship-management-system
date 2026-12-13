@@ -13,6 +13,8 @@
 #include "InternshipApplicationData.h"
 #include "InternshipApplicationInputData.h"
 
+#include "InternshipTerminationListData.h"
+
 #include "DiagnosticCollector.h"
 
 #include "TestResult.h"
@@ -77,6 +79,10 @@ public:
     void ApproveInternshipApplication(InternshipId appId) const;
 
     void ReturnInternshipApplication(InternshipId appId, const std::string &rejectionReason);
+
+    std::vector<InternshipTerminationListData> GetAllApprovedApplications() const;
+
+    InternshipTerminationData GetInternshipTerminationFromId(InternshipId appId) const;
 
 public:
     TestResult TestInternshipApplicationInputsForCreating(const std::string &firmName,

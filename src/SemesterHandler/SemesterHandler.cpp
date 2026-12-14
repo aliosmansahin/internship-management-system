@@ -55,15 +55,11 @@ bool SemesterHandler::LoadSemesters()
 	if (!handler.IsOpen())
 		return false;
 
-	while (!handler.IsEndOfFile())
+	while (!handler.IsEndOfFile() && !handler.IsNextReadLineEmpty())
 	{
 		/* startDate;endDate */
 		Date startDate = handler.ReadNext<Date>();
 		Date endDate = handler.ReadNext<Date>();
-
-		// It is safe to check empty end lines
-		if (handler.IsEndOfFile())
-			break;
 
 		semesters.push_back({ startDate, endDate });
 	}

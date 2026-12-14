@@ -9,17 +9,11 @@ const User *SessionManager::LoginAsStudent(int studentNumber)
     if (!handler.IsOpen())
         return nullptr;
 
-    while (!handler.IsEndOfFile())
+    while (!handler.IsEndOfFile() && !handler.IsNextReadLineEmpty())
     {
         int number = handler.ReadNext<int>();
 
-        /*
-            In this system, student numbers are greater or equal to 100000
-
-            We use this information to prevent garbage numbers comes from the file
-            Not too much, but it works...
-        */
-        if (studentNumber >= 100000 && studentNumber == number)
+        if (studentNumber == number)
         {
             // This is the student we want to login
 
@@ -52,7 +46,7 @@ const User *SessionManager::LoginAsCommissionMember(const std::string &userName,
     if (!handler.IsOpen())
         return nullptr;
 
-    while (!handler.IsEndOfFile())
+    while (!handler.IsEndOfFile() && !handler.IsNextReadLineEmpty())
     {
         std::string commissionName = handler.ReadNext<std::string>();
 

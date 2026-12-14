@@ -3,6 +3,7 @@
 #include <fstream>
 #include <sstream>
 #include <queue>
+#include <cstdio>
 
 /*
     RULES
@@ -51,6 +52,7 @@ public:
     void MoveToNextLine();
 
     bool IsLastReadLineEmpty() const { return line.empty() || line == "\n"; }
+    bool IsNextReadLineEmpty() { int next = file.peek(); return (next == '\n' || next == '\r' || next == EOF); }
 
 private:
     // Helper functions

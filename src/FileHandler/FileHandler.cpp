@@ -161,6 +161,7 @@ Date FileHandler::GetFrontFromQueue<Date>()
 }
 
 template int FileHandler::ReadNext<int>();
+template unsigned int FileHandler::ReadNext<unsigned int>();
 template double FileHandler::ReadNext<double>();
 template std::string FileHandler::ReadNext<std::string>();
 template bool FileHandler::ReadNext<bool>();

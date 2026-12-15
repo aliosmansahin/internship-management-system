@@ -2,7 +2,11 @@
 
 enum class InternshipManagerErrorCodes
 {
-    UNAUTHORIZED,                  // Boyle bir oturum bulunamadi.
+    /* General */
+    UNAUTHORIZED, // Boyle bir oturum bulunamadi.
+    NOTFOUND404,  // Istek bulunamamistir.
+
+    /* Internship Application */
     CALCULATED_DAYS_UNEVEN,        // Hesaplanan gun ile talep edilen gun sayisi uyusmuyor.
     DEGREE_NOT_FINISHED,           // Ogrneci 4 yillik egitimini tamamlamamis.
     MINIMUM_10_DAYS_UNMET,         // En az 10 gunluk sure doldurulmamis.
@@ -10,7 +14,12 @@ enum class InternshipManagerErrorCodes
     RND_COMPANY_60_DAYS_EXCEEDED,  // AR-GE kurumlarinda maximum 60 gunluk sure gecilmis.
     MIN_20_DAYS_NOTICE_UNMET,      // Basvuru baslangıctan en az 20 gun önce yapılmamis.
     INVALID_DATE_RANGE,            // Girilen tarih araligi gecersiz
-    NOTFOUND404,                   // Istek bulunamamistir.
+
+    /* Internship Termination */
+    INTERNSHIP_BOOK_NOT_SUBMITTED, // Staj defteri teslim edilmemis.
+    ENGINEER_DOC_NOT_SUBMITTED,    // Muhendis belgesi teslim edilmemis.
+    SIGNATURES_INCOMPLETE,         // Gerekli imzalar tamamlanmamis.
+    INSURANCE_NOT_ELIGIBLE,        // Sigorta durumu staj icin uygun degil.
 };
 
 enum class InternshipManagerWarningCodes

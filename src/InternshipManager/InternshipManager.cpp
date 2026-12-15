@@ -449,7 +449,7 @@ TestResult InternshipManager::TestInternshipApplicationInputsForUpdating(Interns
     std::vector<InternshipManagerErrorCodes> errors = DIAGNOSTIC_GET(errorCollector);
     std::vector<InternshipManagerWarningCodes> warnings = DIAGNOSTIC_GET(warningCollector);
 
-    TestResult testResult{ errors, warnings };
+    TestResult testResult{errors, warnings};
 
     return testResult;
 }
@@ -462,12 +462,30 @@ TestResult InternshipManager::TestInternshipTermination(InternshipId application
     /* Local warning list */
     DIAGNOSTIC_INIT(InternshipManagerWarningCodes, warningCollector);
 
-    /* TODO: Implement this */
+    StudentId studentId = GetStudentIdFromSession();
+
+    auto termIter = internshipTerminations.find(studentId);
+    if (termIter == internshipTerminations.end() ||
+        !termIter->second || !termIter->second.get() ||
+        termIter->second->studentId != studentId)
+        DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::NOTFOUND404);
+
+    if (!termIter->second->internshipLogbook)
+        DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::INTERNSHIP_BOOK_NOT_SUBMITTED);
+
+    if (!termIter->second->engineerFile)
+        DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::ENGINEER_DOC_NOT_SUBMITTED);
+
+    if (!termIter->second->signatures)
+        DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::SIGNATURES_INCOMPLETE);
+
+    if (!termIter->second->insurance)
+        DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::INSURANCE_NOT_ELIGIBLE);
 
     std::vector<InternshipManagerErrorCodes> errors = DIAGNOSTIC_GET(errorCollector);
     std::vector<InternshipManagerWarningCodes> warnings = DIAGNOSTIC_GET(warningCollector);
 
-    TestResult testResult{ errors, warnings };
+    TestResult testResult{errors, warnings};
 
     return testResult;
 }
@@ -526,7 +544,8 @@ void InternshipManager::LoadAllInternshipApplications()
 
 void InternshipManager::LoadAllInternshipTerminations()
 {
-    for (const auto& application : internshipApplications) {
+    for (const auto &application : internshipApplications)
+    {
 
         /* Get the file name for termination */
         InternshipId appId = application.first;
@@ -539,7 +558,8 @@ void InternshipManager::LoadAllInternshipTerminations()
 
         std::unique_ptr<InternshipTermination> internshipTermination(new InternshipTermination(handler));
 
-        internshipTerminations.insert({ internshipTermination->GetInternshipId(), std::move(internshipTermination) });;
+        internshipTerminations.insert({internshipTermination->GetInternshipId(), std::move(internshipTermination)});
+        ;
     }
 }
 

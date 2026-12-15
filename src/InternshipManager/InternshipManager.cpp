@@ -465,7 +465,7 @@ TestResult InternshipManager::TestInternshipTermination(InternshipId application
 
     StudentId studentId = GetStudentIdFromSession();
 
-    auto termIter = internshipTerminations.find(studentId);
+    auto termIter = internshipTerminations.find(applicationId);
     if (termIter == internshipTerminations.end() ||
         !termIter->second || !termIter->second.get() ||
         termIter->second->studentId != studentId)

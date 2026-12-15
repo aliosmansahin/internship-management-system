@@ -666,14 +666,9 @@ void InternshipManager::CheckForInternshipApplicationInputsForGeneralFields(cons
     /*
         TODO: (Yapılacak kontroller) (buraya daha eklerim belki)
 
-        - 4 yıl değil 4 yarı yıl olacak (8 i 4 ile değiş) - Tamam
-        - Diğer kontroller doğru
-
         * Eklenecekler:
         - İş yeri kontrol edilecek ve maks 40 gün izin verilecek (arge de 60 güne çıkacak)
         - Öğrencinin 60 gün zorunlu stajı (bunun maks değer olup olmadığını bilmiyorum)
-        - Başvurunun staj başlangıcından 20 gün önce açılması gerekiyor (iade sonucundaki düzenlemelerde kontrol edilmeyecek) - Tamam
-        - Tarihler kendi sistemleri sayesinde uygunluğu kontrol ediliyor (bitişin başlangıçtan sonra olması kontrolü burada yapılacak) - Tamam
         - Pazar günleri iş günü olarak sayılmıyor
         - Cumartesi çalışma kontrol ediliyor
         - Resmi tatiller kontrol ediliyor
@@ -701,7 +696,7 @@ void InternshipManager::CheckForInternshipApplicationInputsForGeneralFields(cons
             bunu yaparsak throwing mekanizmasından vazgeçmemiz gerekiyor. Parametre temelli listeye geçebiliriz belki
             aslında throwing mekanizmasını arkaplanda kendisi listeye ekleyen bir sistem yapsak güzel olabilir.
             sanırım yapılabilir.......
-            Buraya nedeni olmayan error 418 yazcam.
+            Buraya nedeni olmayan error 418 yazcam. (𐂃 bu adamın kafa baya iyi 𐂃)
             Test fonksiyonunu ise kullanıcı tarafında öncelikle çağırıp bir sorun varmı diye döneceğiz.
 
         - Bazı kontrollerin sanırım derecelendirme de de uygulanması gerekecek, ama şuan için düşünmeye gerek yok
@@ -718,7 +713,7 @@ void InternshipManager::CheckForInternshipApplicationInputsForGeneralFields(cons
             Bir başvuru sadece 40 ya da 60 gün max olabilecek (Bu bir başvuru için). - Tamam
             Kurumun toplamıda hesaplanacak.
         - Staj yeri kontrolünü sanıyorumki yetkili mühendisin unvanını kontrol ederek yapacağız.
-            (Öğrencinin majör bilgisi ne işe yarayacak bilmiyorum çözemedim xd.)
+            (Öğrencinin majör bilgisi ne işe yarayacak bilmiyorum çözemedim xd.) (biladerim mühendislik okuyan adam yemek şirketinde çalışsa stajının kabul olmayacağını bilmiyor fahh)
         - Stajın talep edilme tarihlerinin dönem içine denk gelmemesi.
             Bu konuda dönem başlangıcı ile bitişini nasıl tutacağız onu düşünmeliyiz,
             ama ek olarak istisna yapılabilmelidir diyor.
@@ -732,6 +727,8 @@ void InternshipManager::CheckForInternshipApplicationInputsForGeneralFields(cons
         - Kullanıcı stajı oluştururken eğer başvuru ile birlikte 60 günü geçiyorsa bir uyarı çıkartılacak. -> SONRA
         - Aynı iş yerinde çalışma sınırları tüm stajlar gözetilerek hesaplanacak. -> SONRA
             Bunun için değerlendirilen stajlara ihtiyacımız var.
+
+         𐀀𐀂𐀦 𐀁𐀼 𐀃𐀺 𐂅𐂅𐂅𐂅
     */
 }
 

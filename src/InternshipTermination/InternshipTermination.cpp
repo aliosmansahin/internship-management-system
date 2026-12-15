@@ -8,9 +8,9 @@ InternshipTermination::InternshipTermination(
 	bool signatures,
 	bool insurance,
 	unsigned int actualInternshipDays,
-	const std::string& projectName,
-	const std::string& projectDescription,
-	const std::string& reportDescription,
+	const std::string &projectName,
+	const std::string &projectDescription,
+	const std::string &reportDescription,
 	int firmPoints) : internshipId(id),
 					  studentId(studentId),
 					  internshipLogbook(internshipLogbook),
@@ -22,9 +22,40 @@ InternshipTermination::InternshipTermination(
 					  projectDescription(projectDescription),
 					  reportDescription(reportDescription),
 					  firmPoints(firmPoints)
-{}
-
-InternshipTermination::InternshipTermination(FileHandler & handler)
 {
-	/* TODO: Impl from file */
+}
+
+InternshipTermination::InternshipTermination(FileHandler &handler)
+{
+	do
+	{
+		std::string key = handler.ReadNext<std::string>();
+
+		if (handler.IsLastReadLineEmpty())
+			break;
+
+		if (key == "basvuruNo")
+			internshipId = handler.ReadNext<InternshipId>();
+		else if (key == "ogrenciNo")
+			studentId = handler.ReadNext<StudentId>();
+		else if (key == "stajDefteriTeslim")
+			internshipLogbook = handler.ReadNext<bool>();
+		else if (key == "muhendisBelgesiTeslim")
+			engineerFile = handler.ReadNext<bool>();
+		else if (key == "imzalarTam")
+			signatures = handler.ReadNext<bool>();
+		else if (key == "sigortaUygun")
+			insurance = handler.ReadNext<bool>();
+		else if (key == "fiiliStajGunu")
+			actualInternshipDays = handler.ReadNext<unsigned int>();
+		else if (key == "projeAdi")
+			projectName = handler.ReadNext<std::string>();
+		else if (key == "projeAciklamasi")
+			projectDescription = handler.ReadNext<std::string>();
+		else if (key == "raporAciklamasi")
+			reportDescription = handler.ReadNext<std::string>();
+		else if (key == "isYeriPuani")
+			firmPoints = handler.ReadNext<int>();
+
+	} while (!handler.IsLastReadLineEmpty());
 }

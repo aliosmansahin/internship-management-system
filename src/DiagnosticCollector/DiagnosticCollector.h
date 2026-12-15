@@ -28,10 +28,17 @@ public:
     const std::vector<DiagnosticType> &GetDiagnostics() const { return items; }
 
 public:
-    static void SafeAdd(DiagnosticCollector *ptr, DiagnosticType diag) noexcept
+    static void SafeAdd(DiagnosticCollector *ptr, DiagnosticType diag)
     {
+        /*
+            If there is a collector, use it
+            otherwise, throw diag directly
+        */
+
         if (ptr)
             ptr->Add(diag);
+        else
+            throw diag;
     }
 
 private:

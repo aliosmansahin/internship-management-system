@@ -44,7 +44,7 @@ InternshipApplicationData InternshipManager::CreateInternshipApplication(
     }
     catch (std::exception e)
     {
-        throw InternshipManagerErrorCodes::INVALID_DATE_RANGE;
+        DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::INVALID_DATE_RANGE);
     }
 
     InternshipApplicationInputData applicationInputData{
@@ -111,16 +111,16 @@ InternshipApplicationData InternshipManager::UpdateInternshipApplication(
     auto iter = internshipApplications.find(applicationIdToUpdate);
     // Check if the logged in user created this application
     if (iter == internshipApplications.end())
-        throw InternshipManagerErrorCodes::NOTFOUND404;
+        DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::NOTFOUND404);
 
     if (!iter->second || !iter->second.get())
-        throw InternshipManagerErrorCodes::NOTFOUND404;
+        DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::NOTFOUND404);
 
     if (iter->second->studentId != studentID)
-        throw InternshipManagerErrorCodes::NOTFOUND404;
+        DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::NOTFOUND404);
 
     if (iter->second->status != InternshipApplicationStatus::APPLICATION_RETURNED)
-        throw InternshipManagerErrorCodes::NOTFOUND404;
+        DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::NOTFOUND404);
 
     int calculatedWorkdays = -1;
 
@@ -130,7 +130,7 @@ InternshipApplicationData InternshipManager::UpdateInternshipApplication(
     }
     catch (std::exception e)
     {
-        throw InternshipManagerErrorCodes::INVALID_DATE_RANGE;
+        DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::INVALID_DATE_RANGE);
     }
 
     InternshipApplicationInputData applicationInputData{
@@ -242,7 +242,7 @@ InternshipApplicationData InternshipManager::GetInternshipApplicationFromId(Inte
     if (iter != internshipApplications.end())
     {
         if (!SessionManager::GetInstance().HasLoggedInAsCommissionMember() && iter->second->studentId != studentId)
-            throw InternshipManagerErrorCodes::NOTFOUND404;
+            DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::NOTFOUND404);
 
         /* Here we are loading the student full name from the student id of the internship */
         return LoadInternshipApplicationData(iter->second.get());
@@ -255,7 +255,7 @@ std::vector<InternshipApplicationListData> InternshipManager::GetAllPendingAppli
 {
     if (!SessionManager::GetInstance().HasLoggedInAsCommissionMember() ||
         !SessionManager::GetInstance().GetLoggedInCommissionMember())
-        throw InternshipManagerErrorCodes::UNAUTHORIZED;
+        DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::UNAUTHORIZED);
 
     std::vector<InternshipApplicationListData> data;
 
@@ -285,14 +285,15 @@ void InternshipManager::ReturnInternshipApplication(InternshipId appId, const st
 {
     if (!SessionManager::GetInstance().HasLoggedInAsCommissionMember() ||
         !SessionManager::GetInstance().GetLoggedInCommissionMember())
-        throw InternshipManagerErrorCodes::UNAUTHORIZED;
+        DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::UNAUTHORIZED);
 
     auto iter = internshipApplications.find(appId);
 
     if (iter != internshipApplications.end())
     {
         if (iter->second->status != InternshipApplicationStatus::APPLICATION_PENDING)
-            throw InternshipManagerErrorCodes::NOTFOUND404;
+            DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::NOTFOUND404);
+
         iter->second->status = InternshipApplicationStatus::APPLICATION_RETURNED;
 
         iter->second->rejectionReason = rejectionReason;
@@ -320,7 +321,7 @@ InternshipTerminationData InternshipManager::GetInternshipTerminationFromId(Inte
     if (iter != internshipTerminations.end())
     {
         if (!SessionManager::GetInstance().HasLoggedInAsCommissionMember() && iter->second->studentId != studentId)
-            throw InternshipManagerErrorCodes::NOTFOUND404;
+            DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::NOTFOUND404);
 
         /* Return data copy DTO of the termination */
         return iter->second.get()->GetData();
@@ -494,14 +495,14 @@ void InternshipManager::ApproveInternshipApplication(InternshipId appId) const
 {
     if (!SessionManager::GetInstance().HasLoggedInAsCommissionMember() ||
         !SessionManager::GetInstance().GetLoggedInCommissionMember())
-        throw InternshipManagerErrorCodes::UNAUTHORIZED;
+        DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::UNAUTHORIZED);
 
     auto iter = internshipApplications.find(appId);
 
     if (iter != internshipApplications.end())
     {
         if (iter->second->status != InternshipApplicationStatus::APPLICATION_PENDING)
-            throw InternshipManagerErrorCodes::NOTFOUND404;
+            DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::NOTFOUND404);
         iter->second->status = InternshipApplicationStatus::APPLICATION_APPROVED;
 
         iter->second->rejectionReason = "";
@@ -576,12 +577,12 @@ InternshipId InternshipManager::GenerateUniqueApplicationId() const
 StudentId InternshipManager::GetStudentIdFromSession() const
 {
     if (!SessionManager::GetInstance().HasLoggedInAsStudent())
-        throw InternshipManagerErrorCodes::UNAUTHORIZED;
+        DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::UNAUTHORIZED);
 
     const Student *student = SessionManager::GetInstance().GetLoggedInStudent();
 
     if (!student)
-        throw InternshipManagerErrorCodes::UNAUTHORIZED;
+        DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::UNAUTHORIZED);
 
     StudentId studentId = student->GetStudentId();
     return studentId;

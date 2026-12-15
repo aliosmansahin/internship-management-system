@@ -346,7 +346,40 @@ void InternshipManager::SendTerminationToReview(InternshipId appId)
 {
     DIAGNOSTIC_INIT_THROWS(InternshipManagerErrorCodes, errorCollector); // Any additions throw
 
-    /* TODO: Implement this */
+    StudentId studentId = GetStudentIdFromSession();
+
+    auto appIter = internshipApplications.find(appId);
+    auto termIter = internshipTerminations.find(appId);
+
+    if (termIter == internshipTerminations.end() ||
+        !termIter->second || !termIter->second.get() ||
+        termIter->second->studentId != studentId)
+        DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::NOTFOUND404);
+
+    if (appIter == internshipApplications.end() ||
+        !appIter->second || !appIter->second.get() ||
+        appIter->second->studentId != studentId)
+        DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::NOTFOUND404);
+
+    if (!termIter->second->internshipLogbook)
+        DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::INTERNSHIP_BOOK_NOT_SUBMITTED);
+
+    if (!termIter->second->engineerFile)
+        DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::ENGINEER_DOC_NOT_SUBMITTED);
+
+    if (!termIter->second->signatures)
+        DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::SIGNATURES_INCOMPLETE);
+
+    if (!termIter->second->insurance)
+        DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::INSURANCE_NOT_ELIGIBLE);
+
+    /* Student should only be sending APPLICATION_APPROVED or ENDING_RETURNED status of applications */
+    if (!(appIter->second->status == InternshipApplicationStatus::APPLICATION_APPROVED ||
+          appIter->second->status == InternshipApplicationStatus::ENDING_RETURNED))
+        DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::NOTFOUND404);
+
+    appIter->second->status = InternshipApplicationStatus::ENDING_PENDING;
+    appIter->second->rejectionReason = "";
 }
 
 TestResult InternshipManager::TestInternshipApplicationInputsForCreating(const std::string &firmName, const std::string &firmAddress, const std::string &serviceField, unsigned long long phoneNumber, const std::string &email, const std::string &website, const std::string &authorizedPersonFullname, const std::string &authorizedPersonDuty, const std::string &authorizedPersonEmail, const std::string &authorizedPersonTitle, bool rdActivityStatus, bool saturdayWorkStatus, const Date &internshipStart, const Date &internshipEnd, int requestedDays)

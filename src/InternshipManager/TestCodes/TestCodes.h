@@ -24,7 +24,11 @@ enum class InternshipManagerErrorCodes
 
 enum class InternshipManagerWarningCodes
 {
+    /* Internship Application */
     TERM_TIME_INTERNSHIP_DETECTED, // Ogrenci staji tatil disinda veya istisnasiz olabilecek bir surecte olusturdu.
     MAXIMUM_60_DAYS_EXCEEDED,      // En cok 60 gun olan zorunlu staj suresi gecilmis.
     MISSING_QUALIFIED_ENGINEER,    // Kurumda uygun muhendislik personeli bulunmuyor.
+
+    /* Internship Termination */
+    NOT_EQUAL_INTERNSHIP_DAYS, // Yapılan staj günü başvuruda belirtilen günle aynı değil
 };

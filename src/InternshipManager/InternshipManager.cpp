@@ -471,6 +471,12 @@ TestResult InternshipManager::TestInternshipTermination(InternshipId application
         termIter->second->studentId != studentId)
         DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::NOTFOUND404);
 
+    auto appIter = internshipApplications.find(applicationId);
+    if (appIter == internshipApplications.end() ||
+        !appIter->second || !appIter->second.get() ||
+        appIter->second->studentId != studentId)
+        DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::NOTFOUND404);
+
     if (!termIter->second->internshipLogbook)
         DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::INTERNSHIP_BOOK_NOT_SUBMITTED);
 
@@ -482,6 +488,13 @@ TestResult InternshipManager::TestInternshipTermination(InternshipId application
 
     if (!termIter->second->insurance)
         DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::INSURANCE_NOT_ELIGIBLE);
+
+    /*
+        Calculated days must equal to requested days while applying,
+        so we do not calculate it one more time, just use requested days
+    */
+    if (!termIter->second->actualInternshipDays != appIter->second->requestedDays)
+        DIAGNOSTIC_ADD(warningCollector, InternshipManagerWarningCodes::NOT_EQUAL_INTERNSHIP_DAYS);
 
     std::vector<InternshipManagerErrorCodes> errors = DIAGNOSTIC_GET(errorCollector);
     std::vector<InternshipManagerWarningCodes> warnings = DIAGNOSTIC_GET(warningCollector);

@@ -493,7 +493,7 @@ TestResult InternshipManager::TestInternshipTermination(InternshipId application
         Calculated days must equal to requested days while applying,
         so we do not calculate it one more time, just use requested days
     */
-    if (!termIter->second->actualInternshipDays != appIter->second->requestedDays)
+    if (termIter->second->actualInternshipDays != appIter->second->requestedDays)
         DIAGNOSTIC_ADD(warningCollector, InternshipManagerWarningCodes::NOT_EQUAL_INTERNSHIP_DAYS);
 
     std::vector<InternshipManagerErrorCodes> errors = DIAGNOSTIC_GET(errorCollector);

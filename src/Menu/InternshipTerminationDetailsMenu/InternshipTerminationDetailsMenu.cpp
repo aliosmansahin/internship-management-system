@@ -41,22 +41,22 @@ void InternshipTerminationDetailsMenu::OnInit()
         if (applicationData.status == InternshipApplicationStatus::ENDING_RETURNED)
         {
             mainGroup->AddInteraction("Tekrar Incelemeye Gonder", [&]()
-                { SendTerminationToReview(); });
+                                      { SendTerminationToReview(); });
         }
         else if (applicationData.status == InternshipApplicationStatus::APPLICATION_APPROVED)
         {
             mainGroup->AddInteraction("Incelemeye Gonder", [&]()
-                { SendTerminationToReview(); });
+                                      { SendTerminationToReview(); });
         }
 
         if (applicationData.status == InternshipApplicationStatus::ENDING_PENDING &&
             SessionManager::GetInstance().HasLoggedInAsCommissionMember())
         {
-           /* mainGroup->AddInteraction("Onayla", [&]()
-                { ApproveInternshipTermination(); });
+            /* mainGroup->AddInteraction("Onayla", [&]()
+                 { ApproveInternshipTermination(); });
 
-            mainGroup->AddInteraction("Iade Et", [&]()
-                { ReturnInternshipTermination(); });*/
+             mainGroup->AddInteraction("Iade Et", [&]()
+                 { ReturnInternshipTermination(); });*/
         }
     }
     else
@@ -101,7 +101,7 @@ void InternshipTerminationDetailsMenu::OnShowContent()
             break;
         case InternshipApplicationStatus::REVIEWED:
             std::cout << "DEGERLENDIRILDI";
-            break; 
+            break;
         default:
             std::cout << "BILINMIYOR";
             break;
@@ -159,14 +159,14 @@ void InternshipTerminationDetailsMenu::OnShowContent()
 void InternshipTerminationDetailsMenu::SendTerminationToReview(bool ignoreWarnings)
 {
     TestResult testResult = InternshipManager::GetInstance()
-        .TestInternshipTermination(terminationData.internshipId);
+                                .TestInternshipTermination(terminationData.internshipId);
 
     if (!testResult.errors.empty())
     {
         std::cout << std::endl;
         std::cout << "Sonlandirmanin incelemeye gonderilmesi asagidaki nedenlerle basarisiz oldu:" << std::endl;
 
-        for (const auto& error : testResult.errors)
+        for (const auto &error : testResult.errors)
         {
             std::cout << " - " << InternshipManager::ErrorCodeToString(error) << std::endl;
         }
@@ -178,7 +178,7 @@ void InternshipTerminationDetailsMenu::SendTerminationToReview(bool ignoreWarnin
         std::cout << std::endl;
         std::cout << "Sonlandirmanin incelemeye gonderilmesi bazi uyarilarla karsilasti:" << std::endl;
 
-        for (const auto& warning : testResult.warnings)
+        for (const auto &warning : testResult.warnings)
         {
             std::cout << " - " << InternshipManager::WarningCodeToString(warning) << std::endl;
         }
@@ -210,9 +210,9 @@ termination_sending_warns: // GOTO label for warnings
     {
         auto warningGroup = interactionManager->MakeInteractionGroup("warning");
         warningGroup->AddInteraction("Yeniden Dene", [&]()
-            { SendTerminationToReview(); });
+                                     { SendTerminationToReview(); });
         warningGroup->AddInteraction("Sonlandirma Talebini Yinede Gonder", [&]()
-            { SendTerminationToReview(true); }); // Retry with warning ignorances
+                                     { SendTerminationToReview(true); }); // Retry with warning ignorances
 
         interactionManager->UseNextGroup("warning");
 
@@ -223,7 +223,7 @@ termination_sending_failure: // GOTO label for failure
     {
         auto errorGroup = interactionManager->MakeInteractionGroup("error");
         errorGroup->AddInteraction("Yeniden Dene", [&]()
-            { SendTerminationToReview(); });
+                                   { SendTerminationToReview(); });
 
         interactionManager->UseNextGroup("error");
 

@@ -300,11 +300,23 @@ void InternshipManager::ReturnInternshipApplication(InternshipId appId, const st
     }
 }
 
-std::vector<InternshipTerminationListData> InternshipManager::GetAllApprovedApplications() const
+std::vector<InternshipTerminationListData> InternshipManager::GetApprovedInternshipApplicationsForListing() const
 {
-    /* TODO: Implement this */
+    /* Get current student to take applications of */
+    StudentId studentId = GetStudentIdFromSession();
 
-    return std::vector<InternshipTerminationListData>();
+    /* A minimal data of internship applications for listing */
+    std::vector<InternshipApplicationListData> data;
+
+    for (const auto &[id, application] : internshipApplications)
+    {
+        if (application->studentId != studentId || application->status != InternshipApplicationStatus::APPLICATION_APPROVED)
+            continue;
+
+        data.push_back({application->firmName, id});
+    }
+
+    return data;
 }
 
 InternshipTerminationData InternshipManager::GetInternshipTerminationFromId(InternshipId appId) const

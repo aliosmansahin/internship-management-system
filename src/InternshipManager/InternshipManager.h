@@ -80,7 +80,7 @@ public:
 
     void ReturnInternshipApplication(InternshipId appId, const std::string &rejectionReason);
 
-    std::vector<InternshipTerminationListData> GetAllApprovedApplications() const;
+    std::vector<InternshipTerminationListData> GetApprovedInternshipApplicationsForListing() const;
 
     InternshipTerminationData GetInternshipTerminationFromId(InternshipId appId) const;
 

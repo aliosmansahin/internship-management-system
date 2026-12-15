@@ -27,5 +27,6 @@ private:
 	InternshipTerminationData terminationData;
 
 private:
-	bool succeedToGetData;
+	bool succeedToGetApplication;
+	bool succeedToGetTermination;
 };

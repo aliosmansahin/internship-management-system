@@ -12,22 +12,23 @@ void InternshipTerminationDetailsMenu::OnInit()
     try
     {
         applicationData = InternshipManager::GetInstance().GetInternshipApplicationFromId(appId);
-        terminationData = InternshipManager::GetInstance().GetInternshipTerminationFromId(appId);
 
-        succeedToGetData = true;
+        succeedToGetApplication = true;
     }
     catch (InternshipManagerErrorCodes error)
     {
-        switch (error)
-        {
-        case InternshipManagerErrorCodes::NOTFOUND404:
-            break;
+        succeedToGetApplication = false;
+    }
 
-        default:
-            break;
-        }
+    try
+    {
+        terminationData = InternshipManager::GetInstance().GetInternshipTerminationFromId(appId);
 
-        succeedToGetData = false;
+        succeedToGetTermination = true;
+    }
+    catch (InternshipManagerErrorCodes error)
+    {
+        succeedToGetTermination = false;
     }
 
     EnableContentSection();
@@ -36,7 +37,7 @@ void InternshipTerminationDetailsMenu::OnInit()
 
     // TODO: Show different interactions depends on the status of the termination
 
-    if (succeedToGetData)
+    if (succeedToGetApplication && succeedToGetTermination)
     {
         if (applicationData.status == InternshipApplicationStatus::ENDING_RETURNED)
         {
@@ -73,7 +74,7 @@ void InternshipTerminationDetailsMenu::OnShowTitle()
 
 void InternshipTerminationDetailsMenu::OnShowContent()
 {
-    if (succeedToGetData)
+    if (succeedToGetApplication && succeedToGetTermination)
     {
         std::cout << "--- GENEL BILGILER ---" << std::endl;
         WriteField("Basvuru ID", applicationData.id);
@@ -150,9 +151,13 @@ void InternshipTerminationDetailsMenu::OnShowContent()
             std::cout << "[!] RED SEBEBI : " << applicationData.rejectionReason << std::endl;
         }
     }
-    else
+    else if (!succeedToGetApplication)
     {
         std::cout << "Hata: Istenilen basvuru mevcut degil!" << std::endl;
+    }
+    else
+    {
+        std::cout << "Hata: Staj için sonlandirma bilgileri mecvut değil!" << std::endl;
     }
 }
 

@@ -11,7 +11,9 @@ void CommissionMemberPanel::OnInit()
         MenuManager::GetInstance().NavigateMenu<PendingApplicationMenu>();
     });
 
-    mainGroup->AddInteraction("Sonlandirma Taleplerini Listele", [&]() {});
+    mainGroup->AddInteraction("Sonlandirma Taleplerini Listele", [&]() {
+        MenuManager::GetInstance().NavigateMenu<PendingTerminationsMenu>(); 
+    });
 
     mainGroup->AddInteraction("Staj Degerlendirmesi Yap", [&]() {
         MenuManager::GetInstance().NavigateMenu<ReviewInternshipListMenu>();

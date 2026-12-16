@@ -41,6 +41,7 @@ private:
     StudentId studentId;
     double projectScore;
     double designScore;
+    double layoutScore;
     double presentationScore;
     double contentScore;
     double interviewScore;

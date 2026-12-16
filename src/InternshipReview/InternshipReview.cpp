@@ -32,25 +32,25 @@ InternshipReview::InternshipReview(FileHandler &handler)
         if (handler.IsLastReadLineEmpty())
             break;
 
-        if (key == "internshipId")
+        if (key == "basvuruNo")
             internshipId = handler.ReadNext<InternshipId>();
-        else if (key == "studentId")
+        else if (key == "ogrenciNo")
             studentId = handler.ReadNext<StudentId>();
-        else if (key == "projectScore")
+        else if (key == "projePuani")
             projectScore = handler.ReadNext<double>();
-        else if (key == "layoutScore")
+        else if (key == "duzenPuani")
             designScore = handler.ReadNext<double>();
-        else if (key == "presentationScore")
+        else if (key == "sunumPuani")
             presentationScore = handler.ReadNext<double>();
-        else if (key == "contentScore")
+        else if (key == "icerikPuani")
             contentScore = handler.ReadNext<double>();
-        else if (key == "interviewScore")
+        else if (key == "mulakatPuani")
             interviewScore = handler.ReadNext<double>();
-        else if (key == "firmScore")
+        else if (key == "isYeriPuani")
             firmScore = handler.ReadNext<double>();
-        else if (key == "totalScore")
+        else if (key == "toplamPuan")
             totalScore = handler.ReadNext<double>();
-        else if (key == "acceptedDays")
+        else if (key == "kabulEdilenGun")
             acceptedDays = handler.ReadNext<unsigned int>();
 
     } while (!handler.IsLastReadLineEmpty());

@@ -10,10 +10,10 @@ void ReviewInternshipListMenu::OnInit()
     OnFailure([](InternshipManagerErrorCodes error)
         { std::cout << "Hata: " << InternshipManager::ErrorCodeToString(error) << std::endl; });
 
-    SetInteractionLabelCallback([](InternshipApplicationListData data)
+    SetInteractionLabelCallback([](InternshipReviewListData data)
         { return data.title; });
 
-    SetInteractionActionCallback([](InternshipApplicationListData data)
+    SetInteractionActionCallback([](InternshipReviewListData data)
         { /* TODO: MenuManager */ });
 
     StartHasListing();

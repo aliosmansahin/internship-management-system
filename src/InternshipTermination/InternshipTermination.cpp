@@ -11,17 +11,17 @@ InternshipTermination::InternshipTermination(
 	const std::string &projectName,
 	const std::string &projectDescription,
 	const std::string &reportDescription,
-	int firmPoints) : internshipId(id),
-					  studentId(studentId),
-					  internshipLogbook(internshipLogbook),
-					  engineerFile(engineerFile),
-					  signatures(signatures),
-					  insurance(insurance),
-					  actualInternshipDays(actualInternshipDays),
-					  projectName(projectName),
-					  projectDescription(projectDescription),
-					  reportDescription(reportDescription),
-					  firmPoints(firmPoints)
+	int firmScore) : internshipId(id),
+					 studentId(studentId),
+					 internshipLogbook(internshipLogbook),
+					 engineerFile(engineerFile),
+					 signatures(signatures),
+					 insurance(insurance),
+					 actualInternshipDays(actualInternshipDays),
+					 projectName(projectName),
+					 projectDescription(projectDescription),
+					 reportDescription(reportDescription),
+					 firmScore(firmScore)
 {
 }
 
@@ -55,7 +55,7 @@ InternshipTermination::InternshipTermination(FileHandler &handler)
 		else if (key == "raporAciklamasi")
 			reportDescription = handler.ReadNext<std::string>();
 		else if (key == "isYeriPuani")
-			firmPoints = handler.ReadNext<int>();
+			firmScore = handler.ReadNext<int>();
 
 	} while (!handler.IsLastReadLineEmpty());
 }

@@ -16,5 +16,5 @@ struct InternshipTerminationData
 	std::string projectName;
 	std::string projectDescription;
 	std::string reportDescription;
-	int firmPoints;
+	int firmScore;
 };

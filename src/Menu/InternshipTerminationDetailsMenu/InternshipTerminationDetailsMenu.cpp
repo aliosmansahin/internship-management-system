@@ -144,7 +144,7 @@ void InternshipTerminationDetailsMenu::OnShowContent()
         WriteField("Proje Adi", terminationData.projectName);
         WriteField("Proje Aciklamasi", terminationData.projectDescription);
         WriteField("Rapor Aciklamasi", terminationData.reportDescription);
-        WriteField("Is Yeri Puani", terminationData.firmPoints);
+        WriteField("Is Yeri Puani", terminationData.firmScore);
 
         if (applicationData.status == InternshipApplicationStatus::ENDING_RETURNED && !applicationData.rejectionReason.empty())
         {

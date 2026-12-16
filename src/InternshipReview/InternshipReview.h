@@ -4,6 +4,8 @@
 
 #include "FileHandler.h"
 
+#include "InternshipReviewData.h"
+
 class InternshipReview
 {
 public:
@@ -20,6 +22,19 @@ public:
                      unsigned int acceptedDays);
 
     InternshipReview(FileHandler &handler);
+
+private:
+    InternshipReviewData GetData() const
+    {
+        return InternshipReviewData{internshipId, studentId, projectScore,
+                                    designScore, presentationScore, contentScore,
+                                    interviewScore, firmScore, totalScore, acceptedDays};
+    }
+
+public:
+    InternshipId GetInternshipId() const { return internshipId; }
+
+    friend class InternshipManager;
 
 private:
     InternshipId internshipId;

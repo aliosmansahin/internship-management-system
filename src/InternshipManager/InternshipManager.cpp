@@ -646,6 +646,7 @@ InternshipManager::InternshipManager()
 
     LoadAllInternshipApplications();
     LoadAllInternshipTerminations();
+    LoadAllInternshipReviews();
 }
 
 InternshipManager::~InternshipManager()
@@ -688,6 +689,23 @@ void InternshipManager::LoadAllInternshipTerminations()
 
         internshipTerminations.insert({internshipTermination->GetInternshipId(), std::move(internshipTermination)});
         ;
+    }
+}
+
+void InternshipManager::LoadAllInternshipReviews()
+{
+    FileHandler handler("test_data/degerlendirmeler.txt", "=", FileHandlerMode::READ);
+
+    if (!handler.IsOpen())
+        return;
+
+    /* This sequence requires the input file guarantee, last line of file is empty line */
+    while (!handler.IsEndOfFile())
+    {
+        /* Create the internship application, after that, use all data until reaching empty line */
+        std::unique_ptr<InternshipReview> internshipReview(new InternshipReview(handler));
+
+        internshipReviews.insert({internshipReview->GetInternshipId(), std::move(internshipReview)});
     }
 }
 

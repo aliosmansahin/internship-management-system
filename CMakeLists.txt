@@ -39,6 +39,7 @@ include_directories(
     src/WorkdayCalculator
     src/InternshipApplication
     src/InternshipTermination
+    src/InternshipReview
     src/InternshipManager
     src/InternshipManager/DTO
     src/InternshipManager/TestCodes

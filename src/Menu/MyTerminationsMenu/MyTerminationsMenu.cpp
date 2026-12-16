@@ -7,7 +7,7 @@ void MyTerminationsMenu::OnInit()
 {
 	/* Only approved application can be terminated */
 	SetGetterCallback([]()
-					  { return InternshipManager::GetInstance().GetApprovedInternshipApplicationsForListing(); });
+					  { return InternshipManager::GetInstance().GetInternshipTerminationsForListing(); });
 
 	OnFailure([](InternshipManagerErrorCodes error)
 			  { std::cout << "Hata: " << InternshipManager::ErrorCodeToString(error) << std::endl; });

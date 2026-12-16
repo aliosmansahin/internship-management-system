@@ -300,17 +300,27 @@ void InternshipManager::ReturnInternshipApplication(InternshipId appId, const st
     }
 }
 
-std::vector<InternshipTerminationListData> InternshipManager::GetApprovedInternshipApplicationsForListing() const
+std::vector<InternshipTerminationListData> InternshipManager::GetInternshipTerminationsForListing() const
 {
+    /*
+        Handling the terminations via listing requires application for checking status,
+        so returns the TerminationListData but uses the applications
+    */
+
     /* Get current student to take applications of */
     StudentId studentId = GetStudentIdFromSession();
 
     /* A minimal data of internship applications for listing */
-    std::vector<InternshipApplicationListData> data;
+    std::vector<InternshipTerminationListData> data;
 
     for (const auto &[id, application] : internshipApplications)
     {
-        if (application->studentId != studentId || application->status != InternshipApplicationStatus::APPLICATION_APPROVED)
+        /* Qualified statuses for applications */
+        if (application->studentId != studentId ||
+            (application->status != InternshipApplicationStatus::APPLICATION_APPROVED &&
+             application->status != InternshipApplicationStatus::ENDING_PENDING &&
+             application->status != InternshipApplicationStatus::ENDING_RETURNED &&
+             application->status != InternshipApplicationStatus::ENDING_APPROVED))
             continue;
 
         data.push_back({application->firmName, id});
@@ -459,7 +469,7 @@ std::vector<InternshipReviewListData> InternshipManager::GetAllApprovedTerminati
 
     std::vector<InternshipReviewListData> data;
 
-    for (const auto& [id, application] : internshipApplications)
+    for (const auto &[id, application] : internshipApplications)
     {
         if (!application || application->status != InternshipApplicationStatus::ENDING_APPROVED)
             continue;
@@ -470,11 +480,11 @@ std::vector<InternshipReviewListData> InternshipManager::GetAllApprovedTerminati
         if (student.studentId == -1)
         {
             // Send the data with a student could not get indicator
-            data.push_back({ "_STUDENT_NOT_FOUND_", id });
+            data.push_back({"_STUDENT_NOT_FOUND_", id});
         }
         else
         {
-            data.push_back({ student.studentFirstName + " " + student.studentLastName, id });
+            data.push_back({student.studentFirstName + " " + student.studentLastName, id});
         }
     }
 
@@ -489,7 +499,7 @@ std::vector<InternshipTerminationListData> InternshipManager::GetAllPendingTermi
 
     std::vector<InternshipTerminationListData> data;
 
-    for (const auto& [id, application] : internshipApplications)
+    for (const auto &[id, application] : internshipApplications)
     {
         if (!application || application->status != InternshipApplicationStatus::ENDING_PENDING)
             continue;
@@ -500,11 +510,11 @@ std::vector<InternshipTerminationListData> InternshipManager::GetAllPendingTermi
         if (student.studentId == -1)
         {
             // Send the data with a student could not get indicator
-            data.push_back({ "_STUDENT_NOT_FOUND_", id });
+            data.push_back({"_STUDENT_NOT_FOUND_", id});
         }
         else
         {
-            data.push_back({ student.studentFirstName + " " + student.studentLastName, id });
+            data.push_back({student.studentFirstName + " " + student.studentLastName, id});
         }
     }
 

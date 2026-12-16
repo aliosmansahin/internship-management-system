@@ -95,7 +95,7 @@ public:
 
     std::vector<InternshipApplicationListData> GetReturnedInternshipApplicationsForListing() const;
 
-    std::vector<InternshipTerminationListData> GetApprovedInternshipApplicationsForListing() const;
+    std::vector<InternshipTerminationListData> GetInternshipTerminationsForListing() const;
 
     /* Get All - Usable by Commission Member */
     std::vector<InternshipApplicationListData> GetAllPendingApplications() const;

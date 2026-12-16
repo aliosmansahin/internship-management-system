@@ -384,12 +384,39 @@ void InternshipManager::SendTerminationToReview(InternshipId appId)
 
 void InternshipManager::ApproveInternshipTermination(InternshipId appId) const
 {
-    /* TODO: Implement this */
-
     /*
         NOTE: Approving a termination and reviewing it are separated logics,
         and don't have to be called sequentially
     */
+
+    /* DIAGNOSTICS are not initialized in this method, so any DIAGNOSTIC_ADD will throw */
+
+    if (!SessionManager::GetInstance().HasLoggedInAsCommissionMember() ||
+        !SessionManager::GetInstance().GetLoggedInCommissionMember())
+        DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::UNAUTHORIZED);
+
+    /* Existency check */
+    auto termIter = internshipTerminations.find(appId);
+
+    if (termIter == internshipTerminations.end() || !termIter->second || !termIter->second.get())
+        DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::NOTFOUND404);
+
+    auto appIter = internshipApplications.find(appId);
+
+    if (appIter == internshipApplications.end() || !appIter->second || !appIter->second.get())
+        DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::NOTFOUND404);
+
+    /* Student Id check */
+    if (termIter->second->studentId != appIter->second->studentId)
+        DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::NOTFOUND404);
+
+    /* Only termination pending type of application can be approved */
+    if (appIter->second->status != InternshipApplicationStatus::ENDING_PENDING)
+        DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::NOTFOUND404);
+
+    /* Approve the application */
+    appIter->second->status = InternshipApplicationStatus::ENDING_APPROVED;
+    appIter->second->rejectionReason = "";
 }
 
 void InternshipManager::ReturnInternshipTermination(InternshipId appId, const std::string &rejectionReason) const

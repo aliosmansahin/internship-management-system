@@ -36,6 +36,7 @@ public:
     InternshipManager &operator=(const InternshipManager &) = delete;
 
 public:
+    /* Edits on Internship Applications from Student */
     InternshipApplicationData CreateInternshipApplication(
         const std::string &firmName,
         const std::string &firmAddress,
@@ -71,33 +72,40 @@ public:
         const Date &internshipEnd,
         int requestedDays);
 
-    std::vector<InternshipApplicationListData> GetInternshipApplicationsForListing() const;
+    /* Edits on Internship Termination from Student */
+    void SendTerminationToReview(InternshipId appId);
 
-    std::vector<InternshipApplicationListData> GetReturnedInternshipApplicationsForListing() const;
-
-    InternshipApplicationData GetInternshipApplicationFromId(InternshipId appId) const;
-
-    std::vector<InternshipApplicationListData> GetAllPendingApplications() const;
-
+    /* Edits on Internship Application from Commission Member */
     void ApproveInternshipApplication(InternshipId appId) const;
 
     void ReturnInternshipApplication(InternshipId appId, const std::string &rejectionReason);
 
-    std::vector<InternshipTerminationListData> GetApprovedInternshipApplicationsForListing() const;
-
-    InternshipTerminationData GetInternshipTerminationFromId(InternshipId appId) const;
-
-    void SendTerminationToReview(InternshipId appId);
-
+    /* Edits on Internship Termination from Commission Member */
     void ApproveInternshipTermination(InternshipId appId) const;
 
     void ReturnInternshipTermination(InternshipId appId, const std::string &rejectionReason) const;
+
+    /* Get By Id - Usable by everyone */
+    InternshipApplicationData GetInternshipApplicationFromId(InternshipId appId) const;
+
+    InternshipTerminationData GetInternshipTerminationFromId(InternshipId appId) const;
+
+    /* Get For Listing - Usable by Student */
+    std::vector<InternshipApplicationListData> GetInternshipApplicationsForListing() const;
+
+    std::vector<InternshipApplicationListData> GetReturnedInternshipApplicationsForListing() const;
+
+    std::vector<InternshipTerminationListData> GetApprovedInternshipApplicationsForListing() const;
+
+    /* Get All - Usable by Commission Member */
+    std::vector<InternshipApplicationListData> GetAllPendingApplications() const;
 
     std::vector<InternshipReviewListData> GetAllApprovedTerminations() const;
 
     std::vector<InternshipTerminationListData> GetAllPendingTerminations() const;
 
 public:
+    /* Tester functions: Do not change anything, just test the ability of the data for the intented action */
     TestResult TestInternshipApplicationInputsForCreating(const std::string &firmName,
                                                           const std::string &firmAddress,
                                                           const std::string &serviceField,
@@ -183,16 +191,26 @@ private:
     ~InternshipManager();
 
 private:
+    /* Loader functions for data from files */
     void LoadAllInternshipApplications();
     void LoadAllInternshipTerminations();
     void LoadAllInternshipReviews();
+
+private:
     InternshipId GenerateUniqueApplicationId() const;
+
+private:
+    /* Student data from current session */
     StudentId GetStudentIdFromSession() const;
     int GetStudentSemesterCountFromSession() const;
     int GetMajorFromSession() const;
 
+private:
+    /* Fills the student data */
     InternshipApplicationData LoadInternshipApplicationData(InternshipApplication *app) const;
 
+private:
+    /* Helper checker functions */
     void CheckForInternshipApplicationInputsForCreating(const InternshipApplicationInputData &data, const Date &applicationDate, int calculatedWorkdays); // Throws if it fails
     void CheckForInternshipApplicationInputsForUpdating(const InternshipApplicationInputData &data, int calculatedWorkdays);
     void CheckForInternshipApplicationInputsForGeneralFields(const InternshipApplicationInputData &data, int calculatedWorkdays); // To prevent code duplication
@@ -214,6 +232,7 @@ private:
     DiagnosticCollector<InternshipManagerWarningCodes> *warningCollector;
 
 private:
+    /* Data loaded from file */
     std::unordered_map<InternshipId, std::unique_ptr<InternshipApplication>> internshipApplications;
     std::unordered_map<InternshipId, std::unique_ptr<InternshipTermination>> internshipTerminations;
     std::unordered_map<InternshipId, std::unique_ptr<InternshipReview>> internshipReviews;

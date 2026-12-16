@@ -86,6 +86,10 @@ public:
 
     void SendTerminationToReview(InternshipId appId);
 
+    void ApproveInternshipTermination(InternshipId appId) const;
+
+    void ReturnInternshipTermination(InternshipId appId, const std::string &rejectionReason) const;
+
 public:
     TestResult TestInternshipApplicationInputsForCreating(const std::string &firmName,
                                                           const std::string &firmAddress,

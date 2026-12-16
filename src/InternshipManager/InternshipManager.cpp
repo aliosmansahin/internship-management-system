@@ -382,6 +382,48 @@ void InternshipManager::SendTerminationToReview(InternshipId appId)
     appIter->second->rejectionReason = "";
 }
 
+void InternshipManager::ApproveInternshipTermination(InternshipId appId) const
+{
+    /* TODO: Implement this */
+
+    /*
+        NOTE: This function should be able to review the application after approving it
+        Providing a single endpoint will reduce bugs
+    */
+}
+
+void InternshipManager::ReturnInternshipTermination(InternshipId appId, const std::string &rejectionReason) const
+{
+    /* DIAGNOSTICS are not initialized in this method, so any DIAGNOSTIC_ADD will throw */
+
+    if (!SessionManager::GetInstance().HasLoggedInAsCommissionMember() ||
+        !SessionManager::GetInstance().GetLoggedInCommissionMember())
+        DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::UNAUTHORIZED);
+
+    /* Existency check */
+    auto termIter = internshipTerminations.find(appId);
+
+    if (termIter == internshipTerminations.end() || !termIter->second || !termIter->second.get())
+        DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::NOTFOUND404);
+
+    auto appIter = internshipApplications.find(appId);
+
+    if (appIter == internshipApplications.end() || !appIter->second || !appIter->second.get())
+        DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::NOTFOUND404);
+
+    /* Student Id check */
+    if (termIter->second->studentId != appIter->second->studentId)
+        DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::NOTFOUND404);
+
+    /* Only termination pending type of application can be returned */
+    if (appIter->second->status != InternshipApplicationStatus::ENDING_PENDING)
+        DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::NOTFOUND404);
+
+    /* Return the application */
+    appIter->second->status = InternshipApplicationStatus::ENDING_RETURNED;
+    appIter->second->rejectionReason = rejectionReason;
+}
+
 TestResult InternshipManager::TestInternshipApplicationInputsForCreating(const std::string &firmName, const std::string &firmAddress, const std::string &serviceField, unsigned long long phoneNumber, const std::string &email, const std::string &website, const std::string &authorizedPersonFullname, const std::string &authorizedPersonDuty, const std::string &authorizedPersonEmail, const std::string &authorizedPersonTitle, bool rdActivityStatus, bool saturdayWorkStatus, const Date &internshipStart, const Date &internshipEnd, int requestedDays)
 {
     /* Local error list for this request, ScopeGuard prevents the dangling pointer */

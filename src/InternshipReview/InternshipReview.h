@@ -8,7 +8,7 @@
 
 class InternshipReview
 {
-public:
+private:
     InternshipReview() = delete;
     InternshipReview(InternshipId internshipId,
                      StudentId studentId,

@@ -387,8 +387,8 @@ void InternshipManager::ApproveInternshipTermination(InternshipId appId) const
     /* TODO: Implement this */
 
     /*
-        NOTE: This function should be able to review the application after approving it
-        Providing a single endpoint will reduce bugs
+        NOTE: Approving a termination and reviewing it are separated logics,
+        and don't have to be called sequentially
     */
 }
 

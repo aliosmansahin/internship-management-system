@@ -53,11 +53,11 @@ void InternshipTerminationDetailsMenu::OnInit()
         if (applicationData.status == InternshipApplicationStatus::ENDING_PENDING &&
             SessionManager::GetInstance().HasLoggedInAsCommissionMember())
         {
-            /* mainGroup->AddInteraction("Onayla", [&]()
-                 { ApproveInternshipTermination(); });
+            mainGroup->AddInteraction("Onayla", [&]()
+                                      { ApproveInternshipTermination(); });
 
-             mainGroup->AddInteraction("Iade Et", [&]()
-                 { ReturnInternshipTermination(); });*/
+            mainGroup->AddInteraction("Iade Et", [&]()
+                                      { ReturnInternshipTermination(); });
         }
     }
     else
@@ -245,4 +245,65 @@ termination_sending_success: // GOTO label for success
 
         interactionManager->UseNextGroup("done");
     }
+}
+
+void InternshipTerminationDetailsMenu::ApproveInternshipTermination()
+{
+    try
+    {
+        InternshipManager::GetInstance().ApproveInternshipTermination(terminationData.internshipId);
+    }
+    catch (InternshipManagerErrorCodes error)
+    {
+        std::cout << "Hata: " << InternshipManager::ErrorCodeToString(error) << std::endl;
+
+        auto tryAgainGroup = interactionManager->MakeInteractionGroup("try_again");
+
+        tryAgainGroup->AddInteraction("Tekrar Dene", [&]()
+                                      { ApproveInternshipTermination(); });
+
+        interactionManager->UseNextGroup("try_again");
+
+        return;
+    }
+
+    std::cout << "Sonlandirma onaylandi." << std::endl;
+
+    auto doneGroup = interactionManager->MakeInteractionGroup("done");
+
+    interactionManager->UseNextGroup("done");
+}
+
+void InternshipTerminationDetailsMenu::ReturnInternshipTermination()
+{
+    std::string rejectionReason = GetInputFromUser<std::string>("Iade Gerekcesi");
+
+    RecursiveReturnInternshipTermination(rejectionReason);
+}
+
+void InternshipTerminationDetailsMenu::RecursiveReturnInternshipTermination(const std::string &rejectionReason)
+{
+    try
+    {
+        InternshipManager::GetInstance().ReturnInternshipTermination(terminationData.internshipId, rejectionReason);
+    }
+    catch (InternshipManagerErrorCodes error)
+    {
+        std::cout << "Hata: " << InternshipManager::ErrorCodeToString(error) << std::endl;
+
+        auto tryAgainGroup = interactionManager->MakeInteractionGroup("try_again");
+
+        tryAgainGroup->AddInteraction("Tekrar Dene", [&]()
+                                      { RecursiveReturnInternshipTermination(rejectionReason); });
+
+        interactionManager->UseNextGroup("try_again");
+
+        return;
+    }
+
+    std::cout << "Sonlandirma belirttiginiz gerekceyle reddedildi." << std::endl;
+
+    auto doneGroup = interactionManager->MakeInteractionGroup("done");
+
+    interactionManager->UseNextGroup("done");
 }

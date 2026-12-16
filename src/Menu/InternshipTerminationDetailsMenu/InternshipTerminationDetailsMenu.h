@@ -23,6 +23,13 @@ private:
 	void SendTerminationToReview(bool ignoreWarnings = false);
 
 private:
+	void ApproveInternshipTermination();
+	void ReturnInternshipTermination();
+
+private:
+	void RecursiveReturnInternshipTermination(const std::string &rejectionReason);
+
+private:
 	InternshipApplicationData applicationData;
 	InternshipTerminationData terminationData;
 

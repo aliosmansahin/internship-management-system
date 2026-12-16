@@ -17,7 +17,7 @@ void StudentPanel::OnInit()
                               { MenuManager::GetInstance().NavigateMenu<EditReturnedApplicationsMenu>(); });
 
     mainGroup->AddInteraction("Staj Sonlandirma Islemi", [&]()
-                              { MenuManager::GetInstance().NavigateMenu<InternshipTerminationMenu>(); });
+                              { MenuManager::GetInstance().NavigateMenu<MyTerminationsMenu>(); });
 
     mainGroup->AddInteraction("Staj Sonucumu Goruntule", []() {});
     mainGroup->AddInteraction("Hesaptan Cik", [&]()

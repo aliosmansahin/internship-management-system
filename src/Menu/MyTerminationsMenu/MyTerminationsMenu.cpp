@@ -1,9 +1,9 @@
-#include "InternshipTerminationMenu.h"
+#include "MyTerminationsMenu.h"
 
 #include "InternshipManager.h"
 #include "MenuManager.h"
 
-void InternshipTerminationMenu::OnInit()
+void MyTerminationsMenu::OnInit()
 {
 	/* Only approved application can be terminated */
 	SetGetterCallback([]()
@@ -24,12 +24,12 @@ void InternshipTerminationMenu::OnInit()
 		EnableContentSection();
 }
 
-void InternshipTerminationMenu::OnShowTitle()
+void MyTerminationsMenu::OnShowTitle()
 {
 	std::cout << "====== STAJ SONLANDIRMA ======" << std::endl;
 }
 
-void InternshipTerminationMenu::OnShowContent()
+void MyTerminationsMenu::OnShowContent()
 {
 	if (IsListEmpty())
 		std::cout << "Sonlandirilabilecek stajiniz yok." << std::endl;

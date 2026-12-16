@@ -95,6 +95,8 @@ public:
 
     std::vector<InternshipReviewListData> GetAllApprovedTerminations() const;
 
+    std::vector<InternshipTerminationListData> GetAllPendingTerminations() const;
+
 public:
     TestResult TestInternshipApplicationInputsForCreating(const std::string &firmName,
                                                           const std::string &firmAddress,

@@ -1,10 +1,10 @@
-#include "InternshipTerminationDetailsMenu.h"
+#include "TerminationDetailsMenu.h"
 
 #include "InternshipManager.h"
 
 #include "SessionManager.h"
 
-void InternshipTerminationDetailsMenu::OnInit()
+void TerminationDetailsMenu::OnInit()
 {
     auto payload = GetPayload();
 
@@ -67,12 +67,12 @@ void InternshipTerminationDetailsMenu::OnInit()
     interactionManager->UseNextGroup("main");
 }
 
-void InternshipTerminationDetailsMenu::OnShowTitle()
+void TerminationDetailsMenu::OnShowTitle()
 {
     std::cout << "====== STAJ SONLANIRMA DETAYI ======" << std::endl;
 }
 
-void InternshipTerminationDetailsMenu::OnShowContent()
+void TerminationDetailsMenu::OnShowContent()
 {
     if (succeedToGetApplication && succeedToGetTermination)
     {
@@ -161,7 +161,7 @@ void InternshipTerminationDetailsMenu::OnShowContent()
     }
 }
 
-void InternshipTerminationDetailsMenu::SendTerminationToReview(bool ignoreWarnings)
+void TerminationDetailsMenu::SendTerminationToReview(bool ignoreWarnings)
 {
     TestResult testResult = InternshipManager::GetInstance()
                                 .TestInternshipTermination(terminationData.internshipId);
@@ -247,7 +247,7 @@ termination_sending_success: // GOTO label for success
     }
 }
 
-void InternshipTerminationDetailsMenu::ApproveInternshipTermination()
+void TerminationDetailsMenu::ApproveInternshipTermination()
 {
     try
     {
@@ -274,14 +274,14 @@ void InternshipTerminationDetailsMenu::ApproveInternshipTermination()
     interactionManager->UseNextGroup("done");
 }
 
-void InternshipTerminationDetailsMenu::ReturnInternshipTermination()
+void TerminationDetailsMenu::ReturnInternshipTermination()
 {
     std::string rejectionReason = GetInputFromUser<std::string>("Iade Gerekcesi");
 
     RecursiveReturnInternshipTermination(rejectionReason);
 }
 
-void InternshipTerminationDetailsMenu::RecursiveReturnInternshipTermination(const std::string &rejectionReason)
+void TerminationDetailsMenu::RecursiveReturnInternshipTermination(const std::string &rejectionReason)
 {
     try
     {

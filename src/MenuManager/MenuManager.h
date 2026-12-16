@@ -15,7 +15,7 @@
 #include "CommissionMemberPanel.h"
 #include "PendingApplicationsMenu.h"
 #include "MyTerminationsMenu.h"
-#include "InternshipTerminationDetailsMenu.h"
+#include "TerminationDetailsMenu.h"
 #include "ReviewInternshipListMenu.h"
 #include "PendingTerminationsMenu.h"
 

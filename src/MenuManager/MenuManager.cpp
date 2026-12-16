@@ -126,7 +126,7 @@ template void MenuManager::NavigateMenu<ApplicationDetailsMenu>(std::shared_ptr<
 template void MenuManager::NavigateMenu<EditReturnedApplicationsMenu>();
 template void MenuManager::NavigateMenu<PendingApplicationMenu>();
 template void MenuManager::NavigateMenu<MyTerminationsMenu>();
-template void MenuManager::NavigateMenu<InternshipTerminationDetailsMenu>(std::shared_ptr<Payload> payload);
+template void MenuManager::NavigateMenu<TerminationDetailsMenu>(std::shared_ptr<Payload> payload);
 template void MenuManager::NavigateMenu<ReviewInternshipListMenu>();
 template void MenuManager::NavigateMenu<PendingTerminationsMenu>();
 

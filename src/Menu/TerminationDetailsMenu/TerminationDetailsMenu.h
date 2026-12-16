@@ -9,10 +9,10 @@
 #include "InternshipApplicationData.h"
 #include "InternshipTerminationData.h"
 
-class InternshipTerminationDetailsMenu : public Menu, public HasPayload<InternshipTerminationDetailsPayload>
+class TerminationDetailsMenu : public Menu, public HasPayload<InternshipTerminationDetailsPayload>
 {
 public:
-	InternshipTerminationDetailsMenu() : Menu(25) {}
+	TerminationDetailsMenu() : Menu(25) {}
 
 public:
 	void OnInit() override;

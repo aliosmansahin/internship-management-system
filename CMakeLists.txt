@@ -19,7 +19,7 @@ include_directories(
     src/Menu/CommissionMemberPanel
     src/Menu/PendingApplicationsMenu
     src/Menu/MyTerminationsMenu
-    src/Menu/InternshipTerminationDetailsMenu
+    src/Menu/TerminationDetailsMenu
     src/Menu/ReviewInternshipListMenu
     src/Menu/PendingTerminationsMenu
     src/HasPayload

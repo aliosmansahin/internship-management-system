@@ -3,7 +3,7 @@
 InternshipReview::InternshipReview(InternshipId internshipId,
                                    StudentId studentId,
                                    double projectScore,
-                                   double layoutScore,
+                                   double designScore,
                                    double presentationScore,
                                    double contentScore,
                                    double interviewScore,
@@ -13,7 +13,7 @@ InternshipReview::InternshipReview(InternshipId internshipId,
     : internshipId(internshipId),
       studentId(studentId),
       projectScore(projectScore),
-      layoutScore(layoutScore),
+      designScore(designScore),
       presentationScore(presentationScore),
       contentScore(contentScore),
       interviewScore(interviewScore),
@@ -39,7 +39,7 @@ InternshipReview::InternshipReview(FileHandler &handler)
         else if (key == "projectScore")
             projectScore = handler.ReadNext<double>();
         else if (key == "layoutScore")
-            layoutScore = handler.ReadNext<double>();
+            designScore = handler.ReadNext<double>();
         else if (key == "presentationScore")
             presentationScore = handler.ReadNext<double>();
         else if (key == "contentScore")

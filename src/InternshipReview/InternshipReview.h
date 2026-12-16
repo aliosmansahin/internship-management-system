@@ -13,7 +13,7 @@ public:
     InternshipReview(InternshipId internshipId,
                      StudentId studentId,
                      double projectScore,
-                     double layoutScore,
+                     double designScore,
                      double presentationScore,
                      double contentScore,
                      double interviewScore,
@@ -41,7 +41,6 @@ private:
     StudentId studentId;
     double projectScore;
     double designScore;
-    double layoutScore;
     double presentationScore;
     double contentScore;
     double interviewScore;

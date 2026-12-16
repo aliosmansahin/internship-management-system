@@ -13,7 +13,9 @@ void CommissionMemberPanel::OnInit()
 
     mainGroup->AddInteraction("Sonlandirma Taleplerini Listele", [&]() {});
 
-    mainGroup->AddInteraction("Staj Degerlendirmesi Yap", [&]() {});
+    mainGroup->AddInteraction("Staj Degerlendirmesi Yap", [&]() {
+        MenuManager::GetInstance().NavigateMenu<ReviewInternshipListMenu>();
+    });
 
     mainGroup->AddInteraction("Staj Sonuclarini Listele", [&]() {});
 

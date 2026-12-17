@@ -85,6 +85,14 @@ public:
 
     void ReturnInternshipTermination(InternshipId appId, const std::string &rejectionReason) const;
 
+    /* Edits on Internship Review from Commission Member */
+    void ReviewInternship(InternshipId internshipId,
+                          double projectScore,
+                          double designScore,
+                          double presentationScore,
+                          double contentScore,
+                          double interviewScore);
+
     /* Get By Id - Usable by everyone */
     InternshipApplicationData GetInternshipApplicationFromId(InternshipId appId) const;
 

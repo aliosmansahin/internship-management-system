@@ -13,6 +13,8 @@
 
 #include "SemesterHandler.h"
 
+#include "InternshipResultCalculator.h"
+
 InternshipApplicationData InternshipManager::CreateInternshipApplication(
     const std::string &firmName,
     const std::string &firmAddress,
@@ -459,6 +461,79 @@ void InternshipManager::ReturnInternshipTermination(InternshipId appId, const st
     /* Return the application */
     appIter->second->status = InternshipApplicationStatus::ENDING_RETURNED;
     appIter->second->rejectionReason = rejectionReason;
+}
+
+void InternshipManager::ReviewInternship(InternshipId internshipId,
+                                         double projectScore,
+                                         double designScore,
+                                         double presentationScore,
+                                         double contentScore,
+                                         double interviewScore)
+{
+    if (!SessionManager::GetInstance().HasLoggedInAsCommissionMember() ||
+        !SessionManager::GetInstance().GetLoggedInCommissionMember())
+        DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::UNAUTHORIZED);
+
+    /* Get all data, check them and create the review */
+
+    /* Existency check */
+    auto termIter = internshipTerminations.find(internshipId);
+
+    if (termIter == internshipTerminations.end() || !termIter->second || !termIter->second.get())
+        DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::NOTFOUND404);
+
+    auto appIter = internshipApplications.find(internshipId);
+
+    if (appIter == internshipApplications.end() || !appIter->second || !appIter->second.get())
+        DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::NOTFOUND404);
+
+    /* Student Id check */
+    if (termIter->second->studentId != appIter->second->studentId)
+        DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::NOTFOUND404);
+
+    /* Only termination pending type of application can be returned */
+    if (appIter->second->status != InternshipApplicationStatus::ENDING_APPROVED)
+        DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::NOTFOUND404);
+
+    /* Get additional data */
+    double firmScore = termIter->second->firmScore;
+    unsigned int actualInternshipDays = termIter->second->actualInternshipDays;
+    unsigned int calculatedInternshipDays = appIter->second->calculatedWorkDays; // Calculated and approved day count must be the same
+
+    /*
+        Calculate the acceptedDays and totalScore
+        Returns an InternshipCalculationResult which has them
+    */
+    InternshipCalculationResult calculationResult =
+        InternshipResultCalculator::CalculateInternshipResultFromScoresAndDays(projectScore,
+                                                                               designScore,
+                                                                               presentationScore,
+                                                                               contentScore,
+                                                                               interviewScore,
+                                                                               firmScore,
+                                                                               actualInternshipDays,
+                                                                               calculatedInternshipDays);
+
+    /* Create review object */
+    std::unique_ptr<InternshipReview> review(new InternshipReview(internshipId,
+                                                                  appIter->second->studentId,
+                                                                  projectScore,
+                                                                  designScore,
+                                                                  presentationScore,
+                                                                  contentScore,
+                                                                  interviewScore,
+                                                                  firmScore, // Firm score comes from the termination data
+                                                                  calculationResult.totalScore,
+                                                                  calculationResult.acceptedDays));
+
+    internshipReviews.emplace(review->GetInternshipId(), std::move(review));
+
+    /*
+        TODO: Create result object
+    */
+
+    /* Update state of the application */
+    appIter->second->status = InternshipApplicationStatus::REVIEWED;
 }
 
 std::vector<InternshipReviewListData> InternshipManager::GetAllApprovedTerminations() const

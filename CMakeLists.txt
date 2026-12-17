@@ -22,10 +22,12 @@ include_directories(
     src/Menu/TerminationDetailsMenu
     src/Menu/ReviewInternshipListMenu
     src/Menu/PendingTerminationsMenu
+    src/Menu/ReviewInternshipMenu
     src/HasPayload
     src/Payload
     src/Payload/InternshipApplicationDetailsPayload
     src/Payload/InternshipTerminationDetailsPayload
+    src/Payload/InternshipReviewPayload
     src/MenuManager
     src/DiagnosticCollector
     src/ScopeGuard

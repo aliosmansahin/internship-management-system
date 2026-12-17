@@ -1,20 +1,21 @@
 #include "ReviewInternshipListMenu.h"
 
 #include "InternshipManager.h"
+#include "MenuManager.h"
 
 void ReviewInternshipListMenu::OnInit()
 {
     SetGetterCallback([]()
-        { return InternshipManager::GetInstance().GetAllApprovedTerminations(); });
+                      { return InternshipManager::GetInstance().GetAllApprovedTerminations(); });
 
     OnFailure([](InternshipManagerErrorCodes error)
-        { std::cout << "Hata: " << InternshipManager::ErrorCodeToString(error) << std::endl; });
+              { std::cout << "Hata: " << InternshipManager::ErrorCodeToString(error) << std::endl; });
 
     SetInteractionLabelCallback([](InternshipReviewListData data)
-        { return data.title; });
+                                { return data.title; });
 
     SetInteractionActionCallback([](InternshipReviewListData data)
-        { /* TODO: MenuManager */ });
+                                 { MenuManager::GetInstance().NavigateMenu<ReviewInternshipMenu>(std::make_shared<InternshipReviewPayload>(data.id)); });
 
     StartHasListing();
 

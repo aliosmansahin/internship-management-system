@@ -495,6 +495,16 @@ void InternshipManager::ReviewInternship(InternshipId internshipId,
     if (appIter->second->status != InternshipApplicationStatus::ENDING_APPROVED)
         DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::NOTFOUND404);
 
+    /* Check validity of inputs */
+    bool isValid = (projectScore >= 0 && projectScore <= 100) &&
+                   (designScore >= 0 && designScore <= 100) &&
+                   (presentationScore >= 0 && presentationScore <= 100) &&
+                   (contentScore >= 0 && contentScore <= 100) &&
+                   (interviewScore >= 0 && interviewScore <= 100);
+
+    if (!isValid)
+        DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::BAD_INPUT);
+
     /* Get additional data */
     double firmScore = termIter->second->firmScore;
     unsigned int actualInternshipDays = termIter->second->actualInternshipDays;

@@ -160,6 +160,8 @@ public:
             return "Boyle bir oturum bulunamadi.";
         case InternshipManagerErrorCodes::NOTFOUND404:
             return "Boyle bir istek bulunamadi.";
+        case InternshipManagerErrorCodes::BAD_INPUT:
+            return "Inputlar gecersiz";
 
         /* Internship Application */
         case InternshipManagerErrorCodes::CALCULATED_DAYS_UNEVEN:

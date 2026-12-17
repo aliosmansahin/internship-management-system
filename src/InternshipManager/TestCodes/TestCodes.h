@@ -5,6 +5,7 @@ enum class InternshipManagerErrorCodes
     /* General */
     UNAUTHORIZED, // Boyle bir oturum bulunamadi.
     NOTFOUND404,  // Istek bulunamamistir.
+    BAD_INPUT,    // Inputlar gecersiz
 
     /* Internship Application */
     CALCULATED_DAYS_UNEVEN,        // Hesaplanan gun ile talep edilen gun sayisi uyusmuyor.

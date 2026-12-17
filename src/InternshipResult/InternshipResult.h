@@ -6,6 +6,8 @@
 
 #include "FileHandler.h"
 
+#include "InternshipResultData.h"
+
 class InternshipResult
 {
 private:
@@ -23,7 +25,12 @@ private:
     InternshipResult(FileHandler &handler);
 
 private:
-    // TODO: GetData method
+    InternshipResultData GetData() const
+    {
+        return InternshipResultData{internshipId, studentId, firstName,
+                                    lastName, firmName, appliedDays,
+                                    calculatedDays, actualDays, acceptedDays};
+    }
 
 public:
     InternshipId GetInternshipId() { return internshipId; }

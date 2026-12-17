@@ -147,8 +147,13 @@ public:
     {
         switch (error)
         {
+        /* General */
         case InternshipManagerErrorCodes::UNAUTHORIZED:
             return "Boyle bir oturum bulunamadi.";
+        case InternshipManagerErrorCodes::NOTFOUND404:
+            return "Boyle bir istek bulunamadi.";
+
+        /* Internship Application */
         case InternshipManagerErrorCodes::CALCULATED_DAYS_UNEVEN:
             return "Hesaplanan gun ile talep edilen gun sayisi ayni degildir.";
         case InternshipManagerErrorCodes::DEGREE_NOT_FINISHED:
@@ -163,8 +168,17 @@ public:
             return "Staj basvurusu stajin baslangicindan en az 20 gun once yapilmamistir.";
         case InternshipManagerErrorCodes::INVALID_DATE_RANGE:
             return "Girilen tarih araligi gecersizdir.";
-        case InternshipManagerErrorCodes::NOTFOUND404:
-            return "Boyle bir istek bulunamadi.";
+
+        /* Internship Termination */
+        case InternshipManagerErrorCodes::INTERNSHIP_BOOK_NOT_SUBMITTED:
+            return "Staj defteri teslim edilmemistir.";
+        case InternshipManagerErrorCodes::ENGINEER_DOC_NOT_SUBMITTED:
+            return "Muhendis belgesi teslim edilmemistir.";
+        case InternshipManagerErrorCodes::SIGNATURES_INCOMPLETE:
+            return "Gerekli imzalar tamamlanmamistir.";
+        case InternshipManagerErrorCodes::INSURANCE_NOT_ELIGIBLE:
+            return "Sigorta durumu staj icin uygun degildir.";
+
         default:
             return "Bilinmeyen hata";
         }
@@ -175,14 +189,20 @@ public:
     {
         switch (warning)
         {
+        /* Internship Application */
         case InternshipManagerWarningCodes::TERM_TIME_INTERNSHIP_DETECTED:
             return "Girilen tarih araligi tatil donemindedir veya istisnai olmayabilir.";
         case InternshipManagerWarningCodes::MAXIMUM_60_DAYS_EXCEEDED:
             return "En cok 60 gun olan zorunlu staj suresi gecilmistir.";
         case InternshipManagerWarningCodes::MISSING_QUALIFIED_ENGINEER:
             return "Secili kurumda yetkili muhendis personeli calismamaktadir.";
+
+        /* Internship Termination */
+        case InternshipManagerWarningCodes::NOT_EQUAL_INTERNSHIP_DAYS:
+            return "Yapilan staj gunu basvuruda belirtilen gun ile ayni degildir.";
+
         default:
-            return "Bilinmeyen uyarı";
+            return "Bilinmeyen uyari";
         }
     }
 

@@ -1172,8 +1172,58 @@ void InternshipManager::CheckFirmAllowed(const InternshipApplicationInputData &d
         DIAGNOSTIC_ADD(warningCollector, InternshipManagerWarningCodes::MISSING_QUALIFIED_ENGINEER);
     }
 
-    /* For each all internships of the student */
+    /*
+        For handing multi internship company day limits,
+        we will use firm name for key
+    */
+    unsigned int companyTotalDays = 0;
+
+    /* For handling total number of days for being internshipped */
+    unsigned int totalInternshipDays = 0;
+
+    /* For each all internships of the student, calculate total days for this firm */
     for (const auto &[id, app] : internshipApplications)
     {
+        /* We will use the reviews for calculating total days for firms */
+        if (app->status != InternshipApplicationStatus::REVIEWED)
+            continue;
+
+        auto reviewIter = internshipReviews.find(app->id);
+
+        if (reviewIter == internshipReviews.end())
+            continue;
+
+        if (!reviewIter->second || !reviewIter->second.get())
+            continue;
+
+        if (reviewIter->second->studentId != app->studentId)
+            continue;
+
+        totalInternshipDays += reviewIter->second->acceptedDays; // All firms
+
+        if (app->firmName != data.firmName)
+            continue;
+
+        companyTotalDays += reviewIter->second->acceptedDays; // Input firm
     }
+
+    /* Checks for calculated total days for this firm */
+    if (data.rdActivityStatus)
+    {
+        /* R&D -> 60 days allowed */
+
+        if (companyTotalDays > 60)
+            DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::RND_COMPANY_60_DAYS_EXCEEDED);
+    }
+    else
+    {
+        /* Regular -> 40 days allowed */
+
+        if (companyTotalDays > 40)
+            DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::SAME_COMPANY_40_DAYS_EXCEEDED);
+    }
+
+    /* Check for the number of internship days for this student */
+    if (totalInternshipDays > 60)
+        DIAGNOSTIC_ADD(warningCollector, InternshipManagerWarningCodes::MAXIMUM_60_DAYS_EXCEEDED);
 }

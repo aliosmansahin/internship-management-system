@@ -354,6 +354,18 @@ InternshipTerminationData InternshipManager::GetInternshipTerminationFromId(Inte
     throw InternshipManagerErrorCodes::NOTFOUND404;
 }
 
+InternshipResultData InternshipManager::GetInternshipResultFromId(InternshipId appId) const
+{
+    /* TODO: Implement this */
+    return InternshipResultData();
+}
+
+InternshipReviewData InternshipManager::GetInternshipReviewFromId(InternshipId appId) const
+{
+    /* TODO: Implement this */
+    return InternshipReviewData();
+}
+
 void InternshipManager::SendTerminationToReview(InternshipId appId)
 {
     DIAGNOSTIC_INIT_THROWS(InternshipManagerErrorCodes, errorCollector); // Any additions throw

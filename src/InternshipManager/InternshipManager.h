@@ -103,6 +103,11 @@ public:
 
     InternshipTerminationData GetInternshipTerminationFromId(InternshipId appId) const;
 
+    InternshipResultData GetInternshipResultFromId(InternshipId appId) const;
+
+    /* Get By Id - Usable by Commission Member */
+    InternshipReviewData GetInternshipReviewFromId(InternshipId appId) const;
+
     /* Get For Listing - Usable by Student */
     std::vector<InternshipApplicationListData> GetInternshipApplicationsForListing() const;
 

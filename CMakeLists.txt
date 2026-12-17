@@ -24,11 +24,13 @@ include_directories(
     src/Menu/PendingTerminationsMenu
     src/Menu/ReviewInternshipMenu
     src/Menu/InternshipResultListMenu
+    src/Menu/InternshipResultMenu
     src/HasPayload
     src/Payload
     src/Payload/InternshipApplicationDetailsPayload
     src/Payload/InternshipTerminationDetailsPayload
     src/Payload/InternshipReviewPayload
+    src/Payload/InternshipResultPayload
     src/MenuManager
     src/DiagnosticCollector
     src/ScopeGuard

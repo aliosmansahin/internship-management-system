@@ -356,8 +356,25 @@ InternshipTerminationData InternshipManager::GetInternshipTerminationFromId(Inte
 
 InternshipResultData InternshipManager::GetInternshipResultFromId(InternshipId appId) const
 {
-    /* TODO: Implement this */
-    return InternshipResultData();
+    /*
+       Student and commission member will be able to call this function,
+       But on student sessions, only the internship results of the current student will be returned
+       On commission member, every student will be to be get
+    */
+    StudentId studentId = SessionManager::GetInstance().HasLoggedInAsStudent() ? GetStudentIdFromSession() : -1;
+
+    auto iter = internshipResults.find(appId);
+
+    if (iter != internshipResults.end())
+    {
+        if (!SessionManager::GetInstance().HasLoggedInAsCommissionMember() && iter->second->studentId != studentId)
+            DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::NOTFOUND404);
+
+        /* Return data copy DTO of the result */
+        return iter->second.get()->GetData();
+    }
+
+    throw InternshipManagerErrorCodes::NOTFOUND404;
 }
 
 InternshipReviewData InternshipManager::GetInternshipReviewFromId(InternshipId appId) const

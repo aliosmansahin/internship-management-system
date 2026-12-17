@@ -802,6 +802,7 @@ InternshipManager::InternshipManager()
     LoadAllInternshipApplications();
     LoadAllInternshipTerminations();
     LoadAllInternshipReviews();
+    LoadAllInternshipResults();
 }
 
 InternshipManager::~InternshipManager()
@@ -861,6 +862,23 @@ void InternshipManager::LoadAllInternshipReviews()
         std::unique_ptr<InternshipReview> internshipReview(new InternshipReview(handler));
 
         internshipReviews.insert({internshipReview->GetInternshipId(), std::move(internshipReview)});
+    }
+}
+
+void InternshipManager::LoadAllInternshipResults()
+{
+    FileHandler handler("test_data/staj_sonuclari.txt", "=", FileHandlerMode::READ);
+
+    if (!handler.IsOpen())
+        return;
+
+    /* This sequence requires the input file guarantee, last line of file is empty line */
+    while (!handler.IsEndOfFile())
+    {
+        /* Create the internship application, after that, use all data until reaching empty line */
+        std::unique_ptr<InternshipResult> internshipResult(new InternshipResult(handler));
+
+        internshipResults.insert({internshipResult->GetInternshipId(), std::move(internshipResult)});
     }
 }
 

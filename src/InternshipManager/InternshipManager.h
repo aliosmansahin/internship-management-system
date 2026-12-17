@@ -9,6 +9,7 @@
 #include "InternshipApplication.h"
 #include "InternshipTermination.h"
 #include "InternshipReview.h"
+#include "InternshipResult.h"
 
 #include "InternshipApplicationListData.h"
 #include "InternshipApplicationData.h"
@@ -253,6 +254,7 @@ private:
     void LoadAllInternshipApplications();
     void LoadAllInternshipTerminations();
     void LoadAllInternshipReviews();
+    void LoadAllInternshipResults();
 
 private:
     InternshipId GenerateUniqueApplicationId() const;
@@ -294,4 +296,5 @@ private:
     std::unordered_map<InternshipId, std::unique_ptr<InternshipApplication>> internshipApplications;
     std::unordered_map<InternshipId, std::unique_ptr<InternshipTermination>> internshipTerminations;
     std::unordered_map<InternshipId, std::unique_ptr<InternshipReview>> internshipReviews;
+    std::unordered_map<InternshipId, std::unique_ptr<InternshipResult>> internshipResults;
 };

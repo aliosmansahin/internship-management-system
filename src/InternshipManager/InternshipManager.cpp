@@ -1146,6 +1146,8 @@ void InternshipManager::CheckForInternshipApplicationInputsForGeneralFields(cons
          𐀀𐀂𐀦 𐀁𐀼 𐀃𐀺 𐂅𐂅𐂅𐂅
 
         * Buradakilerin hepsi yazıldı.
+
+        * Projenin ana kısmı bitti, bundan sonra polishing ve varsa bugfixing
     */
 }
 

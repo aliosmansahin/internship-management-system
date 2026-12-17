@@ -50,6 +50,7 @@ include_directories(
     src/DataGetter
     src/SemesterHandler
     src/Types
+    src/InternshipResultCalculator
 )
 
 file(GLOB_RECURSE SOURCES 

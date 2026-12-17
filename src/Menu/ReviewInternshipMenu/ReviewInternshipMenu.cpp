@@ -178,9 +178,32 @@ void ReviewInternshipMenu::ReviewInternship()
 
 void ReviewInternshipMenu::SendReview()
 {
-    /*
-        TODO: Sending review
-    */
+    try
+    {
+        InternshipManager::GetInstance().ReviewInternship(terminationData.internshipId,
+                                                          projectScore,
+                                                          designScore,
+                                                          presentationScore,
+                                                          contentScore,
+                                                          interviewScore);
+    }
+    catch (InternshipManagerErrorCodes error)
+    {
+        std::cout << "Staj degerlendirmesi basarisiz!" << std::endl;
+        std::cout << "Hata: " << InternshipManager::ErrorCodeToString(error) << std::endl;
+
+        auto errorGroup = interactionManager->MakeInteractionGroup("error");
+
+        errorGroup->AddInteraction("Yeniden Dene", [&]()
+                                   { SendReview(); });
+
+        errorGroup->AddInteraction("Girdileri Duzenle", [&]()
+                                   { EditInputs(); });
+
+        interactionManager->UseNextGroup("error");
+
+        return;
+    }
 
     std::cout << "Staj degerlendirildi!" << std::endl;
 

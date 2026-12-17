@@ -21,5 +21,30 @@ InternshipResult::InternshipResult(InternshipId internshipId,
 
 InternshipResult::InternshipResult(FileHandler &handler)
 {
-    /* TODO: Implement this */
+    do
+    {
+        std::string key = handler.ReadNext<std::string>();
+
+        if (handler.IsLastReadLineEmpty())
+            break;
+
+        if (key == "basvuruNo")
+            internshipId = handler.ReadNext<InternshipId>();
+        else if (key == "ogrenciNo")
+            studentId = handler.ReadNext<StudentId>();
+        else if (key == "ad")
+            firstName = handler.ReadNext<std::string>();
+        else if (key == "soyad")
+            lastName = handler.ReadNext<std::string>();
+        else if (key == "kurumAdi")
+            firmName = handler.ReadNext<std::string>();
+        else if (key == "basvurulanGun")
+            appliedDays = handler.ReadNext<unsigned int>();
+        else if (key == "hesaplananIsGunu")
+            calculatedDays = handler.ReadNext<unsigned int>();
+        else if (key == "fiiliStajGunu")
+            actualDays = handler.ReadNext<unsigned int>();
+        else if (key == "kabulEdilenGun")
+            acceptedDays = handler.ReadNext<unsigned int>();
+    } while (!handler.IsLastReadLineEmpty());
 }

@@ -44,6 +44,7 @@ include_directories(
     src/InternshipApplication
     src/InternshipTermination
     src/InternshipReview
+    src/InternshipResult
     src/InternshipManager
     src/InternshipManager/DTO
     src/InternshipManager/TestCodes

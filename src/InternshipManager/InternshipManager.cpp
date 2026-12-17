@@ -1119,6 +1119,8 @@ void InternshipManager::CheckForInternshipApplicationInputsForGeneralFields(cons
             Bunun için değerlendirilen stajlara ihtiyacımız var.
 
          𐀀𐀂𐀦 𐀁𐀼 𐀃𐀺 𐂅𐂅𐂅𐂅
+
+        * Buradakilerin hepsi yazıldı.
     */
 }
 

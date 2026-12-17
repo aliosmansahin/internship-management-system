@@ -83,30 +83,7 @@ void TerminationDetailsMenu::OnShowContent()
         // TODO: Write other fields of student
 
         std::cout << std::setw(labelWidth) << std::left << "Basvuru Durumu" << ": ";
-        switch (applicationData.status)
-        {
-        case InternshipApplicationStatus::APPLICATION_PENDING:
-            std::cout << "BASVURU_BEKLIYOR";
-            break;
-        case InternshipApplicationStatus::APPLICATION_RETURNED:
-            std::cout << "BASVURU_IADE";
-            break;
-        case InternshipApplicationStatus::APPLICATION_APPROVED:
-            std::cout << "BASVURU_ONAYLANDI";
-            break;
-        case InternshipApplicationStatus::ENDING_PENDING:
-            std::cout << "SONLANDIRMA_BEKLIYOR";
-            break;
-        case InternshipApplicationStatus::ENDING_RETURNED:
-            std::cout << "SONLANDIRMA_IADE";
-            break;
-        case InternshipApplicationStatus::REVIEWED:
-            std::cout << "DEGERLENDIRILDI";
-            break;
-        default:
-            std::cout << "BILINMIYOR";
-            break;
-        }
+        std::cout << InternshipManager::ApplicationStatusToString(applicationData.status);
         std::cout << std::endl;
         std::cout << "---------------------------------------------------------" << std::endl;
 

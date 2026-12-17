@@ -331,6 +331,12 @@ std::vector<InternshipTerminationListData> InternshipManager::GetInternshipTermi
     return data;
 }
 
+std::vector<InternshipResultListData> InternshipManager::GetInternshipResultsForListing() const
+{
+    /* TODO: Implement this */
+    return std::vector<InternshipResultListData>();
+}
+
 InternshipTerminationData InternshipManager::GetInternshipTerminationFromId(InternshipId appId) const
 {
     /*

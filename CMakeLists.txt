@@ -25,6 +25,7 @@ include_directories(
     src/Menu/ReviewInternshipMenu
     src/Menu/InternshipResultListMenu
     src/Menu/InternshipResultMenu
+    src/Menu/MyResultsMenu
     src/HasPayload
     src/Payload
     src/Payload/InternshipApplicationDetailsPayload

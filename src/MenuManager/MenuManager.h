@@ -21,6 +21,7 @@
 #include "ReviewInternshipMenu.h"
 #include "InternshipResultListMenu.h"
 #include "InternshipResultMenu.h"
+#include "MyResultsMenu.h"
 
 #include "IHasPayload.h"
 

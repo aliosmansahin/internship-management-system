@@ -550,9 +550,21 @@ void InternshipManager::ReviewInternship(InternshipId internshipId,
 
     internshipReviews.emplace(review->GetInternshipId(), std::move(review));
 
-    /*
-        TODO: Create result object
-    */
+    /* Get student data for the result object */
+    StudentData studentData = DataGetter::GetStudentFromId(termIter->second->studentId);
+
+    /* Create result object */
+    std::unique_ptr<InternshipResult> result(new InternshipResult(internshipId,
+                                                                  appIter->second->studentId,
+                                                                  studentData.studentFirstName,
+                                                                  studentData.studentLastName,
+                                                                  appIter->second->firmName,
+                                                                  appIter->second->requestedDays,
+                                                                  appIter->second->calculatedWorkDays,
+                                                                  termIter->second->actualInternshipDays,
+                                                                  calculationResult.acceptedDays));
+
+    internshipResults.emplace(result->GetInternshipId(), std::move(result));
 
     /* Update state of the application */
     appIter->second->status = InternshipApplicationStatus::REVIEWED;

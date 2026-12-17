@@ -186,6 +186,31 @@ public:
         }
     }
 
+public:
+    /* InternshipApplicationStatus -> string_view */
+    static constexpr std::string_view ApplicationStatusToString(InternshipApplicationStatus status) noexcept
+    {
+        switch (status)
+        {
+        case InternshipApplicationStatus::APPLICATION_PENDING:
+            return "BASVURU_BEKLIYOR";
+        case InternshipApplicationStatus::APPLICATION_RETURNED:
+            return "BASVURU_IADE";
+        case InternshipApplicationStatus::APPLICATION_APPROVED:
+            return "BASVURU_ONAYLANDI";
+        case InternshipApplicationStatus::ENDING_PENDING:
+            return "SONLANDIRMA_BEKLIYOR";
+        case InternshipApplicationStatus::ENDING_APPROVED:
+            return "SONLANDIRMA_ONAYLANDI";
+        case InternshipApplicationStatus::ENDING_RETURNED:
+            return "SONLANDIRMA_IADE";
+        case InternshipApplicationStatus::REVIEWED:
+            return "DEGERLENDIRILDI";
+        default:
+            return "BILINMIYOR";
+        }
+    }
+
 private:
     InternshipManager();
     ~InternshipManager();

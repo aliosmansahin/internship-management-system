@@ -4,8 +4,6 @@
 
 #include "HasPayload.h"
 
-#include "InternshipApplicationDetailsPayload.h"
-
 #include "InternshipApplicationData.h"
 #include "InternshipTerminationData.h"
 

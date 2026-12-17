@@ -379,8 +379,22 @@ InternshipResultData InternshipManager::GetInternshipResultFromId(InternshipId a
 
 InternshipReviewData InternshipManager::GetInternshipReviewFromId(InternshipId appId) const
 {
-    /* TODO: Implement this */
-    return InternshipReviewData();
+    /*
+        Only Commission Members will be able to use this function
+        And they can get all reviews
+    */
+    auto iter = internshipReviews.find(appId);
+
+    if (iter != internshipReviews.end())
+    {
+        if (!SessionManager::GetInstance().HasLoggedInAsCommissionMember())
+            DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::NOTFOUND404);
+
+        /* Return data copy DTO of the result */
+        return iter->second.get()->GetData();
+    }
+
+    throw InternshipManagerErrorCodes::NOTFOUND404;
 }
 
 void InternshipManager::SendTerminationToReview(InternshipId appId)

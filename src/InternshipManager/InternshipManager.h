@@ -20,6 +20,7 @@
 
 #include "InternshipReviewListData.h"
 
+#include "InternshipResultListData.h"
 #include "InternshipResultData.h"
 
 #include "DiagnosticCollector.h"
@@ -115,6 +116,8 @@ public:
     std::vector<InternshipReviewListData> GetAllApprovedTerminations() const;
 
     std::vector<InternshipTerminationListData> GetAllPendingTerminations() const;
+
+    std::vector<InternshipResultListData> GetAllReviewedInternships() const;
 
 public:
     /* Tester functions: Do not change anything, just test the ability of the data for the intented action */

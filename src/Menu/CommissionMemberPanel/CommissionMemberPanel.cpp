@@ -7,19 +7,17 @@ void CommissionMemberPanel::OnInit()
 {
     auto mainGroup = interactionManager->MakeInteractionGroup("main");
 
-    mainGroup->AddInteraction("Bekleyen Basvurulari Listele", [&]() {
-        MenuManager::GetInstance().NavigateMenu<PendingApplicationMenu>();
-    });
+    mainGroup->AddInteraction("Bekleyen Basvurulari Listele", [&]()
+                              { MenuManager::GetInstance().NavigateMenu<PendingApplicationMenu>(); });
 
-    mainGroup->AddInteraction("Sonlandirma Taleplerini Listele", [&]() {
-        MenuManager::GetInstance().NavigateMenu<PendingTerminationsMenu>(); 
-    });
+    mainGroup->AddInteraction("Sonlandirma Taleplerini Listele", [&]()
+                              { MenuManager::GetInstance().NavigateMenu<PendingTerminationsMenu>(); });
 
-    mainGroup->AddInteraction("Staj Degerlendirmesi Yap", [&]() {
-        MenuManager::GetInstance().NavigateMenu<ReviewInternshipListMenu>();
-    });
+    mainGroup->AddInteraction("Staj Degerlendirmesi Yap", [&]()
+                              { MenuManager::GetInstance().NavigateMenu<ReviewInternshipListMenu>(); });
 
-    mainGroup->AddInteraction("Staj Sonuclarini Listele", [&]() {});
+    mainGroup->AddInteraction("Staj Sonuclarini Listele", [&]()
+                              { MenuManager::GetInstance().NavigateMenu<InternshipResultListMenu>(); });
 
     mainGroup->AddInteraction("Hesaptan Cik", [&]()
                               { Logout(); });

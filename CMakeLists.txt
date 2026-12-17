@@ -23,6 +23,7 @@ include_directories(
     src/Menu/ReviewInternshipListMenu
     src/Menu/PendingTerminationsMenu
     src/Menu/ReviewInternshipMenu
+    src/Menu/InternshipResultListMenu
     src/HasPayload
     src/Payload
     src/Payload/InternshipApplicationDetailsPayload

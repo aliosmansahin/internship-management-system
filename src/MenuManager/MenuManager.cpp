@@ -130,6 +130,7 @@ template void MenuManager::NavigateMenu<TerminationDetailsMenu>(std::shared_ptr<
 template void MenuManager::NavigateMenu<ReviewInternshipListMenu>();
 template void MenuManager::NavigateMenu<PendingTerminationsMenu>();
 template void MenuManager::NavigateMenu<ReviewInternshipMenu>(std::shared_ptr<Payload> payload);
+template void MenuManager::NavigateMenu<InternshipResultListMenu>();
 
 template void MenuManager::NavigateReplacementMenu<StudentPanel>();
 template void MenuManager::NavigateReplacementMenu<CommissionMemberPanel>();

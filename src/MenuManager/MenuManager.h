@@ -19,6 +19,7 @@
 #include "ReviewInternshipListMenu.h"
 #include "PendingTerminationsMenu.h"
 #include "ReviewInternshipMenu.h"
+#include "InternshipResultListMenu.h"
 
 #include "IHasPayload.h"
 

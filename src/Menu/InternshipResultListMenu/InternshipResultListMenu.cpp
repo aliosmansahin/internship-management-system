@@ -14,7 +14,8 @@ void InternshipResultListMenu::OnInit()
     SetInteractionLabelCallback([](InternshipResultListData data)
                                 { return data.title; });
 
-    SetInteractionActionCallback([](InternshipResultListData data) { /*MenuManager::GetInstance().NavigateMenu<InternshipResultMenu>(std::make_shared<InternshipResultPayload>(data.id));*/ });
+    SetInteractionActionCallback([](InternshipResultListData data)
+                                 { MenuManager::GetInstance().NavigateMenu<InternshipResultMenu>(std::make_shared<InternshipResultPayload>(data.id)); });
 
     StartHasListing();
 

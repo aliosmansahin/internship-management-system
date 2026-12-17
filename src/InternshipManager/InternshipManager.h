@@ -15,8 +15,11 @@
 #include "InternshipApplicationInputData.h"
 
 #include "InternshipTerminationListData.h"
+#include "InternshipTerminationData.h"
 
 #include "InternshipReviewListData.h"
+
+#include "InternshipResultData.h"
 
 #include "DiagnosticCollector.h"
 

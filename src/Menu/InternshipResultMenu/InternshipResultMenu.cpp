@@ -19,20 +19,22 @@ void InternshipResultMenu::OnInit()
         succeedToGetResultData = false;
     }
 
-    try
+    bool isCommissionMember = SessionManager::GetInstance().HasLoggedInAsCommissionMember();
+    if (isCommissionMember)
     {
-        reviewData = InternshipManager::GetInstance().GetInternshipReviewFromId(appId);
+        try
+        {
+            reviewData = InternshipManager::GetInstance().GetInternshipReviewFromId(appId);
 
-        succeedToGetReviewData = true;
-    }
-    catch (InternshipManagerErrorCodes error)
-    {
-        succeedToGetReviewData = false;
+            succeedToGetReviewData = true;
+        }
+        catch (InternshipManagerErrorCodes error)
+        {
+            succeedToGetReviewData = false;
+        }
     }
 
     EnableContentSection();
-
-    bool isCommissionMember = SessionManager::GetInstance().HasLoggedInAsCommissionMember();
 
     auto mainGroup = interactionManager->MakeInteractionGroup("main");
 
@@ -57,7 +59,35 @@ void InternshipResultMenu::OnShowContent()
 
     if (succeedToGetResultData && (!isCommissionMember || succeedToGetReviewData))
     {
-        /* TODO: Write data */
+        std::cout << "--- STAJ DEGERLENDIRME SONUCU ---" << std::endl;
+        WriteField("Ogrenci No", resultData.studentId);
+        WriteField("Ad Soyad", resultData.firstName + " " + resultData.lastName);
+        WriteField("Kurum", resultData.firmName);
+        std::cout << std::endl;
+        WriteField("Basvurulan Gun", resultData.appliedDays);
+        WriteField("Hesaplanan Is Gunu", resultData.calculatedDays);
+        WriteField("Fiili Staj Gunu", resultData.actualDays);
+        std::cout << std::endl;
+        WriteField("Kabul Edilen Gun", resultData.acceptedDays);
+        std::cout << std::endl;
+        WriteField("Durum", InternshipManager::ApplicationStatusToString(InternshipApplicationStatus::REVIEWED));
+        std::cout << "---------------------------------------------------------" << std::endl;
+
+        if (isCommissionMember)
+        {
+            /* View more data */
+            std::cout << "--- STAJ DEGERLENDIRME VERILERI ---" << std::endl;
+            WriteField("Proje Puani", reviewData.projectScore);
+            WriteField("Duzen Puani", reviewData.designScore);
+            WriteField("Sunum Puani", reviewData.presentationScore);
+            WriteField("Icerik Puani", reviewData.contentScore);
+            WriteField("Mulakat Puani", reviewData.interviewScore);
+            std::cout << std::endl;
+            WriteField("Firma Puani", reviewData.firmScore);
+            std::cout << std::endl;
+            WriteField("Toplam Puan", reviewData.totalScore);
+            std::cout << "---------------------------------------------------------" << std::endl;
+        }
     }
     else if (!succeedToGetResultData)
     {

@@ -33,7 +33,7 @@ private:
     }
 
 public:
-    InternshipId GetInternshipId() { return internshipId; }
+    InternshipId GetInternshipId() const { return internshipId; }
 
     friend class InternshipManager;
 

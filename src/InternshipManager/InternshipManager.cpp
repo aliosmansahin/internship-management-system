@@ -333,8 +333,27 @@ std::vector<InternshipTerminationListData> InternshipManager::GetInternshipTermi
 
 std::vector<InternshipResultListData> InternshipManager::GetInternshipResultsForListing() const
 {
-    /* TODO: Implement this */
-    return std::vector<InternshipResultListData>();
+    /*
+        Handling the results via listing requires application for checking status,
+        so returns the ResultListData but uses the applications
+    */
+
+    /* Get current student to take applications of */
+    StudentId studentId = GetStudentIdFromSession();
+
+    /* A minimal data of internship applications for listing */
+    std::vector<InternshipResultListData> data;
+
+    for (const auto &[id, application] : internshipApplications)
+    {
+        /* Qualified statuses for applications */
+        if (application->studentId != studentId || application->status != InternshipApplicationStatus::REVIEWED)
+            continue;
+
+        data.push_back({application->firmName, id});
+    }
+
+    return data;
 }
 
 InternshipTerminationData InternshipManager::GetInternshipTerminationFromId(InternshipId appId) const

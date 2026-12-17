@@ -10,13 +10,7 @@
 
 #include "DTO/InternshipApplicationData.h"
 
-struct EditableField
-{
-    int id;
-    std::string label;
-    std::function<void()> printValue;
-    std::function<void()> editField;
-};
+#include "Helper/Field/EditableField.h"
 
 enum class HasApplicationFieldsMode
 {
@@ -53,8 +47,8 @@ protected:
 
 protected:
     void PrintFields();
-    void GetFields(); // NOTE: This works in the UPDATE mode too, but at most cases we will use it with CREATE mode - This gets the all initial field values
-    void SetFields(const InternshipApplicationData& data); // This sets all fields with the data given
+    void GetFields();                                      // NOTE: This works in the UPDATE mode too, but at most cases we will use it with CREATE mode - This gets the all initial field values
+    void SetFields(const InternshipApplicationData &data); // This sets all fields with the data given
 
 private:
     HasApplicationFieldsMode currentMode;

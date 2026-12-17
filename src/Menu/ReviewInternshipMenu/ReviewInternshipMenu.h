@@ -9,6 +9,8 @@
 
 #include "InternshipReviewPayload.h"
 
+#include "Helper/Field/EditableField.h"
+
 class ReviewInternshipMenu : public virtual Menu, public HasPayload<InternshipReviewPayload>
 {
 public:
@@ -21,6 +23,17 @@ public:
 
 private:
     void ReviewInternship();
+    void SendReview();
+
+private:
+    void InitFields();
+    void GetInputs();
+    void EditInputs();
+    void PrintInputs();
+    void ConfirmInputs();
+
+private:
+    double GetScoreFromUser(const std::string &label);
 
 private:
     InternshipApplicationData applicationData;
@@ -29,4 +42,14 @@ private:
 private:
     bool succeedToGetApplication;
     bool succeedToGetTermination;
+
+private:
+    std::vector<EditableField> fields;
+
+private:
+    double projectScore;
+    double designScore;
+    double presentationScore;
+    double contentScore;
+    double interviewScore;
 };

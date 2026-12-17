@@ -37,6 +37,9 @@ void ReviewInternshipMenu::OnInit()
 
     if (succeedToGetApplication && succeedToGetTermination)
     {
+        /* Initialize fields */
+        InitFields();
+
         if (applicationData.status == InternshipApplicationStatus::ENDING_APPROVED)
         {
             mainGroup->AddInteraction("Degerlendirme Yap", [&]()
@@ -121,7 +124,139 @@ void ReviewInternshipMenu::OnShowContent()
     }
 }
 
+void ReviewInternshipMenu::InitFields()
+{
+    fields = {
+        {1, "Proje Puani",
+         [&]()
+         { std::cout << projectScore; },
+         [&]()
+         {
+             projectScore = GetScoreFromUser("Proje Puani");
+         }},
+        {2, "Duzen Puani",
+         [&]()
+         { std::cout << designScore; },
+         [&]()
+         {
+             designScore = GetScoreFromUser("Duzen Puani");
+         }},
+        {3, "Sunum Puani",
+         [&]()
+         { std::cout << presentationScore; },
+         [&]()
+         {
+             presentationScore = GetScoreFromUser("Sunum Puani");
+         }},
+        {4, "Icerik Puani",
+         [&]()
+         { std::cout << contentScore; },
+         [&]()
+         {
+             contentScore = GetScoreFromUser("Icerik Puani");
+         }},
+        {5, "Mulakat Puani",
+         [&]()
+         { std::cout << interviewScore; },
+         [&]()
+         {
+             interviewScore = GetScoreFromUser("Mulakat Puani");
+         }},
+    };
+}
+
 void ReviewInternshipMenu::ReviewInternship()
 {
-    /* TODO: Implement this */
+    std::cout << std::endl;
+    std::cout << "Puanlari girin." << std::endl
+              << std::endl;
+
+    GetInputs();
+
+    ConfirmInputs();
+}
+
+void ReviewInternshipMenu::SendReview()
+{
+    /*
+        TODO: Sending review
+    */
+
+    std::cout << "Staj degerlendirildi!" << std::endl;
+
+    auto doneGroup = interactionManager->MakeInteractionGroup("done");
+
+    interactionManager->UseNextGroup("done");
+}
+
+void ReviewInternshipMenu::GetInputs()
+{
+    for (const auto &field : fields)
+    {
+        field.editField();
+    }
+}
+
+void ReviewInternshipMenu::EditInputs()
+{
+    std::cout << std::endl;
+    std::cout << "----- Degerlendirmeyi Duzenle -----" << std::endl;
+    std::cout << "Duzenlemek istediginiz puani basindaki sayiyi secerek guncelleyin." << std::endl;
+
+    auto fieldsGroup = interactionManager->MakeInteractionGroup("fields", false);
+    fieldsGroup->AddInteraction("Tamam", [&]()
+                                { ConfirmInputs(); });
+
+    for (const auto &field : fields)
+    {
+        fieldsGroup->AddInteraction(field.label, [&]()
+                                    {
+                                        field.editField();
+                                        EditInputs(); // Recursive call to get another edit input
+                                    });
+    }
+
+    interactionManager->UseNextGroup("fields");
+}
+
+void ReviewInternshipMenu::PrintInputs()
+{
+    for (const auto &field : fields)
+    {
+        std::cout << field.label << ": ";
+        field.printValue();
+        std::cout << std::endl;
+    }
+}
+
+void ReviewInternshipMenu::ConfirmInputs()
+{
+    std::cout << std::endl;
+
+    std::cout << "------ DEGERLENDIRME TASLAGI ------" << std::endl;
+
+    PrintInputs();
+
+    auto confirmGroup = interactionManager->MakeInteractionGroup("confirm");
+    confirmGroup->AddInteraction("Puanlari Duzenle", [&]()
+                                 { EditInputs(); });
+    confirmGroup->AddInteraction("Puanlari Onayla", [&]()
+                                 { SendReview(); });
+
+    interactionManager->UseNextGroup("confirm");
+}
+
+double ReviewInternshipMenu::GetScoreFromUser(const std::string &label)
+{
+    while (true)
+    {
+        double score = GetInputFromUser<double>(label + " (0 - 100)");
+        if (score < 0 || score > 100)
+        {
+            std::cout << "Gecersiz puan girildi!" << std::endl;
+            continue;
+        }
+
+        return score;
+    }
 }

@@ -663,8 +663,32 @@ std::vector<InternshipTerminationListData> InternshipManager::GetAllPendingTermi
 
 std::vector<InternshipResultListData> InternshipManager::GetAllReviewedInternships() const
 {
-    // TODO: Implement this
-    return std::vector<InternshipResultListData>();
+    if (!SessionManager::GetInstance().HasLoggedInAsCommissionMember() ||
+        !SessionManager::GetInstance().GetLoggedInCommissionMember())
+        DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::UNAUTHORIZED);
+
+    std::vector<InternshipResultListData> data;
+
+    for (const auto &[id, application] : internshipApplications)
+    {
+        if (!application || application->status != InternshipApplicationStatus::REVIEWED)
+            continue;
+
+        /* Get student name and insert it into title of data to be respond */
+        StudentData student = DataGetter::GetStudentFromId(application->studentId);
+
+        if (student.studentId == -1)
+        {
+            // Send the data with a student could not get indicator
+            data.push_back({"_STUDENT_NOT_FOUND_", id});
+        }
+        else
+        {
+            data.push_back({student.studentFirstName + " " + student.studentLastName, id});
+        }
+    }
+
+    return data;
 }
 
 TestResult InternshipManager::TestInternshipApplicationInputsForCreating(const std::string &firmName, const std::string &firmAddress, const std::string &serviceField, unsigned long long phoneNumber, const std::string &email, const std::string &website, const std::string &authorizedPersonFullname, const std::string &authorizedPersonDuty, const std::string &authorizedPersonEmail, const std::string &authorizedPersonTitle, bool rdActivityStatus, bool saturdayWorkStatus, const Date &internshipStart, const Date &internshipEnd, int requestedDays)

@@ -249,7 +249,7 @@ public:
         case InternshipApplicationStatus::ENDING_RETURNED:
             return "SONLANDIRMA_IADE";
         case InternshipApplicationStatus::REVIEWED:
-            return "DEGERLENDIRILDI";
+            return "STAJ_DEGERLENDIRILDI";
         default:
             return "BILINMIYOR";
         }

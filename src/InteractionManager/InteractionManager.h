@@ -8,7 +8,11 @@
 class InteractionManager
 {
 public:
-	InteractionManager() { requestedGroup = ""; };
+	InteractionManager()
+	{
+		requestedGroup = "";
+		handledRequestFirstTime = true;
+	};
 	~InteractionManager() = default;
 
 public:

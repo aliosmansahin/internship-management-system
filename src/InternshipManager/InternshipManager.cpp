@@ -1053,7 +1053,18 @@ StudentId InternshipManager::GetStudentIdFromSession() const
 
 int InternshipManager::GetStudentSemesterCountFromSession() const
 {
+    if (!SessionManager::GetInstance().HasLoggedInAsStudent())
+    {
+        DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::UNAUTHORIZED);
+        DIAGNOSTIC_TERMINATE();
+    }
+
     const Student *student = SessionManager::GetInstance().GetLoggedInStudent();
+    if (!student)
+    {
+        DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::UNAUTHORIZED);
+        DIAGNOSTIC_TERMINATE();
+    }
 
     int semesterCount = student->GetSemesterCount();
     return semesterCount;

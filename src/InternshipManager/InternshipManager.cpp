@@ -1279,22 +1279,23 @@ void InternshipManager::CheckFirmAllowed(const InternshipApplicationInputData &d
     }
 
     /* Checks for calculated total days for this firm */
+    /* (previousTotal + current >) */
     if (data.rdActivityStatus)
     {
         /* R&D -> 60 days allowed */
 
-        if (companyTotalDays > 60)
+        if ((companyTotalDays + calculatedWorkdays) > 60)
             DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::RND_COMPANY_60_DAYS_EXCEEDED);
     }
     else
     {
         /* Regular -> 40 days allowed */
 
-        if (companyTotalDays > 40)
+        if ((companyTotalDays + calculatedWorkdays) > 40)
             DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::SAME_COMPANY_40_DAYS_EXCEEDED);
     }
 
     /* Check for the number of internship days for this student */
-    if (totalInternshipDays > 60)
+    if ((totalInternshipDays + calculatedWorkdays) > 60)
         DIAGNOSTIC_ADD(warningCollector, InternshipManagerWarningCodes::MAXIMUM_60_DAYS_EXCEEDED);
 }

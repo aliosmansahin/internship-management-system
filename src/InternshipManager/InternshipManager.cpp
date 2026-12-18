@@ -217,7 +217,10 @@ std::vector<InternshipApplicationListData> InternshipManager::GetInternshipAppli
 
     for (const auto &[id, application] : internshipApplications)
     {
-        if (application->studentId != studentId)
+        if (application->studentId != studentId ||
+            (application->status != InternshipApplicationStatus::APPLICATION_PENDING &&
+             application->status != InternshipApplicationStatus::APPLICATION_RETURNED &&
+             application->status != InternshipApplicationStatus::APPLICATION_APPROVED))
             continue;
 
         data.push_back({application->firmName, id});

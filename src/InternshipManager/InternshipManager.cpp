@@ -1047,12 +1047,18 @@ InternshipId InternshipManager::GenerateUniqueApplicationId() const
 StudentId InternshipManager::GetStudentIdFromSession() const
 {
     if (!SessionManager::GetInstance().HasLoggedInAsStudent())
+    {
         DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::UNAUTHORIZED);
+        DIAGNOSTIC_TERMINATE();
+    }
 
     const Student *student = SessionManager::GetInstance().GetLoggedInStudent();
 
     if (!student)
+    {
         DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::UNAUTHORIZED);
+        DIAGNOSTIC_TERMINATE();
+    }
 
     StudentId studentId = student->GetStudentId();
     return studentId;

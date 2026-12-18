@@ -30,18 +30,18 @@
 // Starts a do while statement to break it,
 // use with DIAGNOSTIC_TERMINATE(), and DIAGNOSTIC_DEFINE_END()
 #define DIAGNOSTIC_DEFINE_BEGIN() \
-    do                            \
+    try                           \
     {
 
 // Jumps the end of the diagnostic logic (where we get the list of diagnostics), breaks the do while
 // must use DIAGNOSTIC_DEFINE_END()
-#define DIAGNOSTIC_TERMINATE() break
+#define DIAGNOSTIC_TERMINATE() throw "termination"
 
 // This macro completes the do while statement to directly terminate the diagnostic logic,
 // use with DIAGNOSTIC_TERMINATE()
 #define DIAGNOSTIC_DEFINE_END() \
     }                           \
-    while (false)
+    catch (const std::string &) {}
 
 // This returns the diagnostics records, for better code reading
 #define DIAGNOSTIC_GET(global) global->GetDiagnostics();

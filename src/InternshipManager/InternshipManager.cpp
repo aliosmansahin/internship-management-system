@@ -51,7 +51,7 @@ InternshipApplicationData InternshipManager::CreateInternshipApplication(
     {
         calculatedWorkdays = WorkdayCalculator::CalculateWorkdayCountBetweenDates(internshipStart, internshipEnd, !saturdayWorkStatus);
     }
-    catch (std::exception e)
+    catch (const std::exception &e)
     {
         DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::INVALID_DATE_RANGE);
     }
@@ -144,7 +144,7 @@ InternshipApplicationData InternshipManager::UpdateInternshipApplication(
     {
         calculatedWorkdays = WorkdayCalculator::CalculateWorkdayCountBetweenDates(internshipStart, internshipEnd, !saturdayWorkStatus);
     }
-    catch (std::exception e)
+    catch (const std::exception &e)
     {
         DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::INVALID_DATE_RANGE);
     }
@@ -742,7 +742,7 @@ TestResult InternshipManager::TestInternshipApplicationInputsForCreating(const s
     {
         calculatedWorkdays = WorkdayCalculator::CalculateWorkdayCountBetweenDates(internshipStart, internshipEnd, !saturdayWorkStatus);
     }
-    catch (std::exception e)
+    catch (const std::exception &e)
     {
         DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::INVALID_DATE_RANGE);
     }
@@ -816,7 +816,7 @@ TestResult InternshipManager::TestInternshipApplicationInputsForUpdating(Interns
     {
         calculatedWorkdays = WorkdayCalculator::CalculateWorkdayCountBetweenDates(internshipStart, internshipEnd, !saturdayWorkStatus);
     }
-    catch (std::exception e)
+    catch (const std::exception &e)
     {
         DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::INVALID_DATE_RANGE);
     }

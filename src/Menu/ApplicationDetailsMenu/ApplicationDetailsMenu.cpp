@@ -39,14 +39,15 @@ void ApplicationDetailsMenu::OnInit()
         InitHasApplicationFields(HasApplicationFieldsMode::UPDATE);
         SetFields(data);
 
-        if (data.status == InternshipApplicationStatus::APPLICATION_RETURNED)
+        if (SessionManager::GetInstance().HasLoggedInAsStudent() &&
+            data.status == InternshipApplicationStatus::APPLICATION_RETURNED)
         {
             mainGroup->AddInteraction("Duzenle ve Tekrar Gonder", [&]()
                                       { EditApplicationFields(); });
         }
 
-        if (data.status == InternshipApplicationStatus::APPLICATION_PENDING &&
-            SessionManager::GetInstance().HasLoggedInAsCommissionMember())
+        if (SessionManager::GetInstance().HasLoggedInAsCommissionMember() &&
+            data.status == InternshipApplicationStatus::APPLICATION_PENDING)
         {
             mainGroup->AddInteraction("Onayla", [&]()
                                       { ApproveInternshipApplication(); });

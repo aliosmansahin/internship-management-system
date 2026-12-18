@@ -59,7 +59,7 @@ protected:
 public:
     // titleWidth: -1 means to use labelWidth
     template <typename T>
-    void WriteField(const std::string& title, const T& value, int titleWidth = -1, const std::string& suffix = "", bool is_right = false);
+    void WriteField(const std::string &title, const T &value, int titleWidth = -1, const std::string &suffix = "", bool is_right = false);
 
 protected:
     /* Utils for menus */
@@ -67,24 +67,28 @@ protected:
     T GetInputFromUser(const std::string &label)
     {
         // Do not want to instantiate explicitly, so the body is in the header
-        
+
         return GetLabeledInput<T>(label + ": ");
     }
 
 private:
     template <typename T>
-    T GetLabeledInput(const std::string& label) {
+    T GetLabeledInput(const std::string &label)
+    {
         T input;
 
-        while (true) {
+        while (true)
+        {
             std::cout << label;
-            if (!(std::cin >> input)) {
+            if (!(std::cin >> input))
+            {
                 std::cout << "Gecersiz veri girildi!" << std::endl;
                 std::cin.clear();
                 std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
                 continue;
             }
-            else {
+            else
+            {
                 std::cin.clear();
                 std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n'); // To prevent next getlines instantly take \n as input
 
@@ -124,9 +128,10 @@ template <>
 inline Date Menu::GetInputFromUser<Date>(const std::string &label)
 {
     Date date;
-    while (true) {
+    while (true)
+    {
         std::string input;
-        
+
         std::cout << label << " | (GG.AA.YYYY): ";
         std::cin >> input; // We are using string here, so we do not have to use GetLabeledInput here
 
@@ -134,10 +139,12 @@ inline Date Menu::GetInputFromUser<Date>(const std::string &label)
         std::cin.clear();
         std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
 
-        try {
+        try
+        {
             date = Date(input); // Date constructor might throw an exception, so we are catching it here
         }
-        catch (std::invalid_argument err) {
+        catch (const std::exception &err)
+        {
             std::cout << "Gecersiz tarih girildi. Tekrar deneyin!" << std::endl;
             continue;
         }
@@ -148,9 +155,10 @@ inline Date Menu::GetInputFromUser<Date>(const std::string &label)
 }
 
 template <typename T>
-inline void Menu::WriteField(const std::string& title, const T& value, int titleWidth, const std::string& suffix, bool is_right)
+inline void Menu::WriteField(const std::string &title, const T &value, int titleWidth, const std::string &suffix, bool is_right)
 {
-    if (titleWidth == -1) titleWidth = labelWidth;
+    if (titleWidth == -1)
+        titleWidth = labelWidth;
 
     std::cout << std::setw(titleWidth) << (is_right ? std::right : std::left) << title << ": " << value;
 

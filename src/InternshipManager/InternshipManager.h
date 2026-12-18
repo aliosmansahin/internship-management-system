@@ -181,7 +181,7 @@ public:
         case InternshipManagerErrorCodes::CALCULATED_DAYS_UNEVEN:
             return "Hesaplanan gun ile talep edilen gun sayisi ayni degildir.";
         case InternshipManagerErrorCodes::DEGREE_NOT_FINISHED:
-            return "Ogrenci 4 yillik egitimini bitirmemistir.";
+            return "Ogrenci 2 yillik egitimini bitirmemistir.";
         case InternshipManagerErrorCodes::MINIMUM_10_DAYS_UNMET:
             return "En az 10 gunluk olan staj suresi doldurulmamistir.";
         case InternshipManagerErrorCodes::SAME_COMPANY_40_DAYS_EXCEEDED:
@@ -215,7 +215,7 @@ public:
         {
         /* Internship Application */
         case InternshipManagerWarningCodes::TERM_TIME_INTERNSHIP_DETECTED:
-            return "Girilen tarih araligi tatil donemindedir veya istisnai olmayabilir.";
+            return "Girilen tarih araligi tatil doneminde degildir veya istisnai olmayabilir.";
         case InternshipManagerWarningCodes::MAXIMUM_60_DAYS_EXCEEDED:
             return "En cok 60 gun olan zorunlu staj suresi gecilmistir.";
         case InternshipManagerWarningCodes::MISSING_QUALIFIED_ENGINEER:

@@ -198,6 +198,8 @@ InternshipApplicationData InternshipManager::UpdateInternshipApplication(
 
     iter->second->requestedDays = requestedDays;
 
+    iter->second->calculatedWorkDays = calculatedWorkdays;
+
     /* Switch back to pending status after editing the application */
     iter->second->status = InternshipApplicationStatus::APPLICATION_PENDING;
     iter->second->rejectionReason = "";

@@ -1221,11 +1221,11 @@ void InternshipManager::CheckFirmAllowed(const InternshipApplicationInputData &d
     }
 
     constexpr std::array<std::string_view, 5> qualifiedRoles = {
-        "Bilgisayar Muhendisligi",
-        "Yazilim Muhendisligi",
-        "Elektronik Muhendisligi",
-        "Elektrik-Elektronik Muhendisligi",
-        "Elektronik-Haberlesme Muhendisligi"};
+        "Bilgisayar Muhendisi",
+        "Yazilim Muhendisi",
+        "Elektronik Muhendisi",
+        "Elektrik-Elektronik Muhendisi",
+        "Elektronik-Haberlesme Muhendisi"};
 
     bool bulunduMu = false;
 

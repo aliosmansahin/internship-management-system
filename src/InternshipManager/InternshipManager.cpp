@@ -970,7 +970,7 @@ void InternshipManager::LoadAllInternshipApplications()
         return;
 
     /* This sequence requires the input file guarantee, last line of file is empty line */
-    while (!handler.IsEndOfFile())
+    while (!handler.IsEndOfFile() && !handler.IsNextReadLineEmpty())
     {
         /* Create the internship application, after that, use all data until reaching empty line */
         std::unique_ptr<InternshipApplication> internshipApplication(new InternshipApplication(handler));
@@ -996,7 +996,6 @@ void InternshipManager::LoadAllInternshipTerminations()
         std::unique_ptr<InternshipTermination> internshipTermination(new InternshipTermination(handler));
 
         internshipTerminations.insert({internshipTermination->GetInternshipId(), std::move(internshipTermination)});
-        ;
     }
 }
 
@@ -1008,7 +1007,7 @@ void InternshipManager::LoadAllInternshipReviews()
         return;
 
     /* This sequence requires the input file guarantee, last line of file is empty line */
-    while (!handler.IsEndOfFile())
+    while (!handler.IsEndOfFile() && !handler.IsNextReadLineEmpty())
     {
         /* Create the internship application, after that, use all data until reaching empty line */
         std::unique_ptr<InternshipReview> internshipReview(new InternshipReview(handler));
@@ -1025,7 +1024,7 @@ void InternshipManager::LoadAllInternshipResults()
         return;
 
     /* This sequence requires the input file guarantee, last line of file is empty line */
-    while (!handler.IsEndOfFile())
+    while (!handler.IsEndOfFile() && !handler.IsNextReadLineEmpty())
     {
         /* Create the internship application, after that, use all data until reaching empty line */
         std::unique_ptr<InternshipResult> internshipResult(new InternshipResult(handler));

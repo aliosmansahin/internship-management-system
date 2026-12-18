@@ -56,6 +56,7 @@ include_directories(
     src/SemesterHandler
     src/Types
     src/InternshipResultCalculator
+    src/PhoneNumber
 )
 
 file(GLOB_RECURSE SOURCES 

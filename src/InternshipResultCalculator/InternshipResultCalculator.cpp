@@ -7,6 +7,7 @@ InternshipCalculationResult InternshipResultCalculator::CalculateInternshipResul
                                                                                                    double interviewScore,
                                                                                                    double firmScore,
                                                                                                    unsigned int actualInternshipDays,
+                                                                                                   unsigned int requestedInternshipDays,
                                                                                                    unsigned int calculatedInternshipDays) noexcept
 {
     double totalScore = 0.15 * projectScore +
@@ -17,9 +18,10 @@ InternshipCalculationResult InternshipResultCalculator::CalculateInternshipResul
                         0.2 * firmScore;
 
     /* Select the minimum one */
-    unsigned int minInternshipDays = actualInternshipDays < calculatedInternshipDays
-                                         ? actualInternshipDays
-                                         : calculatedInternshipDays;
+    unsigned int minActualAndCalculatedDays = actualInternshipDays < calculatedInternshipDays
+                                                  ? actualInternshipDays
+                                                  : calculatedInternshipDays;
+    unsigned int minInternshipDays = minActualAndCalculatedDays < requestedInternshipDays ? minActualAndCalculatedDays : requestedInternshipDays;
 
     unsigned int acceptedDays = static_cast<unsigned int>(static_cast<double>(totalScore * minInternshipDays) / 100.0);
 

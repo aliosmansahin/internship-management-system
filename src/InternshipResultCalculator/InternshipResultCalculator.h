@@ -19,5 +19,6 @@ public:
                                                                                   double interviewScore,
                                                                                   double firmScore,
                                                                                   unsigned int actualInternshipDays,
+                                                                                  unsigned int requestedInternshipDays,
                                                                                   unsigned int calculatedInternshipDays) noexcept;
 };

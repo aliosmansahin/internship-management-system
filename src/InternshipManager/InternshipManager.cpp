@@ -590,6 +590,7 @@ void InternshipManager::ReviewInternship(InternshipId internshipId,
     /* Get additional data */
     double firmScore = termIter->second->firmScore;
     unsigned int actualInternshipDays = termIter->second->actualInternshipDays;
+    unsigned int requestedInternshipDays = appIter->second->requestedDays;
     unsigned int calculatedInternshipDays = appIter->second->calculatedWorkDays; // Calculated and approved day count must be the same
 
     /*
@@ -604,6 +605,7 @@ void InternshipManager::ReviewInternship(InternshipId internshipId,
                                                                                interviewScore,
                                                                                firmScore,
                                                                                actualInternshipDays,
+                                                                               requestedInternshipDays,
                                                                                calculatedInternshipDays);
 
     /* Create review object */

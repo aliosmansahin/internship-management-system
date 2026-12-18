@@ -934,14 +934,14 @@ void InternshipManager::ApproveInternshipApplication(InternshipId appId) const
 
     auto iter = internshipApplications.find(appId);
 
-    if (iter != internshipApplications.end())
-    {
-        if (iter->second->status != InternshipApplicationStatus::APPLICATION_PENDING)
-            DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::NOTFOUND404);
-        iter->second->status = InternshipApplicationStatus::APPLICATION_APPROVED;
+    if (iter == internshipApplications.end() || !iter->second || !iter->second.get())
+        DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::NOTFOUND404);
 
-        iter->second->rejectionReason = "";
-    }
+    if (iter->second->status != InternshipApplicationStatus::APPLICATION_PENDING)
+        DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::NOTFOUND404);
+
+    iter->second->status = InternshipApplicationStatus::APPLICATION_APPROVED;
+    iter->second->rejectionReason = "";
 }
 
 InternshipManager::InternshipManager()

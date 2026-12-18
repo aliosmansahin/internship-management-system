@@ -10,10 +10,12 @@ StudentData DataGetter::GetStudentFromId(StudentId studentId)
 	/* This method can only be called with a commission member session, or a student session that is calling its own student data */
 	bool isCommissionMember = SessionManager::GetInstance().HasLoggedInAsCommissionMember() && SessionManager::GetInstance().GetLoggedInCommissionMember();
 	bool studentAllowed = false;
-	if (SessionManager::GetInstance().HasLoggedInAsStudent()) {
-		const Student* student = SessionManager::GetInstance().GetLoggedInStudent();
+	if (SessionManager::GetInstance().HasLoggedInAsStudent())
+	{
+		const Student *student = SessionManager::GetInstance().GetLoggedInStudent();
 
-		if (student) {
+		if (student)
+		{
 			studentAllowed = (studentId == student->GetStudentId());
 		}
 	}
@@ -32,7 +34,7 @@ StudentData DataGetter::GetStudentFromId(StudentId studentId)
 	if (!handler.IsOpen())
 		return {};
 
-	while (!handler.IsEndOfFile())
+	while (!handler.IsEndOfFile() && !handler.IsNextReadLineEmpty())
 	{
 		if (handler.ReadNext<StudentId>() == studentId)
 		{

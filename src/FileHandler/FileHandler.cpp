@@ -135,6 +135,7 @@ T FileHandler::GetFrontFromQueue()
 
     if (!(ss >> value))
     {
+        readBuffer.pop();
         return T();
     }
 

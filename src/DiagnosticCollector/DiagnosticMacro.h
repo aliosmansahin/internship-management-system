@@ -13,6 +13,9 @@
 // This macro adds the diag value into its own DiagnosticCollector with a given type of diag
 #define DIAGNOSTIC_ADD(ptr, diag) DiagnosticCollector<decltype(diag)>::SafeAdd(ptr, diag)
 
+// This macro throws the diag directly
+#define DIAGNOSTIC_THROW(diag) throw diag
+
 // Those next two macros initialize the local collector and updating the global one.
 // While destructing, it deletes the dangling pointer of global one.
 #define DIAGNOSTIC_INIT(type, global)                              \
@@ -23,6 +26,22 @@
 #define DIAGNOSTIC_INIT_THROWS(type, global)                             \
     DiagnosticCollector<type> DIAG_CONCAT(_diag_local_, __LINE__)(true); \
     ScopeGuard<DiagnosticCollector<type>> DIAG_CONCAT(_diag_guard_, __LINE__)(global, DIAG_CONCAT(_diag_local_, __LINE__))
+
+// Starts a do while statement to break it,
+// use with DIAGNOSTIC_TERMINATE(), and DIAGNOSTIC_DEFINE_END()
+#define DIAGNOSTIC_DEFINE_BEGIN() \
+    do                            \
+    {
+
+// Jumps the end of the diagnostic logic (where we get the list of diagnostics), breaks the do while
+// must use DIAGNOSTIC_DEFINE_END()
+#define DIAGNOSTIC_TERMINATE() break
+
+// This macro completes the do while statement to directly terminate the diagnostic logic,
+// use with DIAGNOSTIC_TERMINATE()
+#define DIAGNOSTIC_DEFINE_END() \
+    }                           \
+    while (false)
 
 // This returns the diagnostics records, for better code reading
 #define DIAGNOSTIC_GET(global) global->GetDiagnostics();

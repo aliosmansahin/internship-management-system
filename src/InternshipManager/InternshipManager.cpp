@@ -250,7 +250,7 @@ InternshipApplicationData InternshipManager::GetInternshipApplicationFromId(Inte
         return LoadInternshipApplicationData(iter->second.get());
     }
 
-    throw InternshipManagerErrorCodes::NOTFOUND404;
+    DIAGNOSTIC_THROW(InternshipManagerErrorCodes::NOTFOUND404);
 }
 
 std::vector<InternshipApplicationListData> InternshipManager::GetAllPendingApplications() const
@@ -376,7 +376,7 @@ InternshipTerminationData InternshipManager::GetInternshipTerminationFromId(Inte
         return iter->second.get()->GetData();
     }
 
-    throw InternshipManagerErrorCodes::NOTFOUND404;
+    DIAGNOSTIC_THROW(InternshipManagerErrorCodes::NOTFOUND404);
 }
 
 InternshipResultData InternshipManager::GetInternshipResultFromId(InternshipId appId) const
@@ -399,7 +399,7 @@ InternshipResultData InternshipManager::GetInternshipResultFromId(InternshipId a
         return iter->second.get()->GetData();
     }
 
-    throw InternshipManagerErrorCodes::NOTFOUND404;
+    DIAGNOSTIC_THROW(InternshipManagerErrorCodes::NOTFOUND404);
 }
 
 InternshipReviewData InternshipManager::GetInternshipReviewFromId(InternshipId appId) const
@@ -419,7 +419,7 @@ InternshipReviewData InternshipManager::GetInternshipReviewFromId(InternshipId a
         return iter->second.get()->GetData();
     }
 
-    throw InternshipManagerErrorCodes::NOTFOUND404;
+    DIAGNOSTIC_THROW(InternshipManagerErrorCodes::NOTFOUND404);
 }
 
 void InternshipManager::SendTerminationToReview(InternshipId appId)
@@ -724,9 +724,14 @@ TestResult InternshipManager::TestInternshipApplicationInputsForCreating(const s
     /* Local warning list */
     DIAGNOSTIC_INIT(InternshipManagerWarningCodes, warningCollector);
 
+    DIAGNOSTIC_DEFINE_BEGIN();
+
     // The first check is the session, we can initially return if there is no proper session
     if (!SessionManager::GetInstance().HasLoggedInAsStudent() || !SessionManager::GetInstance().GetLoggedInStudent())
-        return TestResult{/*vector<InternshipManagerErrorCodes>*/ {InternshipManagerErrorCodes::UNAUTHORIZED}};
+    {
+        DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::UNAUTHORIZED);
+        DIAGNOSTIC_TERMINATE();
+    }
 
     Date applicationDate;
 
@@ -761,6 +766,8 @@ TestResult InternshipManager::TestInternshipApplicationInputsForCreating(const s
     // After run, a list of error will be able to get via the local error collector
     CheckForInternshipApplicationInputsForCreating(applicationInputData, applicationDate, calculatedWorkdays);
 
+    DIAGNOSTIC_DEFINE_END();
+
     // TODO: Prevent copying
     std::vector<InternshipManagerErrorCodes> errors = DIAGNOSTIC_GET(errorCollector);
     std::vector<InternshipManagerWarningCodes> warnings = DIAGNOSTIC_GET(warningCollector);
@@ -778,6 +785,8 @@ TestResult InternshipManager::TestInternshipApplicationInputsForUpdating(Interns
     /* Local warning list */
     DIAGNOSTIC_INIT(InternshipManagerWarningCodes, warningCollector);
 
+    DIAGNOSTIC_DEFINE_BEGIN();
+
     StudentId studentID = -1;
     try
     {
@@ -785,7 +794,8 @@ TestResult InternshipManager::TestInternshipApplicationInputsForUpdating(Interns
     }
     catch (InternshipManagerErrorCodes error)
     {
-        return TestResult{/*vector<InternshipManagerErrorCodes>*/ {InternshipManagerErrorCodes::UNAUTHORIZED}};
+        DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::UNAUTHORIZED);
+        DIAGNOSTIC_TERMINATE();
     }
 
     auto iter = internshipApplications.find(applicationIdToUpdate);
@@ -794,7 +804,10 @@ TestResult InternshipManager::TestInternshipApplicationInputsForUpdating(Interns
         !iter->second || !iter->second.get() ||
         iter->second->studentId != studentID ||
         iter->second->status != InternshipApplicationStatus::APPLICATION_RETURNED)
-        return TestResult{/*vector<InternshipManagerErrorCodes>*/ {InternshipManagerErrorCodes::NOTFOUND404}};
+    {
+        DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::NOTFOUND404);
+        DIAGNOSTIC_TERMINATE();
+    }
 
     int calculatedWorkdays = -1;
 
@@ -826,6 +839,8 @@ TestResult InternshipManager::TestInternshipApplicationInputsForUpdating(Interns
 
     CheckForInternshipApplicationInputsForUpdating(applicationInputData, calculatedWorkdays);
 
+    DIAGNOSTIC_DEFINE_END();
+
     std::vector<InternshipManagerErrorCodes> errors = DIAGNOSTIC_GET(errorCollector);
     std::vector<InternshipManagerWarningCodes> warnings = DIAGNOSTIC_GET(warningCollector);
 
@@ -842,19 +857,27 @@ TestResult InternshipManager::TestInternshipTermination(InternshipId application
     /* Local warning list */
     DIAGNOSTIC_INIT(InternshipManagerWarningCodes, warningCollector);
 
+    DIAGNOSTIC_DEFINE_BEGIN();
+
     StudentId studentId = GetStudentIdFromSession();
 
     auto termIter = internshipTerminations.find(applicationId);
     if (termIter == internshipTerminations.end() ||
         !termIter->second || !termIter->second.get() ||
         termIter->second->studentId != studentId)
+    {
         DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::NOTFOUND404);
+        DIAGNOSTIC_TERMINATE();
+    }
 
     auto appIter = internshipApplications.find(applicationId);
     if (appIter == internshipApplications.end() ||
         !appIter->second || !appIter->second.get() ||
         appIter->second->studentId != studentId)
+    {
         DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::NOTFOUND404);
+        DIAGNOSTIC_TERMINATE();
+    }
 
     if (!termIter->second->internshipLogbook)
         DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::INTERNSHIP_BOOK_NOT_SUBMITTED);
@@ -874,6 +897,8 @@ TestResult InternshipManager::TestInternshipTermination(InternshipId application
     */
     if (termIter->second->actualInternshipDays != appIter->second->requestedDays)
         DIAGNOSTIC_ADD(warningCollector, InternshipManagerWarningCodes::NOT_EQUAL_INTERNSHIP_DAYS);
+
+    DIAGNOSTIC_DEFINE_END(); // Will jump after termination
 
     std::vector<InternshipManagerErrorCodes> errors = DIAGNOSTIC_GET(errorCollector);
     std::vector<InternshipManagerWarningCodes> warnings = DIAGNOSTIC_GET(warningCollector);

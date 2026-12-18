@@ -43,6 +43,9 @@ Date::Date(const std::string &dd_mm_yyyy)
         if (currentChar == '.' || currentChar == '/')
         {
             formatMode++;
+            if (formatMode == 3)
+                throw std::invalid_argument("not dd./mm./yyyy format");
+
             continue;
         }
 

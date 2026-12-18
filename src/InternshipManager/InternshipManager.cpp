@@ -307,15 +307,14 @@ void InternshipManager::ReturnInternshipApplication(InternshipId appId, const st
 
     auto iter = internshipApplications.find(appId);
 
-    if (iter != internshipApplications.end())
-    {
-        if (iter->second->status != InternshipApplicationStatus::APPLICATION_PENDING)
-            DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::NOTFOUND404);
+    if (iter == internshipApplications.end() || !iter->second || !iter->second.get())
+        DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::NOTFOUND404);
 
-        iter->second->status = InternshipApplicationStatus::APPLICATION_RETURNED;
+    if (iter->second->status != InternshipApplicationStatus::APPLICATION_PENDING)
+        DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::NOTFOUND404);
 
-        iter->second->rejectionReason = rejectionReason;
-    }
+    iter->second->status = InternshipApplicationStatus::APPLICATION_RETURNED;
+    iter->second->rejectionReason = rejectionReason;
 }
 
 std::vector<InternshipTerminationListData> InternshipManager::GetInternshipTerminationsForListing() const

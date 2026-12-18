@@ -40,8 +40,10 @@ StudentData DataGetter::GetStudentFromId(StudentId studentId)
 		{
 			std::string firstName = handler.ReadNext<std::string>();
 			std::string lastName = handler.ReadNext<std::string>();
+			std::string major = handler.ReadNext<std::string>();
+			int semesterCount = handler.ReadNext<int>();
 
-			StudentData data{firstName, lastName, studentId};
+			StudentData data{firstName, lastName, major, semesterCount, studentId};
 
 			idToStudentMap.insert({studentId, data});
 

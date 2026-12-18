@@ -12,6 +12,7 @@ struct StudentData
 {
 	std::string studentFirstName;
 	std::string studentLastName;
+	std::string major;
+	int semesterCount;
 	StudentId studentId = -1; // Student id assignment is the main control check to if data was succeed to get
-						// TODO: Add other fields
 };

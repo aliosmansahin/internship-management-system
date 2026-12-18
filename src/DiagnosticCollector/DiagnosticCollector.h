@@ -45,5 +45,5 @@ private:
     std::vector<DiagnosticType> items;
 
 private:
-    bool throwWhenAdding; // TODO: Consider making it compile time calculated
+    bool throwWhenAdding;
 };

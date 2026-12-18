@@ -1112,11 +1112,14 @@ void InternshipManager::CheckForInternshipApplicationInputsForGeneralFields(cons
     if (semesterCount < 4)
         DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::DEGREE_NOT_FINISHED);
 
-    if (calculatedWorkdays < 10)
-        DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::MINIMUM_10_DAYS_UNMET);
+    if (calculatedWorkdays != -1)
+    {
+        if (calculatedWorkdays < 10)
+            DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::MINIMUM_10_DAYS_UNMET);
 
-    if (calculatedWorkdays != -1 && data.internshipStart.IsAfterOrSameAs(data.internshipEnd)) // If calculatedWorkdays is -1, we have already been added this error, because it has not been changed
-        DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::INVALID_DATE_RANGE);
+        if (data.internshipStart.IsAfterOrSameAs(data.internshipEnd)) // If calculatedWorkdays is -1, we have already been added this error, because it has not been changed
+            DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::INVALID_DATE_RANGE);
+    }
 
     CheckFirmAllowed(data, calculatedWorkdays); // Throws an error code if the check fails
 
@@ -1204,27 +1207,10 @@ void InternshipManager::CheckFirmAllowed(const InternshipApplicationInputData &d
 
     /* NOTE: This function only checks the names of the firms */
     /* NOTE II: This function only checks the reviewed amount of internship workdays */
-    /* NOTE III: This function firstly checks the workday count for only this application */
     /* NOTE 20... ??? */
 
     StudentId studentId = GetStudentIdFromSession();
     std::string firmToWork = data.firmName;
-
-    /* Checks for only this application */
-    if (data.rdActivityStatus)
-    {
-        /* R&D -> 60 days allowed */
-
-        if (calculatedWorkdays > 60)
-            DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::RND_COMPANY_60_DAYS_EXCEEDED);
-    }
-    else
-    {
-        /* Regular -> 40 days allowed */
-
-        if (calculatedWorkdays > 40)
-            DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::SAME_COMPANY_40_DAYS_EXCEEDED);
-    }
 
     constexpr std::array<std::string_view, 5> qualifiedRoles = {
         "Bilgisayar Muhendisi",
@@ -1247,6 +1233,10 @@ void InternshipManager::CheckFirmAllowed(const InternshipApplicationInputData &d
     {
         DIAGNOSTIC_ADD(warningCollector, InternshipManagerWarningCodes::MISSING_QUALIFIED_ENGINEER);
     }
+
+    /* Prevent unsigned int limits */
+    if (calculatedWorkdays <= 0)
+        return;
 
     /*
         For handing multi internship company day limits,
@@ -1286,20 +1276,25 @@ void InternshipManager::CheckFirmAllowed(const InternshipApplicationInputData &d
         companyTotalDays += reviewIter->second->acceptedDays; // Input firm
     }
 
-    /* Checks for calculated total days for this firm */
+    /* 1- Check for only this application */
+    /* 2- Check for calculated total days for this firm */
     /* (previousTotal + current >) */
     if (data.rdActivityStatus)
     {
         /* R&D -> 60 days allowed */
 
-        if ((companyTotalDays + calculatedWorkdays) > 60)
+        if (calculatedWorkdays > 60)
+            DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::RND_COMPANY_60_DAYS_EXCEEDED);
+        else if ((companyTotalDays + calculatedWorkdays) > 60)
             DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::RND_COMPANY_60_DAYS_EXCEEDED);
     }
     else
     {
         /* Regular -> 40 days allowed */
 
-        if ((companyTotalDays + calculatedWorkdays) > 40)
+        if (calculatedWorkdays > 40)
+            DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::SAME_COMPANY_40_DAYS_EXCEEDED);
+        else if ((companyTotalDays + calculatedWorkdays) > 40)
             DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::SAME_COMPANY_40_DAYS_EXCEEDED);
     }
 

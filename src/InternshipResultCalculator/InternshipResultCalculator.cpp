@@ -23,7 +23,7 @@ InternshipCalculationResult InternshipResultCalculator::CalculateInternshipResul
                                                   : calculatedInternshipDays;
     unsigned int minInternshipDays = minActualAndCalculatedDays < requestedInternshipDays ? minActualAndCalculatedDays : requestedInternshipDays;
 
-    unsigned int acceptedDays = static_cast<unsigned int>(static_cast<double>(totalScore * minInternshipDays) / 100.0);
+    unsigned int acceptedDays = static_cast<unsigned int>(totalScore * minInternshipDays / 100);
 
     return {acceptedDays, totalScore};
 }

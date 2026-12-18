@@ -39,19 +39,22 @@ void TerminationDetailsMenu::OnInit()
 
     if (succeedToGetApplication && succeedToGetTermination)
     {
-        if (applicationData.status == InternshipApplicationStatus::ENDING_RETURNED)
+        if (SessionManager::GetInstance().HasLoggedInAsStudent())
         {
-            mainGroup->AddInteraction("Tekrar Incelemeye Gonder", [&]()
-                                      { SendTerminationToReview(); });
-        }
-        else if (applicationData.status == InternshipApplicationStatus::APPLICATION_APPROVED)
-        {
-            mainGroup->AddInteraction("Incelemeye Gonder", [&]()
-                                      { SendTerminationToReview(); });
+            if (applicationData.status == InternshipApplicationStatus::ENDING_RETURNED)
+            {
+                mainGroup->AddInteraction("Tekrar Incelemeye Gonder", [&]()
+                                          { SendTerminationToReview(); });
+            }
+            else if (applicationData.status == InternshipApplicationStatus::APPLICATION_APPROVED)
+            {
+                mainGroup->AddInteraction("Incelemeye Gonder", [&]()
+                                          { SendTerminationToReview(); });
+            }
         }
 
-        if (applicationData.status == InternshipApplicationStatus::ENDING_PENDING &&
-            SessionManager::GetInstance().HasLoggedInAsCommissionMember())
+        if (SessionManager::GetInstance().HasLoggedInAsCommissionMember() &&
+            applicationData.status == InternshipApplicationStatus::ENDING_PENDING)
         {
             mainGroup->AddInteraction("Onayla", [&]()
                                       { ApproveInternshipTermination(); });

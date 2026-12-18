@@ -34,6 +34,13 @@ InternshipApplicationData InternshipManager::CreateInternshipApplication(
 {
     DIAGNOSTIC_INIT_THROWS(InternshipManagerErrorCodes, errorCollector); // Any additions throws
 
+    /*
+        We want to use only errors outside this method,
+        to be able to not catching them, we are initializing the warningCollector,
+        so only will pushes new Warnings
+    */
+    DIAGNOSTIC_INIT(InternshipManagerWarningCodes, warningCollector);
+
     StudentId studentId = GetStudentIdFromSession();
 
     Date applicationDate;
@@ -107,6 +114,13 @@ InternshipApplicationData InternshipManager::UpdateInternshipApplication(
     bool saturdayWorkStatus, const Date &internshipStart, const Date &internshipEnd, int requestedDays)
 {
     DIAGNOSTIC_INIT_THROWS(InternshipManagerErrorCodes, errorCollector); // Any additions throw
+
+    /*
+        We want to use only errors outside this method,
+        to be able to not catching them, we are initializing the warningCollector,
+        so only will pushes new Warnings
+    */
+    DIAGNOSTIC_INIT(InternshipManagerWarningCodes, warningCollector);
 
     StudentId studentID = GetStudentIdFromSession();
 

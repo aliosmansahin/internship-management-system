@@ -929,6 +929,10 @@ void InternshipManager::ApproveInternshipApplication(InternshipId appId) const
 
 InternshipManager::InternshipManager()
 {
+    /* Initialize pointers */
+    errorCollector = nullptr;
+    warningCollector = nullptr;
+
     /*
         Here, the class loads all the internship applications, end requests, etc...,
         We are loading all data from files,

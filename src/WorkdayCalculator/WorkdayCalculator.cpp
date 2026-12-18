@@ -52,7 +52,7 @@ bool WorkdayCalculator::LoadHolidays()
     if (!handler.IsOpen())
         return false; // TODO: Throwing exception
 
-    while (!handler.IsEndOfFile() && !handler.IsLastReadLineEmpty())
+    while (!handler.IsEndOfFile() && !handler.IsNextReadLineEmpty())
     {
         Date readDate = handler.ReadNext<Date>();
 

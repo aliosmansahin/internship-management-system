@@ -1,5 +1,7 @@
 #pragma once
 
+#include <vector>
+
 #include "Date.h"
 
 /* A basic semester object */
@@ -11,7 +13,7 @@ struct Semester
 
 /*
 	This class stores the semester data and provides some checker methods
-	
+
 	While we are creating internship application,
 	we have to warn the user if the internship days are in the semester.
 
@@ -21,7 +23,7 @@ struct Semester
 class SemesterHandler
 {
 public:
-	static bool CheckIfDatesInSemester(const Date& start, const Date& end);
+	static bool CheckIfDatesInSemester(const Date &start, const Date &end);
 
 	static bool LoadSemesters();
 

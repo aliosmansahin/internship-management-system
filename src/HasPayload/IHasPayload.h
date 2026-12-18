@@ -1,5 +1,9 @@
 #pragma once
 
+#include <memory>
+
+#include "Payload.h"
+
 /*
     This interface is for menu manager to use every type of HasPayload<>
 */

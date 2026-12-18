@@ -1,5 +1,7 @@
 #include "WorkdayCalculator.h"
 
+#include <stdexcept>
+
 #include "FileHandler.h"
 
 std::unordered_set<Date> WorkdayCalculator::holidays = std::unordered_set<Date>();

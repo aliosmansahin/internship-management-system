@@ -2,6 +2,7 @@
 
 #include <functional>
 #include <iostream>
+#include <string>
 
 class Interaction
 {

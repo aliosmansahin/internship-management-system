@@ -2,6 +2,8 @@
 
 #include <chrono>
 #include <time.h>
+#include <stdexcept>
+#include <cstdlib>
 
 Date::Date()
 {

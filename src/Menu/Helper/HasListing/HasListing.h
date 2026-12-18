@@ -1,6 +1,10 @@
 #pragma once
 
 #include <functional>
+#include <vector>
+#include <string>
+
+#include "Menu.h"
 
 template <typename ListType, typename ErrorType>
 class HasListing : public virtual Menu

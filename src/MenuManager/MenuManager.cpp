@@ -1,5 +1,7 @@
 #include "MenuManager.h"
 
+#include <stdexcept>
+
 template <typename T, std::enable_if_t<std::is_base_of_v<IHasPayload, T>, int>>
 void MenuManager::NavigateMenu(std::shared_ptr<Payload> payload)
 {

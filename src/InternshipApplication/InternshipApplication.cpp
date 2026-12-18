@@ -1,5 +1,7 @@
 #include "InternshipApplication.h"
 
+#include <stdexcept>
+
 InternshipApplication::InternshipApplication(
     InternshipId id,
     StudentId studentId,

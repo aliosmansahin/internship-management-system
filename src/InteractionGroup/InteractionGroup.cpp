@@ -1,5 +1,7 @@
 #include "InteractionGroup.h"
 
+#include <sstream>
+
 #include "MenuManager.h"
 
 void InteractionGroup::Interact()

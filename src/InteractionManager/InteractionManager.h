@@ -3,9 +3,7 @@
 #include "InteractionGroup.h"
 
 #include <memory>
-#include <iostream>
 #include <unordered_map>
-#include <cassert>
 
 class InteractionManager
 {

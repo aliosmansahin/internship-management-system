@@ -1,5 +1,8 @@
 #include "InteractionManager.h"
 
+#include <cassert>
+#include <iostream>
+
 std::shared_ptr<InteractionGroup> InteractionManager::MakeInteractionGroup(const std::string &groupName, bool hasBackInteraction)
 {
 	auto group = std::make_shared<InteractionGroup>();

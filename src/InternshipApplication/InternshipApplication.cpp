@@ -93,6 +93,12 @@ InternshipApplication::InternshipApplication(FileHandler &handler)
         else if (key == "durum")
         {
             std::string statusStr = handler.ReadNext<std::string>();
+
+            /*
+                We could move this logic into internshipmanager
+                but we would have to include the internshipmanager for only this one.
+                So just keep there
+            */
             if (statusStr == "BASVURU_BEKLIYOR")
                 status = InternshipApplicationStatus::APPLICATION_PENDING;
             else if (statusStr == "BASVURU_IADE")
@@ -103,6 +109,8 @@ InternshipApplication::InternshipApplication(FileHandler &handler)
                 status = InternshipApplicationStatus::ENDING_PENDING;
             else if (statusStr == "SONLANDIRMA_IADE")
                 status = InternshipApplicationStatus::ENDING_RETURNED;
+            else if (statusStr == "SONLANDIRMA_ONAYLANDI")
+                status = InternshipApplicationStatus::ENDING_APPROVED;
             else if (statusStr == "STAJ_DEGERLENDIRILDI")
                 status = InternshipApplicationStatus::REVIEWED;
             else

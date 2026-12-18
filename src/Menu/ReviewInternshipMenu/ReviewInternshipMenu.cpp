@@ -230,11 +230,11 @@ void ReviewInternshipMenu::EditInputs()
     fieldsGroup->AddInteraction("Tamam", [&]()
                                 { ConfirmInputs(); });
 
-    for (const auto &field : fields)
+    for (size_t i = 0; i < fields.size(); ++i)
     {
-        fieldsGroup->AddInteraction(field.label, [&]()
+        fieldsGroup->AddInteraction(fields[i].label, [&, i]()
                                     {
-                                        field.editField();
+                                        fields[i].editField();
                                         EditInputs(); // Recursive call to get another edit input
                                     });
     }

@@ -116,7 +116,7 @@ void ReviewInternshipMenu::OnShowContent()
     }
     else
     {
-        std::cout << "Hata: Staj için sonlandirma bilgileri mecvut değil!" << std::endl;
+        std::cout << "Hata: Staj icin sonlandirma bilgileri mecvut değil!" << std::endl;
     }
 }
 

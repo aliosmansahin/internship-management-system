@@ -95,6 +95,6 @@ void InternshipResultMenu::OnShowContent()
     }
     else
     {
-        std::cout << "Hata: Staj için degerlendirme bilgileri mevcut değil!" << std::endl;
+        std::cout << "Hata: Staj icin degerlendirme bilgileri mevcut değil!" << std::endl;
     }
 }

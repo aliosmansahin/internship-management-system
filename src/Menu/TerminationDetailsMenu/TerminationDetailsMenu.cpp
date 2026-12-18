@@ -70,7 +70,7 @@ void TerminationDetailsMenu::OnInit()
 
 void TerminationDetailsMenu::OnShowTitle()
 {
-    std::cout << "====== STAJ SONLANIRMA DETAYI ======" << std::endl;
+    std::cout << "====== STAJ SONLANDIRMA DETAYI ======" << std::endl;
 }
 
 void TerminationDetailsMenu::OnShowContent()
@@ -136,7 +136,7 @@ void TerminationDetailsMenu::OnShowContent()
     }
     else
     {
-        std::cout << "Hata: Staj için sonlandirma bilgileri mecvut değil!" << std::endl;
+        std::cout << "Hata: Staj icin sonlandirma bilgileri mecvut değil!" << std::endl;
     }
 }
 

@@ -89,11 +89,14 @@ void FileHandler::ReadLineAndFillBuffer()
 template <typename T>
 T FileHandler::ReadNext()
 {
-    if (!IsModeReading() || !IsOpen() || !readBuffer.empty() || IsEndOfFile())
+    if (!IsModeReading() || !IsOpen())
         return T();
 
     if (readBuffer.empty())
     {
+        if (IsEndOfFile()) // Return after emptying buffer
+            return T();
+
         ReadLineAndFillBuffer();
 
         if (readBuffer.empty())

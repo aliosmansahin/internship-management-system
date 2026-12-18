@@ -111,8 +111,6 @@ public:
     /* Get For Listing - Usable by Student */
     std::vector<InternshipApplicationListData> GetInternshipApplicationsForListing() const;
 
-    std::vector<InternshipApplicationListData> GetReturnedInternshipApplicationsForListing() const;
-
     std::vector<InternshipTerminationListData> GetInternshipTerminationsForListing() const;
 
     std::vector<InternshipResultListData> GetInternshipResultsForListing() const;

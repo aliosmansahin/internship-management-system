@@ -15,7 +15,6 @@ include_directories(
     src/Menu/NewInternshipApplicationMenu
     src/Menu/MyApplicationsMenu
     src/Menu/ApplicationDetailsMenu
-    src/Menu/EditReturnedApplicationsMenu
     src/Menu/CommissionMemberPanel
     src/Menu/PendingApplicationsMenu
     src/Menu/MyTerminationsMenu

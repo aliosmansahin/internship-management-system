@@ -11,7 +11,6 @@
 #include "NewInternshipApplicationMenu.h"
 #include "MyApplicationsMenu.h"
 #include "ApplicationDetailsMenu.h"
-#include "EditReturnedApplicationsMenu.h"
 #include "CommissionMemberPanel.h"
 #include "PendingApplicationsMenu.h"
 #include "MyTerminationsMenu.h"

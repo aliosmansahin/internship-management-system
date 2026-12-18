@@ -1253,6 +1253,9 @@ void InternshipManager::CheckFirmAllowed(const InternshipApplicationInputData &d
     for (const auto &[id, app] : internshipApplications)
     {
         /* We will use the reviews for calculating total days for firms */
+        if (app->studentId != studentId)
+            continue;
+
         if (app->status != InternshipApplicationStatus::REVIEWED)
             continue;
 

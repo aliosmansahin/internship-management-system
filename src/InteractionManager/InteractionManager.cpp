@@ -6,7 +6,7 @@ std::shared_ptr<InteractionGroup> InteractionManager::MakeInteractionGroup(const
 
 	group->Reset(hasBackInteraction);
 
-	interactionGroups.insert({groupName, group});
+	interactionGroups[groupName] = group;
 
 	return group;
 }

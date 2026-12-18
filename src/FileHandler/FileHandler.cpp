@@ -58,6 +58,9 @@ void FileHandler::ReadLineAndFillBuffer()
     if (!std::getline(file, line))
         return;
 
+    if (!line.empty() && line.back() == '\r')
+        line.pop_back();
+
     if (rule.empty())
         return readBuffer.push(line);
 

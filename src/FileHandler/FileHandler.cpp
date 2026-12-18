@@ -73,8 +73,6 @@ void FileHandler::ReadLineAndFillBuffer()
     {
         std::string token = line.substr(oldPos, pos - oldPos);
 
-        // TODO: Consider adding empty check
-
         oldPos = pos + 1; // To ignore next deliminator
 
         readBuffer.push(token);

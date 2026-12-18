@@ -66,8 +66,6 @@ void MenuManager::DoRequestedNavigation()
         {
             std::shared_ptr<Menu> oldMenu = menuStack.top();
 
-            // TODO: oldMenu->Close()
-
             menuStack.pop();
         }
     }
@@ -95,8 +93,6 @@ void MenuManager::DoRequestedNavigation()
         {
             /* Remove the old one */
             std::shared_ptr<Menu> menu = menuStack.top();
-
-            // TODO: Consider adding menu->Close()
 
             menuStack.pop();
         }

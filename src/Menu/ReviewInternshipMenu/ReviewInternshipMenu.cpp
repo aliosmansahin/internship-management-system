@@ -33,8 +33,6 @@ void ReviewInternshipMenu::OnInit()
 
     auto mainGroup = interactionManager->MakeInteractionGroup("main");
 
-    // TODO: Show different interactions depends on the status of the termination
-
     if (succeedToGetApplication && succeedToGetTermination)
     {
         /* Initialize fields */
@@ -45,9 +43,6 @@ void ReviewInternshipMenu::OnInit()
             mainGroup->AddInteraction("Degerlendirme Yap", [&]()
                                       { ReviewInternship(); });
         }
-    }
-    else
-    {
     }
 
     interactionManager->UseNextGroup("main");
@@ -66,7 +61,8 @@ void ReviewInternshipMenu::OnShowContent()
         WriteField("Basvuru ID", applicationData.id);
         WriteField("Ogrenci ID", applicationData.studentId);
         WriteField("Ogrenci Tam Ismi", std::string(applicationData.studentData.studentFirstName + " " + applicationData.studentData.studentLastName));
-        // TODO: Write other fields of student
+        WriteField("Ogrenci Bolum", applicationData.studentData.major);
+        WriteField("Ogrenci Donem Sayisi", applicationData.studentData.semesterCount);
 
         std::cout << std::setw(labelWidth) << std::left << "Basvuru Durumu" << ": ";
         std::cout << InternshipManager::ApplicationStatusToString(applicationData.status);

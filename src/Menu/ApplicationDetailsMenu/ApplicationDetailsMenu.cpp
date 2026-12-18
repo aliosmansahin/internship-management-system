@@ -32,8 +32,6 @@ void ApplicationDetailsMenu::OnInit()
 
     auto mainGroup = interactionManager->MakeInteractionGroup("main");
 
-    // TODO: Show different interactions depends on the status of the application
-
     if (succeedToGetApplication)
     {
         InitHasApplicationFields(HasApplicationFieldsMode::UPDATE);
@@ -56,9 +54,6 @@ void ApplicationDetailsMenu::OnInit()
                                       { ReturnInternshipApplication(); });
         }
     }
-    else
-    {
-    }
 
     interactionManager->UseNextGroup("main");
 }
@@ -76,7 +71,8 @@ void ApplicationDetailsMenu::OnShowContent()
         WriteField("Basvuru ID", data.id);
         WriteField("Ogrenci ID", data.studentId);
         WriteField("Ogrenci Tam Ismi", std::string(data.studentData.studentFirstName + " " + data.studentData.studentLastName));
-        // TODO: Write other fields of student
+        WriteField("Ogrenci Bolum", data.studentData.major);
+        WriteField("Ogrenci Donem Sayisi", data.studentData.semesterCount);
 
         std::cout << std::setw(labelWidth) << std::left << "Basvuru Durumu" << ": ";
         std::cout << InternshipManager::ApplicationStatusToString(data.status);

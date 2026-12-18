@@ -1114,8 +1114,6 @@ void InternshipManager::CheckForInternshipApplicationInputsForCreating(const Int
 
 void InternshipManager::CheckForInternshipApplicationInputsForUpdating(const InternshipApplicationInputData &data, int calculatedWorkdays)
 {
-    // TODO: Add checks for update-only fields
-
     CheckForInternshipApplicationInputsForGeneralFields(data, calculatedWorkdays);
 }
 
@@ -1147,6 +1145,8 @@ void InternshipManager::CheckForInternshipApplicationInputsForGeneralFields(cons
     }
 
     /*
+        NOTE: Bu TODO tamamlandı ama geliştirme yolunu anlattığı için silmeyeceğim
+
         TODO: (Yapılacak kontroller) (buraya daha eklerim belki)
 
         * Eklenecekler:
@@ -1221,8 +1221,6 @@ void InternshipManager::CheckForInternshipApplicationInputsForGeneralFields(cons
 
 void InternshipManager::CheckFirmAllowed(const InternshipApplicationInputData &data, int calculatedWorkdays)
 {
-    /* TODO: Should ask the teacher to find out what type of application are counted here */
-
     /* NOTE: This function only checks the names of the firms */
     /* NOTE II: This function only checks the reviewed amount of internship workdays */
     /* NOTE 20... ??? */

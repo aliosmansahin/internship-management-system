@@ -44,4 +44,4 @@
     catch (const std::string &) {}
 
 // This returns the diagnostics records, for better code reading
-#define DIAGNOSTIC_GET(global) global->GetDiagnostics();
+#define DIAGNOSTIC_GET(global) global->GetDiagnostics()

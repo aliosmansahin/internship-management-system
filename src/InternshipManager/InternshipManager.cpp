@@ -769,13 +769,9 @@ TestResult InternshipManager::TestInternshipApplicationInputsForCreating(const s
 
     DIAGNOSTIC_DEFINE_END();
 
-    // TODO: Prevent copying
-    std::vector<InternshipManagerErrorCodes> errors = DIAGNOSTIC_GET(errorCollector);
-    std::vector<InternshipManagerWarningCodes> warnings = DIAGNOSTIC_GET(warningCollector);
-
-    TestResult testResult{errors, warnings};
-
-    return testResult;
+    return TestResult{
+        DIAGNOSTIC_GET(errorCollector),
+        DIAGNOSTIC_GET(warningCollector)};
 }
 
 TestResult InternshipManager::TestInternshipApplicationInputsForUpdating(InternshipId applicationIdToUpdate, const std::string &firmName, const std::string &firmAddress, const std::string &serviceField, const PhoneNumber &phoneNumber, const std::string &email, const std::string &website, const std::string &authorizedPersonFullname, const std::string &authorizedPersonDuty, const std::string &authorizedPersonEmail, const std::string &authorizedPersonTitle, bool rdActivityStatus, bool saturdayWorkStatus, const Date &internshipStart, const Date &internshipEnd, int requestedDays)
@@ -842,12 +838,9 @@ TestResult InternshipManager::TestInternshipApplicationInputsForUpdating(Interns
 
     DIAGNOSTIC_DEFINE_END();
 
-    std::vector<InternshipManagerErrorCodes> errors = DIAGNOSTIC_GET(errorCollector);
-    std::vector<InternshipManagerWarningCodes> warnings = DIAGNOSTIC_GET(warningCollector);
-
-    TestResult testResult{errors, warnings};
-
-    return testResult;
+    return TestResult{
+        DIAGNOSTIC_GET(errorCollector),
+        DIAGNOSTIC_GET(warningCollector)};
 }
 
 TestResult InternshipManager::TestInternshipTermination(InternshipId applicationId)
@@ -901,12 +894,9 @@ TestResult InternshipManager::TestInternshipTermination(InternshipId application
 
     DIAGNOSTIC_DEFINE_END(); // Will jump after termination
 
-    std::vector<InternshipManagerErrorCodes> errors = DIAGNOSTIC_GET(errorCollector);
-    std::vector<InternshipManagerWarningCodes> warnings = DIAGNOSTIC_GET(warningCollector);
-
-    TestResult testResult{errors, warnings};
-
-    return testResult;
+    return TestResult{
+        DIAGNOSTIC_GET(errorCollector),
+        DIAGNOSTIC_GET(warningCollector)};
 }
 
 void InternshipManager::ApproveInternshipApplication(InternshipId appId) const

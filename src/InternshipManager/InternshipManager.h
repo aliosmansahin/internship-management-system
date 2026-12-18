@@ -271,7 +271,7 @@ private:
     /* Student data from current session */
     StudentId GetStudentIdFromSession() const;
     int GetStudentSemesterCountFromSession() const;
-    int GetMajorFromSession() const;
+    std::string GetMajorFromSession() const;
 
 private:
     /* Fills the student data */

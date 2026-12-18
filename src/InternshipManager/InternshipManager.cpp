@@ -1070,6 +1070,25 @@ int InternshipManager::GetStudentSemesterCountFromSession() const
     return semesterCount;
 }
 
+std::string InternshipManager::GetMajorFromSession() const
+{
+    if (!SessionManager::GetInstance().HasLoggedInAsStudent())
+    {
+        DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::UNAUTHORIZED);
+        DIAGNOSTIC_TERMINATE();
+    }
+
+    const Student *student = SessionManager::GetInstance().GetLoggedInStudent();
+    if (!student)
+    {
+        DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::UNAUTHORIZED);
+        DIAGNOSTIC_TERMINATE();
+    }
+
+    std::string major = student->GetMajor();
+    return major;
+}
+
 InternshipApplicationData InternshipManager::LoadInternshipApplicationData(InternshipApplication *app) const
 {
     if (!app)

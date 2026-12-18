@@ -3,6 +3,7 @@
 #include <string>
 
 #include "Date.h"
+#include "PhoneNumber.h"
 
 #include "DataGetter/DTO.h"
 
@@ -19,7 +20,7 @@ struct InternshipApplicationData
     std::string firmName;
     std::string firmAddress;
     std::string serviceField;
-    unsigned long long phoneNumber;
+    PhoneNumber phoneNumber;
     std::string email;
     std::string website;
 

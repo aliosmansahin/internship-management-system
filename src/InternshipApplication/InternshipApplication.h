@@ -3,6 +3,8 @@
 #include <string>
 
 #include "Date.h"
+#include "PhoneNumber.h"
+
 #include "FileHandler.h"
 
 #include "InternshipApplicationData.h"
@@ -40,7 +42,7 @@ private:
         const std::string &firmName,
         const std::string &firmAddress,
         const std::string &serviceField,
-        unsigned long long phoneNumber,
+        const PhoneNumber &phoneNumber,
         const std::string &email,
         const std::string &website,
         const std::string &authorizedPersonFullname,
@@ -83,7 +85,7 @@ private:
     std::string firmName;
     std::string firmAddress;
     std::string serviceField;
-    unsigned long long phoneNumber;
+    PhoneNumber phoneNumber;
     std::string email;
     std::string website;
 

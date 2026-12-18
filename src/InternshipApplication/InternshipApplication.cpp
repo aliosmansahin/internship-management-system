@@ -6,7 +6,7 @@ InternshipApplication::InternshipApplication(
     const std::string &firmName,
     const std::string &firmAddress,
     const std::string &serviceField,
-    unsigned long long phoneNumber,
+    const PhoneNumber &phoneNumber,
     const std::string &email,
     const std::string &website,
     const std::string &authorizedPersonFullname,
@@ -63,7 +63,7 @@ InternshipApplication::InternshipApplication(FileHandler &handler)
         else if (key == "uretimHizmetAlani")
             serviceField = handler.ReadNext<std::string>();
         else if (key == "telefon")
-            phoneNumber = handler.ReadNext<unsigned long long>();
+            phoneNumber = handler.ReadNext<PhoneNumber>();
         else if (key == "eposta")
             email = handler.ReadNext<std::string>();
         else if (key == "web")

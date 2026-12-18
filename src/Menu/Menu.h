@@ -8,6 +8,7 @@
 #include "InteractionManager.h"
 
 #include "Date.h"
+#include "PhoneNumber.h"
 
 #include "Payload.h"
 
@@ -146,6 +147,36 @@ inline Date Menu::GetInputFromUser<Date>(const std::string &label)
         catch (const std::exception &err)
         {
             std::cout << "Gecersiz tarih girildi. Tekrar deneyin!" << std::endl;
+            continue;
+        }
+        break;
+    }
+
+    return std::move(date);
+}
+
+template <>
+inline PhoneNumber Menu::GetInputFromUser<PhoneNumber>(const std::string &label)
+{
+    PhoneNumber date;
+    while (true)
+    {
+        std::string input;
+
+        std::cout << label << " | (+90... , 90... , 0..., ...): ";
+        std::cin >> input; // We are using string here, so we do not have to use GetLabeledInput here
+
+        // To ignore \n
+        std::cin.clear();
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+
+        try
+        {
+            date = PhoneNumber(input); // Date constructor might throw an exception, so we are catching it here
+        }
+        catch (const std::exception &err)
+        {
+            std::cout << "Gecersiz telefon numarasi girildi. Tekrar deneyin!" << std::endl;
             continue;
         }
         break;

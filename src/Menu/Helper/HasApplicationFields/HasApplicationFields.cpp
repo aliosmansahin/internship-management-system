@@ -29,9 +29,9 @@ void HasApplicationFields::InitHasApplicationFields(HasApplicationFieldsMode mod
 
         {4, "Telefon Numarasi",
          [&]()
-         { std::cout << phoneNumber; },
+         { std::cout << phoneNumber.GetNumber(); },
          [&]()
-         { phoneNumber = GetInputFromUser<unsigned long long>("Telefon Numarasi"); }},
+         { phoneNumber = GetInputFromUser<PhoneNumber>("Telefon Numarasi"); }},
 
         {5, "E-Posta Adresi",
          [&]()
@@ -179,28 +179,28 @@ void HasApplicationFields::CreateApplication(bool ignoreWarnings)
     */
 
     TestResult testResult = InternshipManager::GetInstance()
-        .TestInternshipApplicationInputsForCreating(firmName,
-            firmAddress,
-            serviceField,
-            phoneNumber,
-            email,
-            website,
-            authorizedPersonFullname,
-            authorizedPersonDuty,
-            authorizedPersonEmail,
-            authorizedPersonTitle,
-            rdActivityStatus,
-            saturdayWorkStatus,
-            internshipStart,
-            internshipEnd,
-            requestedDays);
+                                .TestInternshipApplicationInputsForCreating(firmName,
+                                                                            firmAddress,
+                                                                            serviceField,
+                                                                            phoneNumber,
+                                                                            email,
+                                                                            website,
+                                                                            authorizedPersonFullname,
+                                                                            authorizedPersonDuty,
+                                                                            authorizedPersonEmail,
+                                                                            authorizedPersonTitle,
+                                                                            rdActivityStatus,
+                                                                            saturdayWorkStatus,
+                                                                            internshipStart,
+                                                                            internshipEnd,
+                                                                            requestedDays);
 
     if (!testResult.errors.empty())
     {
         std::cout << std::endl;
         std::cout << "Basvuru olusturma asagidaki nedenlerle basarisiz oldu:" << std::endl;
 
-        for (const auto& error : testResult.errors)
+        for (const auto &error : testResult.errors)
         {
             std::cout << " - " << InternshipManager::ErrorCodeToString(error) << std::endl;
         }
@@ -212,7 +212,7 @@ void HasApplicationFields::CreateApplication(bool ignoreWarnings)
         std::cout << std::endl;
         std::cout << "Basvuru olusturma bazi uyarilarla karsilasti:" << std::endl;
 
-        for (const auto& warning : testResult.warnings)
+        for (const auto &warning : testResult.warnings)
         {
             std::cout << " - " << InternshipManager::WarningCodeToString(warning) << std::endl;
         }
@@ -222,7 +222,8 @@ void HasApplicationFields::CreateApplication(bool ignoreWarnings)
 
         goto application_creation_warns;
     }
-    else {
+    else
+    {
         try
         {
             InternshipManager::GetInstance()
@@ -259,11 +260,11 @@ application_creation_warns: // GOTO label for warnings
     {
         auto warningGroup = interactionManager->MakeInteractionGroup("warning");
         warningGroup->AddInteraction("Girdileri Duzenle", [&]()
-            { EditApplicationFields(); });
+                                     { EditApplicationFields(); });
         warningGroup->AddInteraction("Yeniden Dene", [&]()
-            { HandleApplicationByMode(); });
+                                     { HandleApplicationByMode(); });
         warningGroup->AddInteraction("Basvuruyu Yinede Gonder", [&]()
-            { HandleApplicationByMode(true); }); // Retry with warning ignorances
+                                     { HandleApplicationByMode(true); }); // Retry with warning ignorances
 
         interactionManager->UseNextGroup("warning");
 
@@ -274,9 +275,9 @@ application_creation_failure: // GOTO label for failure
     {
         auto errorGroup = interactionManager->MakeInteractionGroup("error");
         errorGroup->AddInteraction("Girdileri Duzenle", [&]()
-            { EditApplicationFields(); });
+                                   { EditApplicationFields(); });
         errorGroup->AddInteraction("Yeniden Dene", [&]()
-            { HandleApplicationByMode(); });
+                                   { HandleApplicationByMode(); });
 
         interactionManager->UseNextGroup("error");
 
@@ -312,29 +313,29 @@ void HasApplicationFields::UpdateApplication(bool ignoreWarnings)
         Same as creation logic, See CreateApplication function
     */
     TestResult testResult = InternshipManager::GetInstance()
-        .TestInternshipApplicationInputsForUpdating(id,
-            firmName,
-            firmAddress,
-            serviceField,
-            phoneNumber,
-            email,
-            website,
-            authorizedPersonFullname,
-            authorizedPersonDuty,
-            authorizedPersonEmail,
-            authorizedPersonTitle,
-            rdActivityStatus,
-            saturdayWorkStatus,
-            internshipStart,
-            internshipEnd,
-            requestedDays);
+                                .TestInternshipApplicationInputsForUpdating(id,
+                                                                            firmName,
+                                                                            firmAddress,
+                                                                            serviceField,
+                                                                            phoneNumber,
+                                                                            email,
+                                                                            website,
+                                                                            authorizedPersonFullname,
+                                                                            authorizedPersonDuty,
+                                                                            authorizedPersonEmail,
+                                                                            authorizedPersonTitle,
+                                                                            rdActivityStatus,
+                                                                            saturdayWorkStatus,
+                                                                            internshipStart,
+                                                                            internshipEnd,
+                                                                            requestedDays);
 
     if (!testResult.errors.empty())
     {
         std::cout << std::endl;
         std::cout << "Basvuru guncelleme asagidaki nedenlerle basarisiz oldu:" << std::endl;
 
-        for (const auto& error : testResult.errors)
+        for (const auto &error : testResult.errors)
         {
             std::cout << " - " << InternshipManager::ErrorCodeToString(error) << std::endl;
         }
@@ -346,7 +347,7 @@ void HasApplicationFields::UpdateApplication(bool ignoreWarnings)
         std::cout << std::endl;
         std::cout << "Basvuru guncelleme bazi uyarilarla karsilasti:" << std::endl;
 
-        for (const auto& warning : testResult.warnings)
+        for (const auto &warning : testResult.warnings)
         {
             std::cout << " - " << InternshipManager::WarningCodeToString(warning) << std::endl;
         }
@@ -395,11 +396,11 @@ application_updating_warns: // GOTO label for warnings
     {
         auto warningGroup = interactionManager->MakeInteractionGroup("warning");
         warningGroup->AddInteraction("Girdileri Duzenle", [&]()
-            { EditApplicationFields(); });
+                                     { EditApplicationFields(); });
         warningGroup->AddInteraction("Yeniden Dene", [&]()
-            { HandleApplicationByMode(); });
+                                     { HandleApplicationByMode(); });
         warningGroup->AddInteraction("Basvuruyu Yinede Guncelle", [&]()
-            { HandleApplicationByMode(true); }); // Retry with warning ignorances
+                                     { HandleApplicationByMode(true); }); // Retry with warning ignorances
 
         interactionManager->UseNextGroup("warning");
 
@@ -410,9 +411,9 @@ application_updating_failure: // GOTO label for failure
     {
         auto errorGroup = interactionManager->MakeInteractionGroup("error");
         errorGroup->AddInteraction("Girdileri Duzenle", [&]()
-            { EditApplicationFields(); });
+                                   { EditApplicationFields(); });
         errorGroup->AddInteraction("Yeniden Dene", [&]()
-            { HandleApplicationByMode(); });
+                                   { HandleApplicationByMode(); });
 
         interactionManager->UseNextGroup("error");
 
@@ -513,9 +514,9 @@ void HasApplicationFields::GetFields()
     }
 }
 
-void HasApplicationFields::SetFields(const InternshipApplicationData& data)
+void HasApplicationFields::SetFields(const InternshipApplicationData &data)
 {
-    /* 
+    /*
         Sets the id if only in the UPDATE mode,
         (maybe we do not have to do the check,
         because this function will be used while updating the application data mostly)

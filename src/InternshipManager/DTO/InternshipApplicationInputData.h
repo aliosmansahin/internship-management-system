@@ -9,7 +9,7 @@ struct InternshipApplicationInputData
     std::string firmName;
     std::string firmAddress;
     std::string serviceField;
-    unsigned long long phoneNumber;
+    PhoneNumber phoneNumber;
     std::string email;
     std::string website;
     std::string authorizedPersonFullname;

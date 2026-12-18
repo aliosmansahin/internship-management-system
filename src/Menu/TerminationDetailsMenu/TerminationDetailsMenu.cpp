@@ -96,7 +96,7 @@ void TerminationDetailsMenu::OnShowContent()
         WriteField("Adres", applicationData.firmAddress);
         WriteField("Web Sitesi", applicationData.website);
         WriteField("E-posta", applicationData.email);
-        WriteField("Telefon", "0" + std::to_string(applicationData.phoneNumber));
+        WriteField("Telefon", applicationData.phoneNumber.GetNumber());
         std::cout << "---------------------------------------------------------" << std::endl;
 
         std::cout << "--- YETKILI KISI BILGILERI ---" << std::endl;

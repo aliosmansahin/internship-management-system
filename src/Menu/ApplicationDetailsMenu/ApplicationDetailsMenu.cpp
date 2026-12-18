@@ -89,7 +89,7 @@ void ApplicationDetailsMenu::OnShowContent()
         WriteField("Adres", data.firmAddress);
         WriteField("Web Sitesi", data.website);
         WriteField("E-posta", data.email);
-        WriteField("Telefon", "0" + std::to_string(data.phoneNumber));
+        WriteField("Telefon", data.phoneNumber.GetNumber());
         std::cout << "---------------------------------------------------------" << std::endl;
 
         std::cout << "--- YETKILI KISI BILGILERI ---" << std::endl;

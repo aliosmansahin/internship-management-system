@@ -1,6 +1,7 @@
 #include "FileHandler.h"
 
 #include "Date.h"
+#include "PhoneNumber.h"
 
 FileHandler::FileHandler(const std::string &path, const std::string &rule, const FileHandlerMode &mode)
 {
@@ -167,6 +168,16 @@ Date FileHandler::GetFrontFromQueue<Date>()
     return Date(data);
 }
 
+template <>
+PhoneNumber FileHandler::GetFrontFromQueue<PhoneNumber>()
+{
+    std::string data = readBuffer.front();
+
+    readBuffer.pop();
+
+    return PhoneNumber(data);
+}
+
 template int FileHandler::ReadNext<int>();
 template unsigned int FileHandler::ReadNext<unsigned int>();
 template double FileHandler::ReadNext<double>();
@@ -174,6 +185,7 @@ template std::string FileHandler::ReadNext<std::string>();
 template bool FileHandler::ReadNext<bool>();
 template unsigned long long FileHandler::ReadNext<unsigned long long>();
 template Date FileHandler::ReadNext<Date>();
+template PhoneNumber FileHandler::ReadNext<PhoneNumber>();
 
 template int FileHandler::GetFrontFromQueue<int>();
 template double FileHandler::GetFrontFromQueue<double>();

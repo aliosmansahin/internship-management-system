@@ -6,9 +6,8 @@ void InteractionGroup::Interact()
 {
     int input;
 
-    while (true)
+    do
     {
-
         std::cout << "Seciminiz: ";
 
         std::string line;
@@ -18,7 +17,6 @@ void InteractionGroup::Interact()
 
         if (!(iss >> input))
         {
-
             std::cin.clear();
 
             if (line == "teapot")
@@ -39,20 +37,19 @@ void InteractionGroup::Interact()
             continue;
         }
 
-        break;
-    }
+        std::cin.clear();
 
-    std::cin.clear();
-
-    if (input < 0 || input >= interactions.size())
-    {
-        std::cout << "Seciminiz yukaridakilerden birisi olmalidir." << std::endl;
-        Interact(); // Recursively call this function
-    }
-    else
-    {
-        interactions[input]->Execute(); // Call indexed interaction callback
-    }
+        if (input < 0 || input >= interactions.size())
+        {
+            std::cout << "Seciminiz yukaridakilerden birisi olmalidir." << std::endl;
+            continue; // Get input again
+        }
+        else
+        {
+            interactions[input]->Execute(); // Call indexed interaction callback
+            break;                          // End input getting
+        }
+    } while (true);
 }
 
 void InteractionGroup::ShowInteractions() const

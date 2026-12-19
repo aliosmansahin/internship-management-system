@@ -4,6 +4,7 @@
 #include "SessionManager.h"
 
 #include "CodeToString.h"
+#include "ApplicationStatusString.h"
 
 void TerminationDetailsMenu::OnInit()
 {
@@ -86,7 +87,7 @@ void TerminationDetailsMenu::OnShowContent()
         WriteField("Ogrenci Donem Sayisi", applicationData.studentData.semesterCount);
 
         std::cout << std::setw(labelWidth) << std::left << "Basvuru Durumu" << ": ";
-        std::cout << InternshipManager::ApplicationStatusToString(applicationData.status);
+        std::cout << Convert::ApplicationStatusToString(applicationData.status);
         std::cout << std::endl;
         std::cout << "---------------------------------------------------------" << std::endl;
 

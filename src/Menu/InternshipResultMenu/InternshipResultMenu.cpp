@@ -3,6 +3,8 @@
 #include "InternshipManager.h"
 #include "SessionManager.h"
 
+#include "ApplicationStatusString.h"
+
 void InternshipResultMenu::OnInit()
 {
     auto payload = GetPayload();
@@ -69,7 +71,7 @@ void InternshipResultMenu::OnShowContent()
         std::cout << std::endl;
         WriteField("Kabul Edilen Gun", resultData.acceptedDays);
         std::cout << std::endl;
-        WriteField("Durum", InternshipManager::ApplicationStatusToString(InternshipApplicationStatus::REVIEWED));
+        WriteField("Durum", Convert::ApplicationStatusToString(InternshipApplicationStatus::REVIEWED));
         std::cout << "---------------------------------------------------------" << std::endl;
 
         if (isCommissionMember)

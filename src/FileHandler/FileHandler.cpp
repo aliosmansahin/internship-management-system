@@ -113,7 +113,7 @@ void FileHandler::WriteNext(T data)
     if (!IsModeWriting() || !IsOpen())
         return;
 
-    file << data;
+    Write(data);
 
     if (writeRuleIndex == rule.length())
     {
@@ -178,6 +178,25 @@ PhoneNumber FileHandler::GetFrontFromQueue<PhoneNumber>()
     return PhoneNumber(data);
 }
 
+
+template<typename T>
+void FileHandler::Write(T data)
+{
+    file << data;
+}
+
+template <>
+void FileHandler::Write(Date data)
+{
+    file << data.GetDateFormatted();
+}
+
+template <>
+void FileHandler::Write(PhoneNumber data)
+{
+    file << data.GetNumber();
+}
+
 template int FileHandler::ReadNext<int>();
 template unsigned int FileHandler::ReadNext<unsigned int>();
 template double FileHandler::ReadNext<double>();
@@ -193,3 +212,9 @@ template double FileHandler::GetFrontFromQueue<double>();
 template void FileHandler::WriteNext<int>(int data);
 template void FileHandler::WriteNext<double>(double data);
 template void FileHandler::WriteNext<std::string>(std::string data);
+template void FileHandler::WriteNext<bool>(bool data);
+template void FileHandler::WriteNext<Date>(Date data);
+template void FileHandler::WriteNext<PhoneNumber>(PhoneNumber data);
+template void FileHandler::WriteNext<unsigned long long>(unsigned long long data);
+template void FileHandler::WriteNext<char const*>(char const* data);
+template void FileHandler::WriteNext<std::string_view>(std::string_view data);

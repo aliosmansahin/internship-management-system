@@ -61,6 +61,9 @@ private:
     template <typename T>
     T GetFrontFromQueue();
 
+    template <typename T>
+    void Write(T data);
+
 private:
     std::fstream file;
 

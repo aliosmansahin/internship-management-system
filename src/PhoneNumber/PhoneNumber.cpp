@@ -1,5 +1,7 @@
 #include "PhoneNumber.h"
 
+#include <stdexcept>
+
 PhoneNumber::PhoneNumber(const std::string &numberStr)
 {
     std::string tempBuffer = numberStr; // Copy the number string to allow modifing it

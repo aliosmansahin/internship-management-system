@@ -3,6 +3,8 @@
 #include "InternshipManager.h"
 #include "SessionManager.h"
 
+#include "CodeToString.h"
+
 void ApplicationDetailsMenu::OnInit()
 {
     auto payload = GetPayload();
@@ -123,7 +125,7 @@ void ApplicationDetailsMenu::ApproveInternshipApplication()
     }
     catch (InternshipManagerErrorCodes error)
     {
-        std::cout << "Hata: " << InternshipManager::ErrorCodeToString(error) << std::endl;
+        std::cout << "Hata: " << Convert::ErrorCodeToString(error) << std::endl;
 
         auto tryAgainGroup = interactionManager->MakeInteractionGroup("try_again");
 
@@ -157,7 +159,7 @@ void ApplicationDetailsMenu::RecursiveReturnInternshipApplication(const std::str
     }
     catch (InternshipManagerErrorCodes error)
     {
-        std::cout << "Hata: " << InternshipManager::ErrorCodeToString(error) << std::endl;
+        std::cout << "Hata: " << Convert::ErrorCodeToString(error) << std::endl;
 
         auto tryAgainGroup = interactionManager->MakeInteractionGroup("try_again");
 

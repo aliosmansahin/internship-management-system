@@ -4,13 +4,15 @@
 
 #include "MenuManager.h"
 
+#include "CodeToString.h"
+
 void PendingApplicationMenu::OnInit()
 {
 	SetGetterCallback([]()
 					  { return InternshipManager::GetInstance().GetAllPendingApplications(); });
 
 	OnFailure([](InternshipManagerErrorCodes error)
-			  { std::cout << "Hata: " << InternshipManager::ErrorCodeToString(error) << std::endl; });
+			  { std::cout << "Hata: " << Convert::ErrorCodeToString(error) << std::endl; });
 
 	SetInteractionLabelCallback([](InternshipApplicationListData data)
 								{ return std::to_string(data.id) + " (" + data.title + ")"; });

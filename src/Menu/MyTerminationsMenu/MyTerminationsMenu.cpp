@@ -3,6 +3,8 @@
 #include "InternshipManager.h"
 #include "MenuManager.h"
 
+#include "CodeToString.h"
+
 void MyTerminationsMenu::OnInit()
 {
 	/* Only approved application can be terminated */
@@ -10,7 +12,7 @@ void MyTerminationsMenu::OnInit()
 					  { return InternshipManager::GetInstance().GetInternshipTerminationsForListing(); });
 
 	OnFailure([](InternshipManagerErrorCodes error)
-			  { std::cout << "Hata: " << InternshipManager::ErrorCodeToString(error) << std::endl; });
+			  { std::cout << "Hata: " << Convert::ErrorCodeToString(error) << std::endl; });
 
 	SetInteractionLabelCallback([](InternshipTerminationListData data)
 								{ return std::to_string(data.id) + " (" + data.title + ")"; });

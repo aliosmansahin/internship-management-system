@@ -3,13 +3,15 @@
 #include "InternshipManager.h"
 #include "MenuManager.h"
 
+#include "CodeToString.h"
+
 void InternshipResultListMenu::OnInit()
 {
     SetGetterCallback([]()
                       { return InternshipManager::GetInstance().GetAllReviewedInternships(); });
 
     OnFailure([](InternshipManagerErrorCodes error)
-              { std::cout << "Hata: " << InternshipManager::ErrorCodeToString(error) << std::endl; });
+              { std::cout << "Hata: " << Convert::ErrorCodeToString(error) << std::endl; });
 
     SetInteractionLabelCallback([](InternshipResultListData data)
                                 { return data.title; });

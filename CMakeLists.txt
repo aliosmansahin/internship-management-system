@@ -51,6 +51,7 @@ include_directories(
     src/InternshipManager
     src/InternshipManager/DTO
     src/InternshipManager/TestCodes
+    src/InternshipManager/Convert
     src/DataGetter
     src/SemesterHandler
     src/Types

@@ -2,6 +2,8 @@
 
 #include "InternshipManager.h"
 
+#include "CodeToString.h"
+
 void ReviewInternshipMenu::OnInit()
 {
     auto payload = GetPayload();
@@ -186,7 +188,7 @@ void ReviewInternshipMenu::SendReview()
     catch (InternshipManagerErrorCodes error)
     {
         std::cout << "Staj degerlendirmesi basarisiz!" << std::endl;
-        std::cout << "Hata: " << InternshipManager::ErrorCodeToString(error) << std::endl;
+        std::cout << "Hata: " << Convert::ErrorCodeToString(error) << std::endl;
 
         auto errorGroup = interactionManager->MakeInteractionGroup("error");
 

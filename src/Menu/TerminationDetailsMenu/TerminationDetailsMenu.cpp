@@ -1,8 +1,9 @@
 #include "TerminationDetailsMenu.h"
 
 #include "InternshipManager.h"
-
 #include "SessionManager.h"
+
+#include "CodeToString.h"
 
 void TerminationDetailsMenu::OnInit()
 {
@@ -152,7 +153,7 @@ void TerminationDetailsMenu::SendTerminationToReview(bool ignoreWarnings)
 
         for (const auto &error : testResult.errors)
         {
-            std::cout << " - " << InternshipManager::ErrorCodeToString(error) << std::endl;
+            std::cout << " - " << Convert::ErrorCodeToString(error) << std::endl;
         }
 
         goto termination_sending_failure;
@@ -164,7 +165,7 @@ void TerminationDetailsMenu::SendTerminationToReview(bool ignoreWarnings)
 
         for (const auto &warning : testResult.warnings)
         {
-            std::cout << " - " << InternshipManager::WarningCodeToString(warning) << std::endl;
+            std::cout << " - " << Convert::WarningCodeToString(warning) << std::endl;
         }
 
         std::cout << std::endl;
@@ -182,7 +183,7 @@ void TerminationDetailsMenu::SendTerminationToReview(bool ignoreWarnings)
         {
             std::cout << std::endl;
             std::cout << "Staj sonlandirma incelemeye gonderilemedi!" << std::endl;
-            std::cout << "HATA: " << InternshipManager::ErrorCodeToString(error) << std::endl;
+            std::cout << "HATA: " << Convert::ErrorCodeToString(error) << std::endl;
 
             goto termination_sending_failure;
         }
@@ -234,7 +235,7 @@ void TerminationDetailsMenu::ApproveInternshipTermination()
     }
     catch (InternshipManagerErrorCodes error)
     {
-        std::cout << "Hata: " << InternshipManager::ErrorCodeToString(error) << std::endl;
+        std::cout << "Hata: " << Convert::ErrorCodeToString(error) << std::endl;
 
         auto tryAgainGroup = interactionManager->MakeInteractionGroup("try_again");
 
@@ -268,7 +269,7 @@ void TerminationDetailsMenu::RecursiveReturnInternshipTermination(const std::str
     }
     catch (InternshipManagerErrorCodes error)
     {
-        std::cout << "Hata: " << InternshipManager::ErrorCodeToString(error) << std::endl;
+        std::cout << "Hata: " << Convert::ErrorCodeToString(error) << std::endl;
 
         auto tryAgainGroup = interactionManager->MakeInteractionGroup("try_again");
 

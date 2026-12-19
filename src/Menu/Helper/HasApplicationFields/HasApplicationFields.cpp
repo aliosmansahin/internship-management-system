@@ -4,6 +4,8 @@
 
 #include "InternshipManager.h"
 
+#include "CodeToString.h"
+
 void HasApplicationFields::InitHasApplicationFields(HasApplicationFieldsMode mode)
 {
     this->currentMode = mode;
@@ -202,7 +204,7 @@ void HasApplicationFields::CreateApplication(bool ignoreWarnings)
 
         for (const auto &error : testResult.errors)
         {
-            std::cout << " - " << InternshipManager::ErrorCodeToString(error) << std::endl;
+            std::cout << " - " << Convert::ErrorCodeToString(error) << std::endl;
         }
 
         goto application_creation_failure;
@@ -214,7 +216,7 @@ void HasApplicationFields::CreateApplication(bool ignoreWarnings)
 
         for (const auto &warning : testResult.warnings)
         {
-            std::cout << " - " << InternshipManager::WarningCodeToString(warning) << std::endl;
+            std::cout << " - " << Convert::WarningCodeToString(warning) << std::endl;
         }
 
         std::cout << std::endl;
@@ -248,7 +250,7 @@ void HasApplicationFields::CreateApplication(bool ignoreWarnings)
         {
             std::cout << std::endl;
             std::cout << "Basvuru olusturulamadi!" << std::endl;
-            std::cout << "HATA: " << InternshipManager::ErrorCodeToString(error) << std::endl;
+            std::cout << "HATA: " << Convert::ErrorCodeToString(error) << std::endl;
 
             goto application_creation_failure;
         }
@@ -337,7 +339,7 @@ void HasApplicationFields::UpdateApplication(bool ignoreWarnings)
 
         for (const auto &error : testResult.errors)
         {
-            std::cout << " - " << InternshipManager::ErrorCodeToString(error) << std::endl;
+            std::cout << " - " << Convert::ErrorCodeToString(error) << std::endl;
         }
 
         goto application_updating_failure;
@@ -349,7 +351,7 @@ void HasApplicationFields::UpdateApplication(bool ignoreWarnings)
 
         for (const auto &warning : testResult.warnings)
         {
-            std::cout << " - " << InternshipManager::WarningCodeToString(warning) << std::endl;
+            std::cout << " - " << Convert::WarningCodeToString(warning) << std::endl;
         }
 
         std::cout << std::endl;
@@ -384,7 +386,7 @@ void HasApplicationFields::UpdateApplication(bool ignoreWarnings)
         {
             std::cout << std::endl;
             std::cout << "Basvuru guncellenemedi!" << std::endl;
-            std::cout << "HATA: " << InternshipManager::ErrorCodeToString(error) << std::endl;
+            std::cout << "HATA: " << Convert::ErrorCodeToString(error) << std::endl;
 
             goto application_updating_failure;
         }

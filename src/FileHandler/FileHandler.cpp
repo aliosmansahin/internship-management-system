@@ -22,6 +22,8 @@ FileHandler::FileHandler(const std::string &path, const std::string &rule, const
         {
             std::ofstream outfile(path);
             outfile.close();
+
+            file.open(path, std::ios::out);
         }
         break;
     }

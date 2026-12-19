@@ -24,6 +24,9 @@ private:
     InternshipReview(FileHandler &handler);
 
 private:
+    void SaveDataToFile(FileHandler& handler);
+
+private:
     InternshipReviewData GetData() const
     {
         return InternshipReviewData{internshipId, studentId, projectScore,

@@ -59,3 +59,8 @@ InternshipTermination::InternshipTermination(FileHandler &handler)
 
 	} while (!handler.IsLastReadLineEmpty());
 }
+
+void InternshipTermination::SaveDataToFile(FileHandler& handler)
+{
+	/* TODO: Implement this */
+}

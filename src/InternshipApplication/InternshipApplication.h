@@ -58,6 +58,9 @@ private:
     InternshipApplication(FileHandler &handler);
 
 private:
+    void SaveDataToFile(FileHandler& handler);
+
+private:
     InternshipApplicationData GetData() const
     {
         return InternshipApplicationData{

@@ -123,3 +123,8 @@ InternshipApplication::InternshipApplication(FileHandler &handler)
 
     } while (!handler.IsLastReadLineEmpty());
 }
+
+void InternshipApplication::SaveDataToFile(FileHandler& handler)
+{
+    /* TODO: Impelement this */
+}

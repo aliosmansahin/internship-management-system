@@ -48,3 +48,8 @@ InternshipResult::InternshipResult(FileHandler &handler)
             acceptedDays = handler.ReadNext<unsigned int>();
     } while (!handler.IsLastReadLineEmpty());
 }
+
+void InternshipResult::SaveDataToFile(FileHandler& handler)
+{
+    /* TODO: Implement this */
+}

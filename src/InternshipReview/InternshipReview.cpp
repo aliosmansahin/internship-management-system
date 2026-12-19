@@ -55,3 +55,8 @@ InternshipReview::InternshipReview(FileHandler &handler)
 
     } while (!handler.IsLastReadLineEmpty());
 }
+
+void InternshipReview::SaveDataToFile(FileHandler& handler)
+{
+    /* TODO: Implement this */
+}

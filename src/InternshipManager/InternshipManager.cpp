@@ -1020,7 +1020,7 @@ void InternshipManager::SaveAllInternshipApplications()
 
     for (const auto& [id, application] : internshipApplications)
     {
-        // TODO: application->SaveDataToFile(handler);
+        application->SaveDataToFile(handler);
 
         handler.MoveToNextLine();
     }
@@ -1037,7 +1037,7 @@ void InternshipManager::SaveAllInternshipTerminations()
         if (!handler.IsOpen())
             return; // TODO: Handler error
 
-        // TODO: termination->SaveDataToFile(handler);
+        termination->SaveDataToFile(handler);
         
         handler.MoveToNextLine();
     }
@@ -1052,7 +1052,7 @@ void InternshipManager::SaveAllInternshipReviews()
 
     for (const auto& [id, review] : internshipReviews)
     {
-        // TODO: review->SaveDataToFile(handler);
+        review->SaveDataToFile(handler);
 
         handler.MoveToNextLine();
     }
@@ -1067,7 +1067,7 @@ void InternshipManager::SaveAllInternshipResults()
 
     for (const auto& [id, result] : internshipResults)
     {
-        // TODO: result->SaveDataToFile(handler);
+        result->SaveDataToFile(handler);
 
         handler.MoveToNextLine();
     }

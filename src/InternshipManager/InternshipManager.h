@@ -178,6 +178,8 @@ private:
 
     void SaveAllInternshipData(); // Calls all above, added to be able to call and save all data everytime easily
 
+    void EnsureSaveFolder();
+
 private:
     InternshipId GenerateUniqueApplicationId() const;
 

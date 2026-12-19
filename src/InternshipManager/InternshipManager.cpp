@@ -1,6 +1,7 @@
 #include "InternshipManager.h"
 
 #include <array>
+#include <filesystem>
 
 #include "FileHandler.h"
 #include "Date.h"
@@ -1015,6 +1016,8 @@ void InternshipManager::LoadAllInternshipResults()
 
 void InternshipManager::SaveAllInternshipApplications()
 {
+    EnsureSaveFolder();
+
     FileHandler handler(APPLICATIONS_SAVE_PATH, "=", FileHandlerMode::WRITE);
 
     if (!handler.IsOpen())
@@ -1030,6 +1033,8 @@ void InternshipManager::SaveAllInternshipApplications()
 
 void InternshipManager::SaveAllInternshipTerminations()
 {
+    EnsureSaveFolder();
+
     for (const auto& [id, termination] : internshipTerminations)
     {
         std::string filePath = TERMINATIONS_SAVE_PATH(termination->internshipId);
@@ -1047,6 +1052,8 @@ void InternshipManager::SaveAllInternshipTerminations()
 
 void InternshipManager::SaveAllInternshipReviews()
 {
+    EnsureSaveFolder();
+
     FileHandler handler(REVIEWS_SAVE_PATH, "=", FileHandlerMode::WRITE);
 
     if (!handler.IsOpen())
@@ -1062,6 +1069,8 @@ void InternshipManager::SaveAllInternshipReviews()
 
 void InternshipManager::SaveAllInternshipResults()
 {
+    EnsureSaveFolder();
+
     FileHandler handler(RESULTS_SAVE_PATH, "=", FileHandlerMode::WRITE);
 
     if (!handler.IsOpen())
@@ -1081,6 +1090,14 @@ void InternshipManager::SaveAllInternshipData()
     SaveAllInternshipTerminations();
     SaveAllInternshipReviews();
     SaveAllInternshipResults();
+}
+
+void InternshipManager::EnsureSaveFolder()
+{
+    if (std::filesystem::exists(SAVE_FOLDER))
+        return;
+
+    std::filesystem::create_directory(SAVE_FOLDER);
 }
 
 InternshipId InternshipManager::GenerateUniqueApplicationId() const

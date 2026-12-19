@@ -1014,7 +1014,7 @@ void InternshipManager::LoadAllInternshipResults()
     }
 }
 
-void InternshipManager::SaveAllInternshipApplications()
+void InternshipManager::SaveAllInternshipApplications() const
 {
     EnsureSaveFolder();
 
@@ -1031,7 +1031,7 @@ void InternshipManager::SaveAllInternshipApplications()
     }
 }
 
-void InternshipManager::SaveAllInternshipTerminations()
+void InternshipManager::SaveAllInternshipTerminations() const
 {
     EnsureSaveFolder();
 
@@ -1050,7 +1050,7 @@ void InternshipManager::SaveAllInternshipTerminations()
     }
 }
 
-void InternshipManager::SaveAllInternshipReviews()
+void InternshipManager::SaveAllInternshipReviews() const
 {
     EnsureSaveFolder();
 
@@ -1067,7 +1067,7 @@ void InternshipManager::SaveAllInternshipReviews()
     }
 }
 
-void InternshipManager::SaveAllInternshipResults()
+void InternshipManager::SaveAllInternshipResults() const
 {
     EnsureSaveFolder();
 
@@ -1084,7 +1084,7 @@ void InternshipManager::SaveAllInternshipResults()
     }
 }
 
-void InternshipManager::SaveAllInternshipData()
+void InternshipManager::SaveAllInternshipData() const
 {
     SaveAllInternshipApplications();
     SaveAllInternshipTerminations();
@@ -1092,7 +1092,7 @@ void InternshipManager::SaveAllInternshipData()
     SaveAllInternshipResults();
 }
 
-void InternshipManager::EnsureSaveFolder()
+void InternshipManager::EnsureSaveFolder() const
 {
     if (std::filesystem::exists(SAVE_FOLDER))
         return;

@@ -59,7 +59,6 @@ void InternshipResultMenu::OnShowContent()
 
     if (succeedToGetResultData && (!isCommissionMember || succeedToGetReviewData))
     {
-        std::cout << "--- STAJ DEGERLENDIRME SONUCU ---" << std::endl;
         WriteField("Ogrenci No", resultData.studentId);
         WriteField("Ad Soyad", resultData.firstName + " " + resultData.lastName);
         WriteField("Kurum", resultData.firmName);

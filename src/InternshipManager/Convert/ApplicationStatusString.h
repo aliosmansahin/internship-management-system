@@ -1,6 +1,7 @@
 #pragma once
 
 #include <string_view>
+#include <stdexcept>
 
 #include "ApplicationStatus.h"
 
@@ -28,5 +29,25 @@ namespace Convert
         default:
             return "BILINMIYOR";
         }
+    }
+
+    constexpr InternshipApplicationStatus StringToApplicationStatus(std::string_view statusStr)
+    {
+        if (statusStr == "BASVURU_BEKLIYOR")
+            return InternshipApplicationStatus::APPLICATION_PENDING;
+        else if (statusStr == "BASVURU_IADE")
+            return InternshipApplicationStatus::APPLICATION_RETURNED;
+        else if (statusStr == "BASVURU_ONAYLANDI")
+            return InternshipApplicationStatus::APPLICATION_APPROVED;
+        else if (statusStr == "SONLANDIRMA_BEKLIYOR")
+            return InternshipApplicationStatus::ENDING_PENDING;
+        else if (statusStr == "SONLANDIRMA_IADE")
+            return InternshipApplicationStatus::ENDING_RETURNED;
+        else if (statusStr == "SONLANDIRMA_ONAYLANDI")
+            return InternshipApplicationStatus::ENDING_APPROVED;
+        else if (statusStr == "STAJ_DEGERLENDIRILDI")
+            return InternshipApplicationStatus::REVIEWED;
+        else
+            throw std::invalid_argument("Invalid application status");
     }
 }

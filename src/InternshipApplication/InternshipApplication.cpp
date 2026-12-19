@@ -1,6 +1,6 @@
 #include "InternshipApplication.h"
 
-#include <stdexcept>
+#include "ApplicationStatusString.h"
 
 InternshipApplication::InternshipApplication(
     InternshipId id,
@@ -95,28 +95,7 @@ InternshipApplication::InternshipApplication(FileHandler &handler)
         else if (key == "durum")
         {
             std::string statusStr = handler.ReadNext<std::string>();
-
-            /*
-                We could move this logic into internshipmanager
-                but we would have to include the internshipmanager for only this one.
-                So just keep there
-            */
-            if (statusStr == "BASVURU_BEKLIYOR")
-                status = InternshipApplicationStatus::APPLICATION_PENDING;
-            else if (statusStr == "BASVURU_IADE")
-                status = InternshipApplicationStatus::APPLICATION_RETURNED;
-            else if (statusStr == "BASVURU_ONAYLANDI")
-                status = InternshipApplicationStatus::APPLICATION_APPROVED;
-            else if (statusStr == "SONLANDIRMA_BEKLIYOR")
-                status = InternshipApplicationStatus::ENDING_PENDING;
-            else if (statusStr == "SONLANDIRMA_IADE")
-                status = InternshipApplicationStatus::ENDING_RETURNED;
-            else if (statusStr == "SONLANDIRMA_ONAYLANDI")
-                status = InternshipApplicationStatus::ENDING_APPROVED;
-            else if (statusStr == "STAJ_DEGERLENDIRILDI")
-                status = InternshipApplicationStatus::REVIEWED;
-            else
-                throw std::invalid_argument("Geçersiz Başvuru Durumu");
+            status = Convert::StringToApplicationStatus(statusStr);
         }
         else if (key == "iadeGerekcesi")
             rejectionReason = handler.ReadNext<std::string>();

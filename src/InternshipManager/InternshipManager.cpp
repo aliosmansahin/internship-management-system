@@ -15,6 +15,8 @@
 
 #include "InternshipResultCalculator.h"
 
+#include "FilePath.h"
+
 InternshipApplicationData InternshipManager::CreateInternshipApplication(
     const std::string &firmName,
     const std::string &firmAddress,
@@ -942,7 +944,7 @@ InternshipManager::~InternshipManager()
 
 void InternshipManager::LoadAllInternshipApplications()
 {
-    FileHandler handler("test_data/basvurular.txt", "=", FileHandlerMode::READ);
+    FileHandler handler(APPLICATIONS_LOAD_PATH, "=", FileHandlerMode::READ);
 
     if (!handler.IsOpen())
         return;
@@ -964,7 +966,7 @@ void InternshipManager::LoadAllInternshipTerminations()
 
         /* Get the file name for termination */
         InternshipId appId = application.first;
-        std::string terminationFileName = "test_data/sonlandirma_" + std::to_string(appId) + ".txt";
+        std::string terminationFileName = TERMINATIONS_LOAD_PATH(appId);
 
         /* This file contains data for only this termination */
         FileHandler handler(terminationFileName, "=", FileHandlerMode::READ);
@@ -979,7 +981,7 @@ void InternshipManager::LoadAllInternshipTerminations()
 
 void InternshipManager::LoadAllInternshipReviews()
 {
-    FileHandler handler("test_data/degerlendirmeler.txt", "=", FileHandlerMode::READ);
+    FileHandler handler(REVIEWS_LOAD_PATH, "=", FileHandlerMode::READ);
 
     if (!handler.IsOpen())
         return;
@@ -996,7 +998,7 @@ void InternshipManager::LoadAllInternshipReviews()
 
 void InternshipManager::LoadAllInternshipResults()
 {
-    FileHandler handler("test_data/staj_sonuclari.txt", "=", FileHandlerMode::READ);
+    FileHandler handler(RESULTS_LOAD_PATH, "=", FileHandlerMode::READ);
 
     if (!handler.IsOpen())
         return;
@@ -1013,7 +1015,7 @@ void InternshipManager::LoadAllInternshipResults()
 
 void InternshipManager::SaveAllInternshipApplications()
 {
-    FileHandler handler("test_write/basvurular.txt", "=", FileHandlerMode::WRITE);
+    FileHandler handler(APPLICATIONS_SAVE_PATH, "=", FileHandlerMode::WRITE);
 
     if (!handler.IsOpen())
         return; // TODO: Handler error
@@ -1030,7 +1032,7 @@ void InternshipManager::SaveAllInternshipTerminations()
 {
     for (const auto& [id, termination] : internshipTerminations)
     {
-        std::string filePath = "test_write/sonlandirma_" + std::to_string(termination->internshipId);
+        std::string filePath = TERMINATIONS_SAVE_PATH(termination->internshipId);
 
         FileHandler handler(filePath, "=", FileHandlerMode::WRITE);
 
@@ -1045,7 +1047,7 @@ void InternshipManager::SaveAllInternshipTerminations()
 
 void InternshipManager::SaveAllInternshipReviews()
 {
-    FileHandler handler("test_write/degerlendirmeler.txt", "=", FileHandlerMode::WRITE);
+    FileHandler handler(REVIEWS_SAVE_PATH, "=", FileHandlerMode::WRITE);
 
     if (!handler.IsOpen())
         return; // TODO: Handler error
@@ -1060,7 +1062,7 @@ void InternshipManager::SaveAllInternshipReviews()
 
 void InternshipManager::SaveAllInternshipResults()
 {
-    FileHandler handler("test_write/staj_sonuclari.txt", "=", FileHandlerMode::WRITE);
+    FileHandler handler(RESULTS_SAVE_PATH, "=", FileHandlerMode::WRITE);
 
     if (!handler.IsOpen())
         return; // TODO: Handler error

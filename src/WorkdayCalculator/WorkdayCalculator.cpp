@@ -4,6 +4,8 @@
 
 #include "FileHandler.h"
 
+#include "FilePath.h"
+
 std::unordered_set<Date> WorkdayCalculator::holidays = std::unordered_set<Date>();
 
 int WorkdayCalculator::CalculateWorkdayCountBetweenDates(const Date &start, const Date &end, bool saturdayIsHoliday)
@@ -49,7 +51,7 @@ bool WorkdayCalculator::CheckIsHoliday(const Date &date)
 
 bool WorkdayCalculator::LoadHolidays()
 {
-    FileHandler handler("test_data/resmi_tatiller.txt", "", FileHandlerMode::READ);
+    FileHandler handler(HOLIDAYS_LOAD_PATH, "", FileHandlerMode::READ);
 
     if (!handler.IsOpen())
         return false;

@@ -2,9 +2,11 @@
 
 #include "FileHandler.h"
 
+#include "FilePath.h"
+
 const User *SessionManager::LoginAsStudent(int studentNumber)
 {
-    FileHandler handler("test_data/ogrenciler.txt", ";;;;", FileHandlerMode::READ);
+    FileHandler handler(STUDENTS_LOAD_PATH, ";;;;", FileHandlerMode::READ);
 
     if (!handler.IsOpen())
         return nullptr;
@@ -41,7 +43,7 @@ const User *SessionManager::LoginAsStudent(int studentNumber)
 
 const User *SessionManager::LoginAsCommissionMember(const std::string &userName, const std::string &password)
 {
-    FileHandler handler("test_data/komisyon.txt", ";;;", FileHandlerMode::READ);
+    FileHandler handler(COMMISSION_MEMBERS_LOAD_PATH, ";;;", FileHandlerMode::READ);
 
     if (!handler.IsOpen())
         return nullptr;

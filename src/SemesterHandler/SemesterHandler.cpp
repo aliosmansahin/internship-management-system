@@ -2,6 +2,8 @@
 
 #include "FileHandler.h"
 
+#include "FilePath.h"
+
 std::vector<Semester> SemesterHandler::semesters = {};
 
 bool SemesterHandler::CheckIfDatesInSemester(const Date& start, const Date& end)
@@ -50,7 +52,7 @@ bool SemesterHandler::CheckIfDatesInSemester(const Date& start, const Date& end)
 
 bool SemesterHandler::LoadSemesters()
 {
-	FileHandler handler("test_data/donemler.txt", ";", FileHandlerMode::READ);
+	FileHandler handler(SEMESTERS_LOAD_PATH, ";", FileHandlerMode::READ);
 
 	if (!handler.IsOpen())
 		return false;

@@ -3,6 +3,8 @@
 #include "SessionManager.h"
 #include "FileHandler.h"
 
+#include "FilePath.h"
+
 std::unordered_map<StudentId, StudentData> DataGetter::idToStudentMap = {};
 
 StudentData DataGetter::GetStudentFromId(StudentId studentId)
@@ -29,7 +31,7 @@ StudentData DataGetter::GetStudentFromId(StudentId studentId)
 	if (studentIter != idToStudentMap.end())
 		return studentIter->second;
 
-	FileHandler handler("test_data/ogrenciler.txt", ";;;;", FileHandlerMode::READ);
+	FileHandler handler(STUDENTS_LOAD_PATH, ";;;;", FileHandlerMode::READ);
 
 	if (!handler.IsOpen())
 		return {};

@@ -11,8 +11,6 @@
 
 #include "Types.h"
 
-class InternshipManager; // Forward declaration to mark as friend
-
 /*
     Added ENDING_APPROVED state for applications.
 

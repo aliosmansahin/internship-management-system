@@ -105,5 +105,26 @@ InternshipApplication::InternshipApplication(FileHandler &handler)
 
 void InternshipApplication::SaveDataToFile(FileHandler& handler)
 {
-    /* TODO: Impelement this */
+    /* Format: key=value */
+    handler.WriteNext("basvuruNo");         handler.WriteNext(id);
+    handler.WriteNext("ogrenciNo");         handler.WriteNext(studentId);
+    handler.WriteNext("kurumAdi");          handler.WriteNext(firmName);
+    handler.WriteNext("kurumAdresi");       handler.WriteNext(firmAddress);
+    handler.WriteNext("uretimHizmetAlani"); handler.WriteNext(serviceField);
+    handler.WriteNext("telefon");           handler.WriteNext(phoneNumber);
+    handler.WriteNext("eposta");            handler.WriteNext(email);
+    handler.WriteNext("web");               handler.WriteNext(website);
+    handler.WriteNext("yetkiliAdSoyad");    handler.WriteNext(authorizedPersonFullname);
+    handler.WriteNext("yetkiliGorevUnvan"); handler.WriteNext(authorizedPersonDuty);
+    handler.WriteNext("yetkiliEposta");     handler.WriteNext(authorizedPersonEmail);
+    handler.WriteNext("muhendisUnvani");    handler.WriteNext(authorizedPersonTitle);
+    handler.WriteNext("arge");              handler.WriteNext(rdActivityStatus);
+    handler.WriteNext("cumartesiCalisma");  handler.WriteNext(saturdayWorkStatus);
+    handler.WriteNext("basvuruTarihi");     handler.WriteNext(applicationDate);
+    handler.WriteNext("baslangicTarihi");   handler.WriteNext(internshipStart);
+    handler.WriteNext("bitisTarihi");       handler.WriteNext(internshipEnd);
+    handler.WriteNext("talepEdilenGun");    handler.WriteNext(requestedDays);
+    handler.WriteNext("hesaplananIsGunu");  handler.WriteNext(calculatedWorkDays);
+    handler.WriteNext("durum");             handler.WriteNext(Convert::ApplicationStatusToString(status));
+    handler.WriteNext("iadeGerekcesi");     handler.WriteNext(rejectionReason);
 }

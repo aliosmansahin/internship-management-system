@@ -14,7 +14,7 @@ void InternshipResultListMenu::OnInit()
               { std::cout << "Hata: " << Convert::ErrorCodeToString(error) << std::endl; });
 
     SetInteractionLabelCallback([](InternshipResultListData data)
-                                { return data.title; });
+                                { return std::to_string(data.id) + " (" + data.title + ")"; });
 
     SetInteractionActionCallback([](InternshipResultListData data)
                                  { MenuManager::GetInstance().NavigateMenu<InternshipResultMenu>(std::make_shared<InternshipResultPayload>(data.id)); });

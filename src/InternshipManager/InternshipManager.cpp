@@ -937,7 +937,7 @@ InternshipManager::InternshipManager()
 
 InternshipManager::~InternshipManager()
 {
-    // TODO: Save data
+    SaveAllInternshipData();
 }
 
 void InternshipManager::LoadAllInternshipApplications()
@@ -1009,6 +1009,76 @@ void InternshipManager::LoadAllInternshipResults()
 
         internshipResults.insert({internshipResult->GetInternshipId(), std::move(internshipResult)});
     }
+}
+
+void InternshipManager::SaveAllInternshipApplications()
+{
+    FileHandler handler("test_write/basvurular.txt", "=", FileHandlerMode::WRITE);
+
+    if (!handler.IsOpen())
+        return; // TODO: Handler error
+
+    for (const auto& [id, application] : internshipApplications)
+    {
+        // TODO: application->SaveDataToFile(handler);
+
+        handler.MoveToNextLine();
+    }
+}
+
+void InternshipManager::SaveAllInternshipTerminations()
+{
+    for (const auto& [id, termination] : internshipTerminations)
+    {
+        std::string filePath = "test_write/sonlandirma_" + std::to_string(termination->internshipId);
+
+        FileHandler handler(filePath, "=", FileHandlerMode::WRITE);
+
+        if (!handler.IsOpen())
+            return; // TODO: Handler error
+
+        // TODO: termination->SaveDataToFile(handler);
+        
+        handler.MoveToNextLine();
+    }
+}
+
+void InternshipManager::SaveAllInternshipReviews()
+{
+    FileHandler handler("test_write/degerlendirmeler.txt", "=", FileHandlerMode::WRITE);
+
+    if (!handler.IsOpen())
+        return; // TODO: Handler error
+
+    for (const auto& [id, review] : internshipReviews)
+    {
+        // TODO: review->SaveDataToFile(handler);
+
+        handler.MoveToNextLine();
+    }
+}
+
+void InternshipManager::SaveAllInternshipResults()
+{
+    FileHandler handler("test_write/staj_sonuclari.txt", "=", FileHandlerMode::WRITE);
+
+    if (!handler.IsOpen())
+        return; // TODO: Handler error
+
+    for (const auto& [id, result] : internshipResults)
+    {
+        // TODO: result->SaveDataToFile(handler);
+
+        handler.MoveToNextLine();
+    }
+}
+
+void InternshipManager::SaveAllInternshipData()
+{
+    SaveAllInternshipApplications();
+    SaveAllInternshipTerminations();
+    SaveAllInternshipReviews();
+    SaveAllInternshipResults();
 }
 
 InternshipId InternshipManager::GenerateUniqueApplicationId() const

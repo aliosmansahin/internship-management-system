@@ -264,6 +264,14 @@ private:
     void LoadAllInternshipReviews();
     void LoadAllInternshipResults();
 
+    /* Saver functions for data to files */
+    void SaveAllInternshipApplications();
+    void SaveAllInternshipTerminations();
+    void SaveAllInternshipReviews();
+    void SaveAllInternshipResults();
+
+    void SaveAllInternshipData(); // Calls all above, added to be able to call and save all data everytime easily
+
 private:
     InternshipId GenerateUniqueApplicationId() const;
 

@@ -49,7 +49,7 @@ InternshipResult::InternshipResult(FileHandler &handler)
     } while (!handler.IsLastReadLineEmpty());
 }
 
-void InternshipResult::SaveDataToFile(FileHandler& handler)
+void InternshipResult::SaveDataToFile(FileHandler& handler) const
 {
     /* TODO: Implement this */
 }

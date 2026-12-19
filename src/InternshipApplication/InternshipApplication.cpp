@@ -103,7 +103,7 @@ InternshipApplication::InternshipApplication(FileHandler &handler)
     } while (!handler.IsLastReadLineEmpty());
 }
 
-void InternshipApplication::SaveDataToFile(FileHandler& handler)
+void InternshipApplication::SaveDataToFile(FileHandler& handler) const
 {
     /* Format: key=value */
     handler.WriteNext("basvuruNo");         handler.WriteNext(id);

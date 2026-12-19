@@ -24,7 +24,7 @@ private:
     InternshipReview(FileHandler &handler);
 
 private:
-    void SaveDataToFile(FileHandler& handler);
+    void SaveDataToFile(FileHandler& handler) const;
 
 private:
     InternshipReviewData GetData() const

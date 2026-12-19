@@ -15,7 +15,7 @@ void MyTerminationsMenu::OnInit()
 			  { std::cout << "Hata: " << Convert::ErrorCodeToString(error) << std::endl; });
 
 	SetInteractionLabelCallback([](InternshipTerminationListData data)
-								{ return std::to_string(data.id) + " (" + data.title + ")"; });
+								{ return data.title; });
 
 	SetInteractionActionCallback([](InternshipTerminationListData data)
 								 { MenuManager::GetInstance().NavigateMenu<TerminationDetailsMenu>(std::make_shared<InternshipTerminationDetailsPayload>(data.id)); });

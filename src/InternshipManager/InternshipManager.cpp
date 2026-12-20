@@ -944,25 +944,6 @@ void InternshipManager::SaveAllInternshipApplications() const
     }
 }
 
-void InternshipManager::SaveAllInternshipTerminations() const
-{
-    EnsureSaveFolder();
-
-    for (const auto& [id, termination] : internshipTerminations)
-    {
-        std::string filePath = TERMINATIONS_SAVE_PATH(termination->internshipId);
-
-        FileHandler handler(filePath, "=", FileHandlerMode::WRITE);
-
-        if (!handler.IsOpen())
-            throw std::runtime_error("could not open saving file");
-
-        termination->SaveDataToFile(handler);
-        
-        handler.MoveToNextLine();
-    }
-}
-
 void InternshipManager::SaveAllInternshipReviews() const
 {
     EnsureSaveFolder();
@@ -1000,7 +981,6 @@ void InternshipManager::SaveAllInternshipResults() const
 void InternshipManager::SaveAllInternshipData() const
 {
     SaveAllInternshipApplications();
-    SaveAllInternshipTerminations();
     SaveAllInternshipReviews();
     SaveAllInternshipResults();
 }

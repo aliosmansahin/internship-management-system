@@ -113,7 +113,6 @@ private:
 
     /* Saver functions for data to files */
     void SaveAllInternshipApplications() const;
-    void SaveAllInternshipTerminations() const;
     void SaveAllInternshipReviews() const;
     void SaveAllInternshipResults() const;
 

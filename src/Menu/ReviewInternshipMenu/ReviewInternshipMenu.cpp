@@ -179,12 +179,14 @@ void ReviewInternshipMenu::SendReview()
 {
     try
     {
-        InternshipManager::GetInstance().ReviewInternship(terminationData.internshipId,
-                                                          projectScore,
-                                                          designScore,
-                                                          presentationScore,
-                                                          contentScore,
-                                                          interviewScore);
+        InternshipManager::GetInstance().ReviewInternship(
+            terminationData.internshipId,
+            InternshipReviewInputData{
+                projectScore,
+                designScore,
+                presentationScore,
+                contentScore,
+                interviewScore });
     }
     catch (InternshipManagerErrorCodes error)
     {

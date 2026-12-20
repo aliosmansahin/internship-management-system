@@ -17,6 +17,7 @@
 #include "InternshipTerminationData.h"
 
 #include "InternshipReviewListData.h"
+#include "InternshipReviewInputData.h"
 
 #include "InternshipResultListData.h"
 #include "InternshipResultData.h"
@@ -61,11 +62,7 @@ public:
 
     /* Edits on Internship Review from Commission Member */
     void ReviewInternship(InternshipId internshipId,
-                          double projectScore,
-                          double designScore,
-                          double presentationScore,
-                          double contentScore,
-                          double interviewScore);
+                          const InternshipReviewInputData& reviewInputData);
 
     /* Get By Id - Usable by everyone */
     InternshipApplicationData GetInternshipApplicationFromId(InternshipId appId) const;

@@ -481,12 +481,9 @@ void InternshipManager::ReturnInternshipTermination(InternshipId appId, const st
     appIter->second->rejectionReason = rejectionReason;
 }
 
-void InternshipManager::ReviewInternship(InternshipId internshipId,
-                                         double projectScore,
-                                         double designScore,
-                                         double presentationScore,
-                                         double contentScore,
-                                         double interviewScore)
+void InternshipManager::ReviewInternship(
+    InternshipId internshipId,
+    const InternshipReviewInputData& reviewInputData)
 {
     if (!SessionManager::GetInstance().HasLoggedInAsCommissionMember() ||
         !SessionManager::GetInstance().GetLoggedInCommissionMember())
@@ -514,11 +511,11 @@ void InternshipManager::ReviewInternship(InternshipId internshipId,
         DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::NOTFOUND404);
 
     /* Check validity of inputs */
-    bool isValid = (projectScore >= 0 && projectScore <= 100) &&
-                   (designScore >= 0 && designScore <= 100) &&
-                   (presentationScore >= 0 && presentationScore <= 100) &&
-                   (contentScore >= 0 && contentScore <= 100) &&
-                   (interviewScore >= 0 && interviewScore <= 100);
+    bool isValid = (reviewInputData.projectScore >= 0 && reviewInputData.projectScore <= 100) &&
+                   (reviewInputData.designScore >= 0 && reviewInputData.designScore <= 100) &&
+                   (reviewInputData.presentationScore >= 0 && reviewInputData.presentationScore <= 100) &&
+                   (reviewInputData.contentScore >= 0 && reviewInputData.contentScore <= 100) &&
+                   (reviewInputData.interviewScore >= 0 && reviewInputData.interviewScore <= 100);
 
     if (!isValid)
         DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::BAD_INPUT);
@@ -534,11 +531,11 @@ void InternshipManager::ReviewInternship(InternshipId internshipId,
         Returns an InternshipCalculationResult which has them
     */
     InternshipCalculationResult calculationResult =
-        InternshipResultCalculator::CalculateInternshipResultFromScoresAndDays(projectScore,
-                                                                               designScore,
-                                                                               presentationScore,
-                                                                               contentScore,
-                                                                               interviewScore,
+        InternshipResultCalculator::CalculateInternshipResultFromScoresAndDays(reviewInputData.projectScore,
+                                                                               reviewInputData.designScore,
+                                                                               reviewInputData.presentationScore,
+                                                                               reviewInputData.contentScore,
+                                                                               reviewInputData.interviewScore,
                                                                                firmScore,
                                                                                actualInternshipDays,
                                                                                requestedInternshipDays,
@@ -547,11 +544,11 @@ void InternshipManager::ReviewInternship(InternshipId internshipId,
     /* Create review object */
     std::unique_ptr<InternshipReview> review(new InternshipReview(internshipId,
                                                                   appIter->second->studentId,
-                                                                  projectScore,
-                                                                  designScore,
-                                                                  presentationScore,
-                                                                  contentScore,
-                                                                  interviewScore,
+                                                                  reviewInputData.projectScore,
+                                                                  reviewInputData.designScore,
+                                                                  reviewInputData.presentationScore,
+                                                                  reviewInputData.contentScore,
+                                                                  reviewInputData.interviewScore,
                                                                   firmScore, // Firm score comes from the termination data
                                                                   calculationResult.totalScore,
                                                                   calculationResult.acceptedDays));

@@ -18,7 +18,7 @@
 
 #include "FilePath.h"
 
-InternshipApplicationData InternshipManager::CreateInternshipApplication(const InternshipApplicationInputData& applicationInputData)
+void InternshipManager::CreateInternshipApplication(const InternshipApplicationInputData& applicationInputData)
 {
     DIAGNOSTIC_INIT_THROWS(InternshipManagerErrorCodes, errorCollector); // Any additions throws
 
@@ -76,11 +76,9 @@ InternshipApplicationData InternshipManager::CreateInternshipApplication(const I
 
     /* Save internship applications for changes above */
     SaveAllInternshipApplications();
-
-    return data;
 }
 
-InternshipApplicationData InternshipManager::UpdateInternshipApplication(
+void InternshipManager::UpdateInternshipApplication(
     InternshipId applicationIdToUpdate,
     const InternshipApplicationInputData& applicationInputData)
 {
@@ -160,8 +158,6 @@ InternshipApplicationData InternshipManager::UpdateInternshipApplication(
 
     /* Save internship applications for changes above */
     SaveAllInternshipApplications();
-
-    return LoadInternshipApplicationData(iter->second.get());
 }
 
 std::vector<InternshipApplicationListData> InternshipManager::GetInternshipApplicationsForListing() const

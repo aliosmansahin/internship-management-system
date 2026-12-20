@@ -41,9 +41,9 @@ public:
 
 public:
     /* Edits on Internship Applications from Student */
-    InternshipApplicationData CreateInternshipApplication(const InternshipApplicationInputData& applicationInputData);
+    void CreateInternshipApplication(const InternshipApplicationInputData& applicationInputData);
 
-    InternshipApplicationData UpdateInternshipApplication(
+    void UpdateInternshipApplication(
         InternshipId applicationIdToUpdate,
         const InternshipApplicationInputData& applicationInputData);
 

@@ -97,22 +97,9 @@ public:
     /* Tester functions: Do not change anything, just test the ability of the data for the intented action */
     TestResult TestInternshipApplicationInputsForCreating(const InternshipApplicationInputData& applicationInputData);
 
-    TestResult TestInternshipApplicationInputsForUpdating(InternshipId applicationIdToUpdate,
-                                                          const std::string &firmName,
-                                                          const std::string &firmAddress,
-                                                          const std::string &serviceField,
-                                                          const PhoneNumber &phoneNumber,
-                                                          const std::string &email,
-                                                          const std::string &website,
-                                                          const std::string &authorizedPersonFullname,
-                                                          const std::string &authorizedPersonDuty,
-                                                          const std::string &authorizedPersonEmail,
-                                                          const std::string &authorizedPersonTitle,
-                                                          bool rdActivityStatus,
-                                                          bool saturdayWorkStatus,
-                                                          const Date &internshipStart,
-                                                          const Date &internshipEnd,
-                                                          int requestedDays);
+    TestResult TestInternshipApplicationInputsForUpdating(
+        InternshipId applicationIdToUpdate,
+        const InternshipApplicationInputData& applicationInputData);
 
     TestResult TestInternshipTermination(InternshipId applicationId);
 

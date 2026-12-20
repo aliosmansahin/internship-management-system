@@ -708,7 +708,9 @@ TestResult InternshipManager::TestInternshipApplicationInputsForCreating(const I
         DIAGNOSTIC_GET(warningCollector)};
 }
 
-TestResult InternshipManager::TestInternshipApplicationInputsForUpdating(InternshipId applicationIdToUpdate, const std::string &firmName, const std::string &firmAddress, const std::string &serviceField, const PhoneNumber &phoneNumber, const std::string &email, const std::string &website, const std::string &authorizedPersonFullname, const std::string &authorizedPersonDuty, const std::string &authorizedPersonEmail, const std::string &authorizedPersonTitle, bool rdActivityStatus, bool saturdayWorkStatus, const Date &internshipStart, const Date &internshipEnd, int requestedDays)
+TestResult InternshipManager::TestInternshipApplicationInputsForUpdating(
+    InternshipId applicationIdToUpdate,
+    const InternshipApplicationInputData& applicationInputData)
 {
     /* Local error list for this request, ScopeGuard prevents the dangling pointer */
     DIAGNOSTIC_INIT(InternshipManagerErrorCodes, errorCollector);
@@ -744,29 +746,12 @@ TestResult InternshipManager::TestInternshipApplicationInputsForUpdating(Interns
 
     try
     {
-        calculatedWorkdays = WorkdayCalculator::CalculateWorkdayCountBetweenDates(internshipStart, internshipEnd, !saturdayWorkStatus);
+        calculatedWorkdays = WorkdayCalculator::CalculateWorkdayCountBetweenDates(applicationInputData.internshipStart, applicationInputData.internshipEnd, !applicationInputData.saturdayWorkStatus);
     }
     catch (const std::exception &e)
     {
         DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::INVALID_DATE_RANGE);
     }
-
-    InternshipApplicationInputData applicationInputData{
-        firmName,
-        firmAddress,
-        serviceField,
-        phoneNumber,
-        email,
-        website,
-        authorizedPersonFullname,
-        authorizedPersonDuty,
-        authorizedPersonEmail,
-        authorizedPersonTitle,
-        rdActivityStatus,
-        saturdayWorkStatus,
-        internshipStart,
-        internshipEnd,
-        requestedDays};
 
     CheckForInternshipApplicationInputsForUpdating(applicationInputData, calculatedWorkdays);
 

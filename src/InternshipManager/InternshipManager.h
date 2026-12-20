@@ -53,7 +53,7 @@ public:
     /* Edits on Internship Application from Commission Member */
     void ApproveInternshipApplication(InternshipId appId) const;
 
-    void ReturnInternshipApplication(InternshipId appId, const std::string &rejectionReason);
+    void ReturnInternshipApplication(InternshipId appId, const std::string &rejectionReason) const;
 
     /* Edits on Internship Termination from Commission Member */
     void ApproveInternshipTermination(InternshipId appId) const;

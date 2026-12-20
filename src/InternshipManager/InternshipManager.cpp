@@ -240,7 +240,7 @@ std::vector<InternshipApplicationListData> InternshipManager::GetAllPendingAppli
     return data;
 }
 
-void InternshipManager::ReturnInternshipApplication(InternshipId appId, const std::string &rejectionReason)
+void InternshipManager::ReturnInternshipApplication(InternshipId appId, const std::string &rejectionReason) const
 {
     if (!SessionManager::GetInstance().HasLoggedInAsCommissionMember() ||
         !SessionManager::GetInstance().GetLoggedInCommissionMember())

@@ -668,7 +668,7 @@ std::vector<InternshipResultListData> InternshipManager::GetAllReviewedInternshi
     return data;
 }
 
-TestResult InternshipManager::TestInternshipApplicationInputsForCreating(const std::string &firmName, const std::string &firmAddress, const std::string &serviceField, const PhoneNumber &phoneNumber, const std::string &email, const std::string &website, const std::string &authorizedPersonFullname, const std::string &authorizedPersonDuty, const std::string &authorizedPersonEmail, const std::string &authorizedPersonTitle, bool rdActivityStatus, bool saturdayWorkStatus, const Date &internshipStart, const Date &internshipEnd, int requestedDays)
+TestResult InternshipManager::TestInternshipApplicationInputsForCreating(const InternshipApplicationInputData& applicationInputData)
 {
     /* Local error list for this request, ScopeGuard prevents the dangling pointer */
     DIAGNOSTIC_INIT(InternshipManagerErrorCodes, errorCollector);
@@ -691,29 +691,12 @@ TestResult InternshipManager::TestInternshipApplicationInputsForCreating(const s
 
     try
     {
-        calculatedWorkdays = WorkdayCalculator::CalculateWorkdayCountBetweenDates(internshipStart, internshipEnd, !saturdayWorkStatus);
+        calculatedWorkdays = WorkdayCalculator::CalculateWorkdayCountBetweenDates(applicationInputData.internshipStart, applicationInputData.internshipEnd, !applicationInputData.saturdayWorkStatus);
     }
     catch (const std::exception &e)
     {
         DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::INVALID_DATE_RANGE);
     }
-
-    InternshipApplicationInputData applicationInputData{
-        firmName,
-        firmAddress,
-        serviceField,
-        phoneNumber,
-        email,
-        website,
-        authorizedPersonFullname,
-        authorizedPersonDuty,
-        authorizedPersonEmail,
-        authorizedPersonTitle,
-        rdActivityStatus,
-        saturdayWorkStatus,
-        internshipStart,
-        internshipEnd,
-        requestedDays};
 
     // After run, a list of error will be able to get via the local error collector
     CheckForInternshipApplicationInputsForCreating(applicationInputData, applicationDate, calculatedWorkdays);

@@ -181,21 +181,23 @@ void HasApplicationFields::CreateApplication(bool ignoreWarnings)
     */
 
     TestResult testResult = InternshipManager::GetInstance()
-                                .TestInternshipApplicationInputsForCreating(firmName,
-                                                                            firmAddress,
-                                                                            serviceField,
-                                                                            phoneNumber,
-                                                                            email,
-                                                                            website,
-                                                                            authorizedPersonFullname,
-                                                                            authorizedPersonDuty,
-                                                                            authorizedPersonEmail,
-                                                                            authorizedPersonTitle,
-                                                                            rdActivityStatus,
-                                                                            saturdayWorkStatus,
-                                                                            internshipStart,
-                                                                            internshipEnd,
-                                                                            requestedDays);
+                                .TestInternshipApplicationInputsForCreating(
+                                    InternshipApplicationInputData{ 
+                                        firmName,
+                                        firmAddress,
+                                        serviceField,
+                                        phoneNumber,
+                                        email,
+                                        website,
+                                        authorizedPersonFullname,
+                                        authorizedPersonDuty,
+                                        authorizedPersonEmail,
+                                        authorizedPersonTitle,
+                                        rdActivityStatus,
+                                        saturdayWorkStatus,
+                                        internshipStart,
+                                        internshipEnd,
+                                        requestedDays });
 
     if (!testResult.errors.empty())
     {

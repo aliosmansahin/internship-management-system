@@ -74,6 +74,9 @@ InternshipApplicationData InternshipManager::CreateInternshipApplication(const I
 
     internshipApplications.insert({newApplication->GetApplicationId(), std::move(newApplication)});
 
+    /* Save internship applications for changes above */
+    SaveAllInternshipApplications();
+
     return data;
 }
 
@@ -154,6 +157,9 @@ InternshipApplicationData InternshipManager::UpdateInternshipApplication(
     /* Switch back to pending status after editing the application */
     iter->second->status = InternshipApplicationStatus::APPLICATION_PENDING;
     iter->second->rejectionReason = "";
+
+    /* Save internship applications for changes above */
+    SaveAllInternshipApplications();
 
     return LoadInternshipApplicationData(iter->second.get());
 }
@@ -250,6 +256,9 @@ void InternshipManager::ReturnInternshipApplication(InternshipId appId, const st
 
     iter->second->status = InternshipApplicationStatus::APPLICATION_RETURNED;
     iter->second->rejectionReason = rejectionReason;
+
+    /* Save applications for changes above */
+    SaveAllInternshipApplications();
 }
 
 std::vector<InternshipTerminationListData> InternshipManager::GetInternshipTerminationsForListing() const
@@ -410,6 +419,9 @@ void InternshipManager::SendTerminationToReview(InternshipId appId)
 
     appIter->second->status = InternshipApplicationStatus::ENDING_PENDING;
     appIter->second->rejectionReason = "";
+
+    /* Save applications for changes above */
+    SaveAllInternshipApplications();
 }
 
 void InternshipManager::ApproveInternshipTermination(InternshipId appId) const
@@ -447,6 +459,9 @@ void InternshipManager::ApproveInternshipTermination(InternshipId appId) const
     /* Approve the application */
     appIter->second->status = InternshipApplicationStatus::ENDING_APPROVED;
     appIter->second->rejectionReason = "";
+
+    /* Save applications for changes above */
+    SaveAllInternshipApplications();
 }
 
 void InternshipManager::ReturnInternshipTermination(InternshipId appId, const std::string &rejectionReason) const
@@ -479,6 +494,9 @@ void InternshipManager::ReturnInternshipTermination(InternshipId appId, const st
     /* Return the application */
     appIter->second->status = InternshipApplicationStatus::ENDING_RETURNED;
     appIter->second->rejectionReason = rejectionReason;
+
+    /* Save applications for changes above */
+    SaveAllInternshipApplications();
 }
 
 void InternshipManager::ReviewInternship(
@@ -573,6 +591,9 @@ void InternshipManager::ReviewInternship(
 
     /* Update state of the application */
     appIter->second->status = InternshipApplicationStatus::REVIEWED;
+
+    /* Save applications, reviews and results for changes above */
+    SaveAllInternshipData();
 }
 
 std::vector<InternshipReviewListData> InternshipManager::GetAllApprovedTerminations() const
@@ -831,6 +852,9 @@ void InternshipManager::ApproveInternshipApplication(InternshipId appId) const
 
     iter->second->status = InternshipApplicationStatus::APPLICATION_APPROVED;
     iter->second->rejectionReason = "";
+
+    /* Save applications for changes above */
+    SaveAllInternshipApplications();
 }
 
 InternshipManager::InternshipManager()

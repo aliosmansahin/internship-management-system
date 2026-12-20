@@ -18,22 +18,7 @@
 
 #include "FilePath.h"
 
-InternshipApplicationData InternshipManager::CreateInternshipApplication(
-    const std::string &firmName,
-    const std::string &firmAddress,
-    const std::string &serviceField,
-    const PhoneNumber &phoneNumber,
-    const std::string &email,
-    const std::string &website,
-    const std::string &authorizedPersonFullname,
-    const std::string &authorizedPersonDuty,
-    const std::string &authorizedPersonEmail,
-    const std::string &authorizedPersonTitle,
-    bool rdActivityStatus,
-    bool saturdayWorkStatus,
-    const Date &internshipStart,
-    const Date &internshipEnd,
-    int requestedDays)
+InternshipApplicationData InternshipManager::CreateInternshipApplication(const InternshipApplicationInputData& applicationInputData)
 {
     DIAGNOSTIC_INIT_THROWS(InternshipManagerErrorCodes, errorCollector); // Any additions throws
 
@@ -52,29 +37,12 @@ InternshipApplicationData InternshipManager::CreateInternshipApplication(
 
     try
     {
-        calculatedWorkdays = WorkdayCalculator::CalculateWorkdayCountBetweenDates(internshipStart, internshipEnd, !saturdayWorkStatus);
+        calculatedWorkdays = WorkdayCalculator::CalculateWorkdayCountBetweenDates(applicationInputData.internshipStart, applicationInputData.internshipEnd, !applicationInputData.saturdayWorkStatus);
     }
     catch (const std::exception &e)
     {
         DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::INVALID_DATE_RANGE);
     }
-
-    InternshipApplicationInputData applicationInputData{
-        firmName,
-        firmAddress,
-        serviceField,
-        phoneNumber,
-        email,
-        website,
-        authorizedPersonFullname,
-        authorizedPersonDuty,
-        authorizedPersonEmail,
-        authorizedPersonTitle,
-        rdActivityStatus,
-        saturdayWorkStatus,
-        internshipStart,
-        internshipEnd,
-        requestedDays};
 
     /* Because we marked to throw the errorCollector, it will throw */
     CheckForInternshipApplicationInputsForCreating(applicationInputData, applicationDate, calculatedWorkdays);
@@ -84,22 +52,22 @@ InternshipApplicationData InternshipManager::CreateInternshipApplication(
             new InternshipApplication(
                 GenerateUniqueApplicationId(),
                 studentId,
-                firmName,
-                firmAddress,
-                serviceField,
-                phoneNumber,
-                email,
-                website,
-                authorizedPersonFullname,
-                authorizedPersonDuty,
-                authorizedPersonEmail,
-                authorizedPersonTitle,
-                rdActivityStatus,
-                saturdayWorkStatus,
+                applicationInputData.firmName,
+                applicationInputData.firmAddress,
+                applicationInputData.serviceField,
+                applicationInputData.phoneNumber,
+                applicationInputData.email,
+                applicationInputData.website,
+                applicationInputData.authorizedPersonFullname,
+                applicationInputData.authorizedPersonDuty,
+                applicationInputData.authorizedPersonEmail,
+                applicationInputData.authorizedPersonTitle,
+                applicationInputData.rdActivityStatus,
+                applicationInputData.saturdayWorkStatus,
                 applicationDate,
-                internshipStart,
-                internshipEnd,
-                requestedDays,
+                applicationInputData.internshipStart,
+                applicationInputData.internshipEnd,
+                applicationInputData.requestedDays,
                 calculatedWorkdays));
 
     InternshipApplicationData data = newApplication->GetData();

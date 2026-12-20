@@ -9,7 +9,7 @@ enum class InternshipManagerErrorCodes
 
     /* Internship Application */
     CALCULATED_DAYS_UNEVEN,        // Hesaplanan gun ile talep edilen gun sayisi uyusmuyor.
-    DEGREE_NOT_FINISHED,           // Ogrneci 4 yillik egitimini tamamlamamis.
+    DEGREE_NOT_FINISHED,           // Ogrneci 2 yillik egitimini tamamlamamis.
     MINIMUM_10_DAYS_UNMET,         // En az 10 gunluk sure doldurulmamis.
     SAME_COMPANY_40_DAYS_EXCEEDED, // Ayni is yerinde maximum olan 40 gunluk sure gecilmis.
     RND_COMPANY_60_DAYS_EXCEEDED,  // AR-GE kurumlarinda maximum 60 gunluk sure gecilmis.

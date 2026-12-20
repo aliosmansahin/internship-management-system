@@ -230,21 +230,22 @@ void HasApplicationFields::CreateApplication(bool ignoreWarnings)
         {
             InternshipManager::GetInstance()
                 .CreateInternshipApplication(
-                    firmName,
-                    firmAddress,
-                    serviceField,
-                    phoneNumber,
-                    email,
-                    website,
-                    authorizedPersonFullname,
-                    authorizedPersonDuty,
-                    authorizedPersonEmail,
-                    authorizedPersonTitle,
-                    rdActivityStatus,
-                    saturdayWorkStatus,
-                    internshipStart,
-                    internshipEnd,
-                    requestedDays);
+                    InternshipApplicationInputData{
+                        firmName,
+                        firmAddress,
+                        serviceField,
+                        phoneNumber,
+                        email,
+                        website,
+                        authorizedPersonFullname,
+                        authorizedPersonDuty,
+                        authorizedPersonEmail,
+                        authorizedPersonTitle,
+                        rdActivityStatus,
+                        saturdayWorkStatus,
+                        internshipStart,
+                        internshipEnd,
+                        requestedDays });
         }
         catch (InternshipManagerErrorCodes error)
         {

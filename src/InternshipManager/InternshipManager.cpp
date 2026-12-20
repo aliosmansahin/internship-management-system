@@ -18,6 +18,8 @@
 
 #include "FilePath.h"
 
+#include "RoleHandler.h"
+
 void InternshipManager::CreateInternshipApplication(const InternshipApplicationInputData& applicationInputData)
 {
     DIAGNOSTIC_INIT_THROWS(InternshipManagerErrorCodes, errorCollector); // Any additions throws
@@ -1220,24 +1222,8 @@ void InternshipManager::CheckFirmAllowed(const InternshipApplicationInputData &d
     StudentId studentId = GetStudentIdFromSession();
     std::string firmToWork = data.firmName;
 
-    constexpr std::array<std::string_view, 5> qualifiedRoles = {
-        "Bilgisayar Muhendisi",
-        "Yazilim Muhendisi",
-        "Elektronik Muhendisi",
-        "Elektrik-Elektronik Muhendisi",
-        "Elektronik-Haberlesme Muhendisi"};
-
-    bool bulunduMu = false;
-
-    for (const auto &role : qualifiedRoles)
-    {
-        if (data.authorizedPersonTitle == role)
-        {
-            bulunduMu = true;
-            break;
-        }
-    }
-    if (!bulunduMu)
+    /* Check if the given authorized person title is qualified for internship */
+    if (!RoleHandler::IsQualified(studentId, data.authorizedPersonTitle))
     {
         DIAGNOSTIC_ADD(warningCollector, InternshipManagerWarningCodes::MISSING_QUALIFIED_ENGINEER);
     }

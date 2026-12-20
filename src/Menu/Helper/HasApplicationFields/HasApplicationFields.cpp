@@ -367,21 +367,22 @@ void HasApplicationFields::UpdateApplication(bool ignoreWarnings)
             InternshipManager::GetInstance()
                 .UpdateInternshipApplication(
                     id,
-                    firmName,
-                    firmAddress,
-                    serviceField,
-                    phoneNumber,
-                    email,
-                    website,
-                    authorizedPersonFullname,
-                    authorizedPersonDuty,
-                    authorizedPersonEmail,
-                    authorizedPersonTitle,
-                    rdActivityStatus,
-                    saturdayWorkStatus,
-                    internshipStart,
-                    internshipEnd,
-                    requestedDays);
+                    InternshipApplicationInputData{
+                        firmName,
+                        firmAddress,
+                        serviceField,
+                        phoneNumber,
+                        email,
+                        website,
+                        authorizedPersonFullname,
+                        authorizedPersonDuty,
+                        authorizedPersonEmail,
+                        authorizedPersonTitle,
+                        rdActivityStatus,
+                        saturdayWorkStatus,
+                        internshipStart,
+                        internshipEnd,
+                        requestedDays });
         }
         catch (InternshipManagerErrorCodes error)
         {

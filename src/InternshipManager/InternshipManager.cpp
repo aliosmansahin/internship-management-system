@@ -78,11 +78,8 @@ InternshipApplicationData InternshipManager::CreateInternshipApplication(const I
 }
 
 InternshipApplicationData InternshipManager::UpdateInternshipApplication(
-    InternshipId applicationIdToUpdate, const std::string &firmName, const std::string &firmAddress,
-    const std::string &serviceField, const PhoneNumber &phoneNumber, const std::string &email,
-    const std::string &website, const std::string &authorizedPersonFullname, const std::string &authorizedPersonDuty,
-    const std::string &authorizedPersonEmail, const std::string &authorizedPersonTitle, bool rdActivityStatus,
-    bool saturdayWorkStatus, const Date &internshipStart, const Date &internshipEnd, int requestedDays)
+    InternshipId applicationIdToUpdate,
+    const InternshipApplicationInputData& applicationInputData)
 {
     DIAGNOSTIC_INIT_THROWS(InternshipManagerErrorCodes, errorCollector); // Any additions throw
 
@@ -113,61 +110,44 @@ InternshipApplicationData InternshipManager::UpdateInternshipApplication(
 
     try
     {
-        calculatedWorkdays = WorkdayCalculator::CalculateWorkdayCountBetweenDates(internshipStart, internshipEnd, !saturdayWorkStatus);
+        calculatedWorkdays = WorkdayCalculator::CalculateWorkdayCountBetweenDates(applicationInputData.internshipStart, applicationInputData.internshipEnd, !applicationInputData.saturdayWorkStatus);
     }
     catch (const std::exception &e)
     {
         DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::INVALID_DATE_RANGE);
     }
 
-    InternshipApplicationInputData applicationInputData{
-        firmName,
-        firmAddress,
-        serviceField,
-        phoneNumber,
-        email,
-        website,
-        authorizedPersonFullname,
-        authorizedPersonDuty,
-        authorizedPersonEmail,
-        authorizedPersonTitle,
-        rdActivityStatus,
-        saturdayWorkStatus,
-        internshipStart,
-        internshipEnd,
-        requestedDays};
-
     CheckForInternshipApplicationInputsForUpdating(applicationInputData, calculatedWorkdays);
 
-    iter->second->firmName = firmName;
+    iter->second->firmName = applicationInputData.firmName;
 
-    iter->second->firmAddress = firmAddress;
+    iter->second->firmAddress = applicationInputData.firmAddress;
 
-    iter->second->serviceField = serviceField;
+    iter->second->serviceField = applicationInputData.serviceField;
 
-    iter->second->phoneNumber = phoneNumber;
+    iter->second->phoneNumber = applicationInputData.phoneNumber;
 
-    iter->second->email = email;
+    iter->second->email = applicationInputData.email;
 
-    iter->second->website = website;
+    iter->second->website = applicationInputData.website;
 
-    iter->second->authorizedPersonFullname = authorizedPersonFullname;
+    iter->second->authorizedPersonFullname = applicationInputData.authorizedPersonFullname;
 
-    iter->second->authorizedPersonDuty = authorizedPersonDuty;
+    iter->second->authorizedPersonDuty = applicationInputData.authorizedPersonDuty;
 
-    iter->second->authorizedPersonEmail = authorizedPersonEmail;
+    iter->second->authorizedPersonEmail = applicationInputData.authorizedPersonEmail;
 
-    iter->second->authorizedPersonTitle = authorizedPersonTitle;
+    iter->second->authorizedPersonTitle = applicationInputData.authorizedPersonTitle;
 
-    iter->second->rdActivityStatus = rdActivityStatus;
+    iter->second->rdActivityStatus = applicationInputData.rdActivityStatus;
 
-    iter->second->saturdayWorkStatus = saturdayWorkStatus;
+    iter->second->saturdayWorkStatus = applicationInputData.saturdayWorkStatus;
 
-    iter->second->internshipStart = internshipStart;
+    iter->second->internshipStart = applicationInputData.internshipStart;
 
-    iter->second->internshipEnd = internshipEnd;
+    iter->second->internshipEnd = applicationInputData.internshipEnd;
 
-    iter->second->requestedDays = requestedDays;
+    iter->second->requestedDays = applicationInputData.requestedDays;
 
     iter->second->calculatedWorkDays = calculatedWorkdays;
 

@@ -934,7 +934,7 @@ void InternshipManager::SaveAllInternshipApplications() const
     FileHandler handler(APPLICATIONS_SAVE_PATH, "=", FileHandlerMode::WRITE);
 
     if (!handler.IsOpen())
-        return; // TODO: Handler error
+        throw std::runtime_error("could not open saving file");
 
     for (const auto& [id, application] : internshipApplications)
     {
@@ -955,7 +955,7 @@ void InternshipManager::SaveAllInternshipTerminations() const
         FileHandler handler(filePath, "=", FileHandlerMode::WRITE);
 
         if (!handler.IsOpen())
-            return; // TODO: Handler error
+            throw std::runtime_error("could not open saving file");
 
         termination->SaveDataToFile(handler);
         
@@ -970,7 +970,7 @@ void InternshipManager::SaveAllInternshipReviews() const
     FileHandler handler(REVIEWS_SAVE_PATH, "=", FileHandlerMode::WRITE);
 
     if (!handler.IsOpen())
-        return; // TODO: Handler error
+        throw std::runtime_error("could not open saving file");
 
     for (const auto& [id, review] : internshipReviews)
     {
@@ -987,7 +987,7 @@ void InternshipManager::SaveAllInternshipResults() const
     FileHandler handler(RESULTS_SAVE_PATH, "=", FileHandlerMode::WRITE);
 
     if (!handler.IsOpen())
-        return; // TODO: Handler error
+        throw std::runtime_error("could not open saving file");
 
     for (const auto& [id, result] : internshipResults)
     {

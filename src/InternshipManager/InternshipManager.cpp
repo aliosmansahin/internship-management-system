@@ -2,6 +2,7 @@
 
 #include <array>
 #include <filesystem>
+#include <iterator>
 
 #include "FileHandler.h"
 #include "Date.h"
@@ -963,11 +964,14 @@ void InternshipManager::SaveAllInternshipApplications() const
     if (!handler.IsOpen())
         throw std::runtime_error("could not open saving file");
 
-    for (const auto& [id, application] : internshipApplications)
+    for (auto iter = internshipApplications.begin(); iter != internshipApplications.end(); ++iter)
     {
+        const auto& application = iter->second;
+
         application->SaveDataToFile(handler);
 
-        handler.MoveToNextLine();
+        if (std::next(iter) != internshipApplications.end())
+            handler.MoveToNextLine();
     }
 }
 
@@ -980,11 +984,14 @@ void InternshipManager::SaveAllInternshipReviews() const
     if (!handler.IsOpen())
         throw std::runtime_error("could not open saving file");
 
-    for (const auto& [id, review] : internshipReviews)
+    for (auto iter = internshipReviews.begin(); iter != internshipReviews.end(); ++iter)
     {
+        const auto& review = iter->second;
+
         review->SaveDataToFile(handler);
 
-        handler.MoveToNextLine();
+        if (std::next(iter) != internshipReviews.end())
+            handler.MoveToNextLine();
     }
 }
 
@@ -997,11 +1004,14 @@ void InternshipManager::SaveAllInternshipResults() const
     if (!handler.IsOpen())
         throw std::runtime_error("could not open saving file");
 
-    for (const auto& [id, result] : internshipResults)
+    for (auto iter = internshipResults.begin(); iter != internshipResults.end(); ++iter)
     {
+        const auto& result = iter->second;
+
         result->SaveDataToFile(handler);
 
-        handler.MoveToNextLine();
+        if (std::next(iter) != internshipResults.end())
+            handler.MoveToNextLine();
     }
 }
 

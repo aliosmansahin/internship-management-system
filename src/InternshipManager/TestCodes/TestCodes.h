@@ -21,7 +21,6 @@ enum class InternshipManagerErrorCodes
     EMPTY_FIRM_ADDRESS,               // Firma adresi boş
     EMPTY_SERVICE_FIELD,              // Hizmet alanı boş
     EMPTY_EMAIL,                      // Firma e-posta adresi boş
-    EMPTY_WEBSITE,                    // Firma web sitesi boş
     EMPTY_PHONE_NUMBER,               // Telefon numarası boş
 
     /* Internship Termination */
@@ -39,6 +38,7 @@ enum class InternshipManagerWarningCodes
     MISSING_QUALIFIED_ENGINEER,    // Kurumda uygun muhendislik personeli bulunmuyor.
 
     // Emptiness for fields
+    EMPTY_WEBSITE,                    // Firma web sitesi boş
     EMPTY_AUTHORIZED_PERSON_FULLNAME, // Yetkili kişi ad soyadı boş
     EMPTY_AUTHORIZED_PERSON_DUTY,     // Yetkili kişi görevi boş
     EMPTY_AUTHORIZED_PERSON_EMAIL,    // Yetkili kişi e-posta adresi boş

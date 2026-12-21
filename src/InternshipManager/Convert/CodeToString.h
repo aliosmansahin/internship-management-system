@@ -43,8 +43,6 @@ namespace Convert {
             return "Hizmet alani bos";
         case InternshipManagerErrorCodes::EMPTY_EMAIL:
             return "Firma e-posta adresi bos";
-        case InternshipManagerErrorCodes::EMPTY_WEBSITE:
-            return "Firma web sitesi bos";
         case InternshipManagerErrorCodes::EMPTY_PHONE_NUMBER:
             return "Telefon numarasi bos";
 
@@ -77,6 +75,8 @@ namespace Convert {
             return "Secili kurumda yetkili muhendis personeli calismamaktadir.";
 
             // Strings for field emptiness
+        case InternshipManagerWarningCodes::EMPTY_WEBSITE:
+            return "Firma web sitesi bos";
         case InternshipManagerWarningCodes::EMPTY_AUTHORIZED_PERSON_FULLNAME:
             return "Yetkili kisi ad soyadi bos";
         case InternshipManagerWarningCodes::EMPTY_AUTHORIZED_PERSON_DUTY:

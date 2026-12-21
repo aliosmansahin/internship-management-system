@@ -1341,7 +1341,7 @@ void InternshipManager::CheckEmptyInputsForInternshipApplication(const Internshi
         DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::EMPTY_EMAIL);
 
     if (Util::IsBlank(data.website))
-        DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::EMPTY_WEBSITE);
+        DIAGNOSTIC_ADD(warningCollector, InternshipManagerWarningCodes::EMPTY_WEBSITE);
 
     if (Util::IsBlank(data.authorizedPersonFullname))
         DIAGNOSTIC_ADD(warningCollector, InternshipManagerWarningCodes::EMPTY_AUTHORIZED_PERSON_FULLNAME);

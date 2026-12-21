@@ -53,7 +53,7 @@ InternshipReview::InternshipReview(FileHandler &handler)
         else if (key == "kabulEdilenGun")
             acceptedDays = handler.ReadNext<unsigned int>();
 
-    } while (!handler.IsLastReadLineEmpty());
+    } while (!handler.IsLastReadLineEmpty() && !handler.IsEndOfFile());
 }
 
 void InternshipReview::SaveDataToFile(FileHandler& handler) const

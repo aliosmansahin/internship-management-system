@@ -57,5 +57,5 @@ InternshipTermination::InternshipTermination(FileHandler &handler)
 		else if (key == "isYeriPuani")
 			firmScore = handler.ReadNext<int>();
 
-	} while (!handler.IsLastReadLineEmpty());
+	} while (!handler.IsLastReadLineEmpty() && !handler.IsEndOfFile());
 }

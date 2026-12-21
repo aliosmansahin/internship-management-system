@@ -100,7 +100,7 @@ InternshipApplication::InternshipApplication(FileHandler &handler)
         else if (key == "iadeGerekcesi")
             rejectionReason = handler.ReadNext<std::string>();
 
-    } while (!handler.IsLastReadLineEmpty());
+    } while (!handler.IsLastReadLineEmpty() && !handler.IsEndOfFile());
 }
 
 void InternshipApplication::SaveDataToFile(FileHandler& handler) const

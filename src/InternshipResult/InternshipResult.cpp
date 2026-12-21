@@ -46,7 +46,7 @@ InternshipResult::InternshipResult(FileHandler &handler)
             actualDays = handler.ReadNext<unsigned int>();
         else if (key == "kabulEdilenGun")
             acceptedDays = handler.ReadNext<unsigned int>();
-    } while (!handler.IsLastReadLineEmpty());
+    } while (!handler.IsLastReadLineEmpty() && !handler.IsEndOfFile());
 }
 
 void InternshipResult::SaveDataToFile(FileHandler& handler) const

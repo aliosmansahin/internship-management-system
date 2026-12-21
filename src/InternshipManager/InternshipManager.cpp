@@ -1290,7 +1290,7 @@ void InternshipManager::CheckFirmAllowed(const InternshipApplicationInputData &d
 
         totalInternshipDays += reviewIter->second->acceptedDays; // All firms
 
-        if (app->firmName != data.firmName)
+        if (!Util::DeepCompare(app->firmName, data.firmName))
             continue;
 
         companyTotalDays += reviewIter->second->acceptedDays; // Input firm

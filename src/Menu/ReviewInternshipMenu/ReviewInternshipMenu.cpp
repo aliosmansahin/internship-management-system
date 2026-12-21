@@ -92,8 +92,8 @@ void ReviewInternshipMenu::OnShowContent()
         WriteField("Basvuru Tarihi", applicationData.applicationDate.GetDateFormatted());
         WriteField("Baslangic Tarihi", applicationData.internshipStart.GetDateFormatted());
         WriteField("Bitis Tarihi", applicationData.internshipEnd.GetDateFormatted());
-        WriteField("Talep Edilen Gun", applicationData.requestedDays, labelWidth, " gun");
-        WriteField("Hesaplanan Gun", applicationData.calculatedWorkDays, labelWidth, " gun");
+        WriteField("Talep Edilen Gun", applicationData.requestedDays, labelWidth, "gun");
+        WriteField("Hesaplanan Gun", applicationData.calculatedWorkDays, labelWidth, "gun");
         WriteField("Ar-Ge Faaliyeti", (applicationData.rdActivityStatus ? "Var" : "Yok"));
         WriteField("Cumartesi Calisma", (applicationData.saturdayWorkStatus ? "Var" : "Yok"));
 
@@ -102,7 +102,7 @@ void ReviewInternshipMenu::OnShowContent()
         WriteField("Muhendis Belgesi Teslim", (terminationData.engineerFile ? "Evet" : "Hayir"));
         WriteField("Imzalar Tam", (terminationData.signatures ? "Evet" : "Hayir"));
         WriteField("Sigorta Uygun", (terminationData.insurance ? "Evet" : "Hayir"));
-        WriteField("Fiili Staj Gunu", terminationData.actualInternshipDays, labelWidth, " gun");
+        WriteField("Fiili Staj Gunu", terminationData.actualInternshipDays, labelWidth, "gun");
         WriteField("Proje Adi", terminationData.projectName);
         WriteField("Proje Aciklamasi", terminationData.projectDescription);
         WriteField("Rapor Aciklamasi", terminationData.reportDescription);

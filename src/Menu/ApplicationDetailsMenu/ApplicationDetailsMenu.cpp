@@ -102,8 +102,8 @@ void ApplicationDetailsMenu::OnShowContent()
         WriteField("Basvuru Tarihi", data.applicationDate.GetDateFormatted());
         WriteField("Baslangic Tarihi", data.internshipStart.GetDateFormatted());
         WriteField("Bitis Tarihi", data.internshipEnd.GetDateFormatted());
-        WriteField("Talep Edilen Gun", data.requestedDays, labelWidth, " gun");
-        WriteField("Hesaplanan Gun", data.calculatedWorkDays, labelWidth, " gun");
+        WriteField("Talep Edilen Gun", data.requestedDays, labelWidth, "gun");
+        WriteField("Hesaplanan Gun", data.calculatedWorkDays, labelWidth, "gun");
         WriteField("Ar-Ge Faaliyeti", (data.rdActivityStatus ? "Var" : "Yok"));
         WriteField("Cumartesi Calisma", (data.saturdayWorkStatus ? "Var" : "Yok"));
 

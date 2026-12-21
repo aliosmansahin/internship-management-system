@@ -134,7 +134,7 @@ inline Date Menu::GetInputFromUser<Date>(const std::string &label)
         std::string input;
 
         std::cout << label << " | (GG.AA.YYYY): ";
-        std::cin >> input; // We are using string here, so we do not have to use GetLabeledInput here
+        std::getline(std::cin, input); // We are using string here, so we do not have to use GetLabeledInput here
 
         // To ignore \n
         std::cin.clear();
@@ -164,7 +164,7 @@ inline PhoneNumber Menu::GetInputFromUser<PhoneNumber>(const std::string &label)
         std::string input;
 
         std::cout << label << " | (+90... , 90... , 0..., ...): ";
-        std::cin >> input; // We are using string here, so we do not have to use GetLabeledInput here
+        std::getline(std::cin, input); // We are using string here, so we do not have to use GetLabeledInput here
 
         // To ignore \n
         std::cin.clear();

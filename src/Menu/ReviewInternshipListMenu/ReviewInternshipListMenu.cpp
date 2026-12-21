@@ -14,7 +14,7 @@ void ReviewInternshipListMenu::OnInit()
               { std::cout << "Hata: " << Convert::ErrorCodeToString(error) << std::endl; });
 
     SetInteractionLabelCallback([](InternshipReviewListData data)
-                                { return data.title; });
+                                { return std::to_string(data.id) + " (" + data.title + ")"; });
 
     SetInteractionActionCallback([](InternshipReviewListData data)
                                  { MenuManager::GetInstance().NavigateMenu<ReviewInternshipMenu>(std::make_shared<InternshipReviewPayload>(data.id)); });

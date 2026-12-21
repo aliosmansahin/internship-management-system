@@ -20,6 +20,8 @@
 
 #include "RoleHandler.h"
 
+#include "Util.h"
+
 void InternshipManager::CreateInternshipApplication(const InternshipApplicationInputData& applicationInputData)
 {
     DIAGNOSTIC_INIT_THROWS(InternshipManagerErrorCodes, errorCollector); // Any additions throws
@@ -1138,6 +1140,8 @@ void InternshipManager::CheckForInternshipApplicationInputsForGeneralFields(cons
         DIAGNOSTIC_ADD(warningCollector, InternshipManagerWarningCodes::TERM_TIME_INTERNSHIP_DETECTED);
     }
 
+    CheckEmptyInputsForInternshipApplication(data);
+
     /*
         NOTE: Bu TODO tamamlandı ama geliştirme yolunu anlattığı için silmeyeceğim
 
@@ -1295,4 +1299,52 @@ void InternshipManager::CheckFirmAllowed(const InternshipApplicationInputData &d
     /* Check for the number of internship days for this student */
     if ((totalInternshipDays + calculatedWorkdays) > 60)
         DIAGNOSTIC_ADD(warningCollector, InternshipManagerWarningCodes::MAXIMUM_60_DAYS_EXCEEDED);
+}
+
+void InternshipManager::CheckEmptyInputsForInternshipApplication(const InternshipApplicationInputData& data)
+{
+    /* Checks for fields for emptiness */
+
+    // std::string
+    if (Util::IsBlank(data.firmName))
+        DIAGNOSTIC_ADD(warningCollector, InternshipManagerWarningCodes::EMPTY_FIRM_NAME);
+
+    if (Util::IsBlank(data.firmAddress))
+        DIAGNOSTIC_ADD(warningCollector, InternshipManagerWarningCodes::EMPTY_FIRM_ADDRESS);
+
+    if (Util::IsBlank(data.serviceField))
+        DIAGNOSTIC_ADD(warningCollector, InternshipManagerWarningCodes::EMPTY_SERVICE_FIELD);
+
+    if (Util::IsBlank(data.email))
+        DIAGNOSTIC_ADD(warningCollector, InternshipManagerWarningCodes::EMPTY_EMAIL);
+
+    if (Util::IsBlank(data.website))
+        DIAGNOSTIC_ADD(warningCollector, InternshipManagerWarningCodes::EMPTY_WEBSITE);
+
+    if (Util::IsBlank(data.authorizedPersonFullname))
+        DIAGNOSTIC_ADD(warningCollector, InternshipManagerWarningCodes::EMPTY_AUTHORIZED_PERSON_FULLNAME);
+
+    if (Util::IsBlank(data.authorizedPersonDuty))
+        DIAGNOSTIC_ADD(warningCollector, InternshipManagerWarningCodes::EMPTY_AUTHORIZED_PERSON_DUTY);
+
+    if (Util::IsBlank(data.authorizedPersonEmail))
+        DIAGNOSTIC_ADD(warningCollector, InternshipManagerWarningCodes::EMPTY_AUTHORIZED_PERSON_EMAIL);
+
+    if (Util::IsBlank(data.authorizedPersonTitle))
+        DIAGNOSTIC_ADD(warningCollector, InternshipManagerWarningCodes::EMPTY_AUTHORIZED_PERSON_TITLE);
+
+    // PhoneNumber
+    if (Util::IsBlank(data.phoneNumber.GetNumber()))
+        DIAGNOSTIC_ADD(warningCollector, InternshipManagerWarningCodes::EMPTY_PHONE_NUMBER);
+
+    // Date
+    if (Util::IsBlank(data.internshipStart.GetDateFormatted()))
+        DIAGNOSTIC_ADD(warningCollector, InternshipManagerWarningCodes::INVALID_INTERNSHIP_START);
+
+    if (Util::IsBlank(data.internshipEnd.GetDateFormatted()))
+        DIAGNOSTIC_ADD(warningCollector, InternshipManagerWarningCodes::INVALID_INTERNSHIP_END);
+
+    // int
+    if (data.requestedDays <= 0)
+        DIAGNOSTIC_ADD(warningCollector, InternshipManagerWarningCodes::INVALID_REQUESTED_DAYS);
 }

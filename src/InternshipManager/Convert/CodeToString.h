@@ -62,6 +62,34 @@ namespace Convert {
         case InternshipManagerWarningCodes::MISSING_QUALIFIED_ENGINEER:
             return "Secili kurumda yetkili muhendis personeli calismamaktadir.";
 
+            // Strings for field emptiness
+        case InternshipManagerWarningCodes::EMPTY_FIRM_NAME:
+            return "Firma adi bos";
+        case InternshipManagerWarningCodes::EMPTY_FIRM_ADDRESS:
+            return "Firma adresi bos";
+        case InternshipManagerWarningCodes::EMPTY_SERVICE_FIELD:
+            return "Hizmet alani bos";
+        case InternshipManagerWarningCodes::EMPTY_EMAIL:
+            return "Firma e-posta adresi bos";
+        case InternshipManagerWarningCodes::EMPTY_WEBSITE:
+            return "Firma web sitesi bos";
+        case InternshipManagerWarningCodes::EMPTY_AUTHORIZED_PERSON_FULLNAME:
+            return "Yetkili kisi ad soyadi bos";
+        case InternshipManagerWarningCodes::EMPTY_AUTHORIZED_PERSON_DUTY:
+            return "Yetkili kisi gorevi bos";
+        case InternshipManagerWarningCodes::EMPTY_AUTHORIZED_PERSON_EMAIL:
+            return "Yetkili kisi e-posta adresi bos";
+        case InternshipManagerWarningCodes::EMPTY_AUTHORIZED_PERSON_TITLE:
+            return "Yetkili kisi unvani bos";
+        case InternshipManagerWarningCodes::EMPTY_PHONE_NUMBER:
+            return "Telefon numarasi bos";
+        case InternshipManagerWarningCodes::INVALID_INTERNSHIP_START:
+            return "Staj baslangic tarihi gecersiz veya bos";
+        case InternshipManagerWarningCodes::INVALID_INTERNSHIP_END:
+            return "Staj bitis tarihi gecersiz veya bos";
+        case InternshipManagerWarningCodes::INVALID_REQUESTED_DAYS:
+            return "Talep edilen staj gun sayisi gecersiz (<= 0)";
+
             /* Internship Termination */
         case InternshipManagerWarningCodes::NOT_EQUAL_INTERNSHIP_DAYS:
             return "Yapilan staj gunu basvuruda belirtilen gun ile ayni degildir.";

@@ -141,6 +141,8 @@ private:
 
     void CheckFirmAllowed(const InternshipApplicationInputData &data, int calculatedWorkdays); // Throws error code if the max days of work in that firm is exceeded
 
+    void CheckEmptyInputsForInternshipApplication(const InternshipApplicationInputData& data); // Check for the input fields if any of them is empty, adds warnings
+
 private:
     /* Diagnostic collectors (warnings and errors) */
     /*

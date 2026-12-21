@@ -60,7 +60,7 @@ Date::Date(const std::string &dd_mm_yyyy)
         }
 
         /* Must only have digits */
-        if (!std::isdigit(currentChar))
+        if (!Util::IsDigit(currentChar))
             throw std::invalid_argument("must only have digits");
 
         switch (formatMode)

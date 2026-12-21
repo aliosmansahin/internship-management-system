@@ -43,7 +43,7 @@ PhoneNumber::PhoneNumber(const std::string &numberStr)
 
     for (const auto &digit : tempBuffer)
     {
-        if (!std::isdigit(digit))
+        if (!Util::IsDigit(digit))
             throw std::invalid_argument("must be digit");
     }
 

@@ -32,6 +32,15 @@ namespace Util
     }
 
     /*
+        Ascii digit checker
+        isdigit function does not support for constexpr
+    */
+    constexpr bool IsDigit(char c) noexcept
+    {
+        return c >= 48 && c <= 57;
+    }
+
+    /*
         This function compares two strings without considering capitalization.
         Return true if they equals, otherwise false.
     */

@@ -253,7 +253,7 @@ The `test_data/` directory includes sample records covering key validation, term
 
 ### Author's Note & Credits
 
-[@aliosmansahin](https://github.com/aliosmansahin) - We just wanted to 7.5k lines of code for this project, too detailed, it is. But it's ours.<br>
+[@aliosmansahin](https://github.com/aliosmansahin) - We wrote 7.5k lines of code for this project just because we wanted to, too detailed, it is. But it's ours.<br>
 
 [@YigitMTH](https://github.com/YigitMTH) - 𐂃.
 

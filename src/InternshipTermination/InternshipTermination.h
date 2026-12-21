@@ -27,9 +27,6 @@ private:
 	InternshipTermination(FileHandler &handler);
 
 private:
-	void SaveDataToFile(FileHandler& handler) const;
-
-private:
 	InternshipTerminationData GetData() const
 	{
 		return InternshipTerminationData{internshipId, studentId, internshipLogbook, engineerFile, signatures,

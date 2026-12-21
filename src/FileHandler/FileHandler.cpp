@@ -95,8 +95,11 @@ T FileHandler::ReadNext()
 
     if (readBuffer.empty())
     {
-        if (IsEndOfFile()) // Return after emptying buffer
+        // Return after emptying buffer
+        if (IsEndOfFile()) {
+            line.clear(); // clear line data after reaching eof
             return T();
+        }
 
         ReadLineAndFillBuffer();
 

@@ -325,6 +325,8 @@ InternshipTerminationData InternshipManager::GetInternshipTerminationFromId(Inte
     */
     StudentId studentId = SessionManager::GetInstance().HasLoggedInAsStudent() ? GetStudentIdFromSession() : -1;
 
+    LoadInternshipTerminationFromFile(appId);
+
     auto iter = internshipTerminations.find(appId);
 
     if (iter != internshipTerminations.end())
@@ -388,6 +390,8 @@ void InternshipManager::SendTerminationToReview(InternshipId appId)
 
     StudentId studentId = GetStudentIdFromSession();
 
+    LoadInternshipTerminationFromFile(appId);
+
     auto appIter = internshipApplications.find(appId);
     auto termIter = internshipTerminations.find(appId);
 
@@ -438,6 +442,8 @@ void InternshipManager::ApproveInternshipTermination(InternshipId appId) const
         !SessionManager::GetInstance().GetLoggedInCommissionMember())
         DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::UNAUTHORIZED);
 
+    LoadInternshipTerminationFromFile(appId);
+
     /* Existency check */
     auto termIter = internshipTerminations.find(appId);
 
@@ -472,6 +478,8 @@ void InternshipManager::ReturnInternshipTermination(InternshipId appId, const st
     if (!SessionManager::GetInstance().HasLoggedInAsCommissionMember() ||
         !SessionManager::GetInstance().GetLoggedInCommissionMember())
         DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::UNAUTHORIZED);
+
+    LoadInternshipTerminationFromFile(appId);
 
     /* Existency check */
     auto termIter = internshipTerminations.find(appId);
@@ -512,6 +520,7 @@ void InternshipManager::ReviewInternship(
     CheckEmptyInputsForInternshipReview(reviewInputData);
 
     /* Get all data, check them and create the review */
+    LoadInternshipTerminationFromFile(internshipId);
 
     /* Existency check */
     auto termIter = internshipTerminations.find(internshipId);
@@ -796,6 +805,8 @@ TestResult InternshipManager::TestInternshipTermination(InternshipId application
 
     StudentId studentId = GetStudentIdFromSession();
 
+    LoadInternshipTerminationFromFile(applicationId);
+
     auto termIter = internshipTerminations.find(applicationId);
     if (termIter == internshipTerminations.end() ||
         !termIter->second || !termIter->second.get() ||
@@ -874,7 +885,6 @@ InternshipManager::InternshipManager()
     */
 
     LoadAllInternshipApplications();
-    LoadAllInternshipTerminations();
     LoadAllInternshipReviews();
     LoadAllInternshipResults();
 }
@@ -898,26 +908,6 @@ void InternshipManager::LoadAllInternshipApplications()
         std::unique_ptr<InternshipApplication> internshipApplication(new InternshipApplication(handler));
 
         internshipApplications.insert({internshipApplication->GetApplicationId(), std::move(internshipApplication)});
-    }
-}
-
-void InternshipManager::LoadAllInternshipTerminations()
-{
-    for (const auto &application : internshipApplications)
-    {
-
-        /* Get the file name for termination */
-        InternshipId appId = application.first;
-        std::string terminationFileName = TERMINATIONS_LOAD_PATH(appId);
-
-        /* This file contains data for only this termination */
-        FileHandler handler(terminationFileName, "=", FileHandlerMode::READ);
-        if (!handler.IsOpen())
-            continue;
-
-        std::unique_ptr<InternshipTermination> internshipTermination(new InternshipTermination(handler));
-
-        internshipTerminations.insert({internshipTermination->GetInternshipId(), std::move(internshipTermination)});
     }
 }
 
@@ -1028,6 +1018,25 @@ void InternshipManager::EnsureSaveFolder() const
         return;
 
     std::filesystem::create_directory(SAVE_FOLDER);
+}
+
+void InternshipManager::LoadInternshipTerminationFromFile(InternshipId internshipId) const
+{
+    /* Get the file name for termination */
+    std::string terminationFileName = TERMINATIONS_LOAD_PATH(internshipId);
+
+    /* This file contains data for only this termination */
+    FileHandler handler(terminationFileName, "=", FileHandlerMode::READ);
+    if (!handler.IsOpen()) {
+        if (internshipTerminations.find(internshipId) != internshipTerminations.end())
+            internshipTerminations.erase(internshipId); // Delete from cache if the does not exist
+
+        return; // We can return here because the errors are handled with cache (internshipTerminations
+    }
+
+    std::unique_ptr<InternshipTermination> internshipTermination(new InternshipTermination(handler));
+
+    internshipTerminations.insert({ internshipTermination->GetInternshipId(), std::move(internshipTermination) });
 }
 
 InternshipId InternshipManager::GenerateUniqueApplicationId() const

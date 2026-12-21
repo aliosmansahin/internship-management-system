@@ -107,7 +107,6 @@ private:
 private:
     /* Loader functions for data from files */
     void LoadAllInternshipApplications();
-    void LoadAllInternshipTerminations();
     void LoadAllInternshipReviews();
     void LoadAllInternshipResults();
 
@@ -119,6 +118,16 @@ private:
     void SaveAllInternshipData() const; // Calls all above, added to be able to call and save all data everytime easily
 
     void EnsureSaveFolder() const;
+
+    /*
+        Load termination data from file
+
+        This because the termination files come from
+        outside and can change while the program is running
+        so each time load its state,
+        if it does not exist anymore, erase the cache
+    */
+    void LoadInternshipTerminationFromFile(InternshipId internshipId) const;
 
 private:
     InternshipId GenerateUniqueApplicationId() const;
@@ -162,7 +171,7 @@ private:
 private:
     /* Data loaded from file */
     std::unordered_map<InternshipId, std::unique_ptr<InternshipApplication>> internshipApplications;
-    std::unordered_map<InternshipId, std::unique_ptr<InternshipTermination>> internshipTerminations;
+    mutable std::unordered_map<InternshipId, std::unique_ptr<InternshipTermination>> internshipTerminations;
     std::unordered_map<InternshipId, std::unique_ptr<InternshipReview>> internshipReviews;
     std::unordered_map<InternshipId, std::unique_ptr<InternshipResult>> internshipResults;
 };

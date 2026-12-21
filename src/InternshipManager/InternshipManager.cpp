@@ -1329,19 +1329,19 @@ void InternshipManager::CheckEmptyInputsForInternshipApplication(const Internshi
 
     // std::string
     if (Util::IsBlank(data.firmName))
-        DIAGNOSTIC_ADD(warningCollector, InternshipManagerWarningCodes::EMPTY_FIRM_NAME);
+        DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::EMPTY_FIRM_NAME);
 
     if (Util::IsBlank(data.firmAddress))
-        DIAGNOSTIC_ADD(warningCollector, InternshipManagerWarningCodes::EMPTY_FIRM_ADDRESS);
+        DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::EMPTY_FIRM_ADDRESS);
 
     if (Util::IsBlank(data.serviceField))
-        DIAGNOSTIC_ADD(warningCollector, InternshipManagerWarningCodes::EMPTY_SERVICE_FIELD);
+        DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::EMPTY_SERVICE_FIELD);
 
     if (Util::IsBlank(data.email))
-        DIAGNOSTIC_ADD(warningCollector, InternshipManagerWarningCodes::EMPTY_EMAIL);
+        DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::EMPTY_EMAIL);
 
     if (Util::IsBlank(data.website))
-        DIAGNOSTIC_ADD(warningCollector, InternshipManagerWarningCodes::EMPTY_WEBSITE);
+        DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::EMPTY_WEBSITE);
 
     if (Util::IsBlank(data.authorizedPersonFullname))
         DIAGNOSTIC_ADD(warningCollector, InternshipManagerWarningCodes::EMPTY_AUTHORIZED_PERSON_FULLNAME);
@@ -1357,7 +1357,7 @@ void InternshipManager::CheckEmptyInputsForInternshipApplication(const Internshi
 
     // PhoneNumber
     if (Util::IsBlank(data.phoneNumber.GetNumber()))
-        DIAGNOSTIC_ADD(warningCollector, InternshipManagerWarningCodes::EMPTY_PHONE_NUMBER);
+        DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::EMPTY_PHONE_NUMBER);
 
     // Date
     if (Util::IsBlank(data.internshipStart.GetDateFormatted()))

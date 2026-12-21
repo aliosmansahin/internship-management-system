@@ -34,6 +34,20 @@ namespace Convert {
         case InternshipManagerErrorCodes::INVALID_DATE_RANGE:
             return "Girilen tarih araligi gecersizdir.";
 
+            // Strings for field emptiness
+        case InternshipManagerErrorCodes::EMPTY_FIRM_NAME:
+            return "Firma adi bos";
+        case InternshipManagerErrorCodes::EMPTY_FIRM_ADDRESS:
+            return "Firma adresi bos";
+        case InternshipManagerErrorCodes::EMPTY_SERVICE_FIELD:
+            return "Hizmet alani bos";
+        case InternshipManagerErrorCodes::EMPTY_EMAIL:
+            return "Firma e-posta adresi bos";
+        case InternshipManagerErrorCodes::EMPTY_WEBSITE:
+            return "Firma web sitesi bos";
+        case InternshipManagerErrorCodes::EMPTY_PHONE_NUMBER:
+            return "Telefon numarasi bos";
+
             /* Internship Termination */
         case InternshipManagerErrorCodes::INTERNSHIP_BOOK_NOT_SUBMITTED:
             return "Staj defteri teslim edilmemistir.";
@@ -63,16 +77,6 @@ namespace Convert {
             return "Secili kurumda yetkili muhendis personeli calismamaktadir.";
 
             // Strings for field emptiness
-        case InternshipManagerWarningCodes::EMPTY_FIRM_NAME:
-            return "Firma adi bos";
-        case InternshipManagerWarningCodes::EMPTY_FIRM_ADDRESS:
-            return "Firma adresi bos";
-        case InternshipManagerWarningCodes::EMPTY_SERVICE_FIELD:
-            return "Hizmet alani bos";
-        case InternshipManagerWarningCodes::EMPTY_EMAIL:
-            return "Firma e-posta adresi bos";
-        case InternshipManagerWarningCodes::EMPTY_WEBSITE:
-            return "Firma web sitesi bos";
         case InternshipManagerWarningCodes::EMPTY_AUTHORIZED_PERSON_FULLNAME:
             return "Yetkili kisi ad soyadi bos";
         case InternshipManagerWarningCodes::EMPTY_AUTHORIZED_PERSON_DUTY:
@@ -81,8 +85,6 @@ namespace Convert {
             return "Yetkili kisi e-posta adresi bos";
         case InternshipManagerWarningCodes::EMPTY_AUTHORIZED_PERSON_TITLE:
             return "Yetkili kisi unvani bos";
-        case InternshipManagerWarningCodes::EMPTY_PHONE_NUMBER:
-            return "Telefon numarasi bos";
         case InternshipManagerWarningCodes::INVALID_INTERNSHIP_START:
             return "Staj baslangic tarihi gecersiz veya bos";
         case InternshipManagerWarningCodes::INVALID_INTERNSHIP_END:

@@ -16,7 +16,7 @@ namespace Util
     */
     constexpr char ToLowerAscii(char c) noexcept
     {
-        if (c >= 'A' && c < 'Z')
+        if (c >= 'A' && c <= 'Z')
             return static_cast<char>(c + ('a' - 'A'));
         return c;
     }

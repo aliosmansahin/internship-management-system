@@ -1036,7 +1036,7 @@ void InternshipManager::LoadInternshipTerminationFromFile(InternshipId internshi
 
     std::unique_ptr<InternshipTermination> internshipTermination(new InternshipTermination(handler));
 
-    internshipTerminations.insert({ internshipTermination->GetInternshipId(), std::move(internshipTermination) });
+    internshipTerminations[internshipTermination->GetInternshipId()] = std::move(internshipTermination);
 }
 
 InternshipId InternshipManager::GenerateUniqueApplicationId() const

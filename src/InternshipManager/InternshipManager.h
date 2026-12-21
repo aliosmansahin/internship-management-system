@@ -143,6 +143,8 @@ private:
 
     void CheckEmptyInputsForInternshipApplication(const InternshipApplicationInputData& data); // Check for the input fields if any of them is empty, adds warnings
 
+    void CheckEmptyInputsForInternshipReview(const InternshipReviewInputData& data);
+
 private:
     /* Diagnostic collectors (warnings and errors) */
     /*

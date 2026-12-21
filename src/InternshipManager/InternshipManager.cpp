@@ -507,6 +507,9 @@ void InternshipManager::ReviewInternship(
         !SessionManager::GetInstance().GetLoggedInCommissionMember())
         DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::UNAUTHORIZED);
 
+    /* Check inputs */
+    CheckEmptyInputsForInternshipReview(reviewInputData);
+
     /* Get all data, check them and create the review */
 
     /* Existency check */
@@ -1347,4 +1350,20 @@ void InternshipManager::CheckEmptyInputsForInternshipApplication(const Internshi
     // int
     if (data.requestedDays <= 0)
         DIAGNOSTIC_ADD(warningCollector, InternshipManagerWarningCodes::INVALID_REQUESTED_DAYS);
+}
+
+void InternshipManager::CheckEmptyInputsForInternshipReview(const InternshipReviewInputData& data)
+{
+    std::function<bool(double)>isValidScore =
+        [](double score)
+        {
+            return score >= 0.0 && score <= 100.0;
+        };
+
+    if (!(isValidScore(data.projectScore) &&
+        isValidScore(data.designScore) &&
+        isValidScore(data.presentationScore) &&
+        isValidScore(data.contentScore) &&
+        isValidScore(data.interviewScore)))
+        DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::BAD_INPUT);
 }

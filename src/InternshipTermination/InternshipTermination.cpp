@@ -25,7 +25,18 @@ InternshipTermination::InternshipTermination(
 {
 }
 
-InternshipTermination::InternshipTermination(FileHandler &handler)
+InternshipTermination::InternshipTermination(FileHandler &handler) :
+	internshipId(0),
+	studentId(-1),
+	internshipLogbook(false),
+	engineerFile(false),
+	signatures(false),
+	insurance(false),
+	actualInternshipDays(0),
+	projectName(""),
+	projectDescription(""),
+	reportDescription(""),
+	firmScore(-1)
 {
 	do
 	{

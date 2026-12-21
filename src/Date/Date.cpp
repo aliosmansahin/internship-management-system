@@ -264,14 +264,14 @@ int Date::CalculateTotalDays() const
 void Date::CheckDateCorrectness() const
 {
     if (year <= 0)
-        throw std::invalid_argument("geçersiz tarih");
+        throw std::invalid_argument("invalid date");
     if (month <= 0 || month >= 13)
-        throw std::invalid_argument("geçersiz tarih");
+        throw std::invalid_argument("invalid date");
 
     int months[] = {0, 31, IsLeapYear() ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
 
     if (day <= 0 || day > months[month])
-        throw std::invalid_argument("geçersiz tarih");
+        throw std::invalid_argument("invalid date");
 }
 
 bool Date::IsLeapYear() const

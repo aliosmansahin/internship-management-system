@@ -11,7 +11,7 @@
 
 // Comment   -> Uses LOAD_FOLDER
 // Uncomment -> Uses different location to save data (uses DIFFERENT_FILE_LOCATION)
-#define USE_DIFFERENT_SAVE_LOCATION
+//#define USE_DIFFERENT_SAVE_LOCATION
 
 // NOTE: USE_DIFFERENT_SAVE_LOCATION must be defined to effect
 #define DIFFERENT_SAVE_LOCATION "test_saves"

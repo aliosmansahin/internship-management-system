@@ -5,6 +5,8 @@
 #include <stdexcept>
 #include <cstdlib>
 
+#include "Util.h"
+
 Date::Date()
 {
     auto now = std::chrono::system_clock::now();
@@ -32,15 +34,21 @@ Date::Date(int day, int month, int year)
 
 Date::Date(const std::string &dd_mm_yyyy)
 {
+    std::string ddmmyyyy = dd_mm_yyyy; 
+    
+    ddmmyyyy.erase(
+        std::remove_if(ddmmyyyy.begin(), ddmmyyyy.end(), [](unsigned char c) { return Util::IsSpaceAscii(c); }),
+        ddmmyyyy.end());
+
     std::string dayStr = "";
     std::string monthStr = "";
     std::string yearStr = "";
 
     int formatMode = 0; // 0 - day, 1 - month, 2 - year
 
-    for (int i = 0; i < dd_mm_yyyy.size(); ++i)
+    for (int i = 0; i < ddmmyyyy.size(); ++i)
     {
-        char currentChar = dd_mm_yyyy[i];
+        char currentChar = ddmmyyyy[i];
 
         if (currentChar == '.' || currentChar == '/')
         {

@@ -69,8 +69,8 @@ file(GLOB_RECURSE SOURCES
 
 add_executable(oop_semester_homework ${SOURCES})
 
-if(NOT APPLE)
-    set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -static")
+if(MINGW)
+    target_link_options(oop_semester_homework PRIVATE -static)
 endif()
 
 add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD

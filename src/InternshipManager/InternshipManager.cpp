@@ -541,18 +541,11 @@ void InternshipManager::ReviewInternship(
     if (appIter->second->status != InternshipApplicationStatus::ENDING_APPROVED)
         DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::NOTFOUND404);
 
-    /* Check validity of inputs */
-    bool isValid = (reviewInputData.projectScore >= 0 && reviewInputData.projectScore <= 100) &&
-                   (reviewInputData.designScore >= 0 && reviewInputData.designScore <= 100) &&
-                   (reviewInputData.presentationScore >= 0 && reviewInputData.presentationScore <= 100) &&
-                   (reviewInputData.contentScore >= 0 && reviewInputData.contentScore <= 100) &&
-                   (reviewInputData.interviewScore >= 0 && reviewInputData.interviewScore <= 100);
-
-    if (!isValid)
-        DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::BAD_INPUT);
-
     /* Get additional data */
     double firmScore = termIter->second->firmScore;
+    if (!(firmScore >= 0 && firmScore <= 100)) // Check firm score validity
+        DIAGNOSTIC_ADD(errorCollector, InternshipManagerErrorCodes::BAD_INPUT);
+
     unsigned int actualInternshipDays = termIter->second->actualInternshipDays;
     unsigned int requestedInternshipDays = appIter->second->requestedDays;
     unsigned int calculatedInternshipDays = appIter->second->calculatedWorkDays; // Calculated and approved day count must be the same

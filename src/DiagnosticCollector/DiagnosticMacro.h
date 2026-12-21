@@ -1,5 +1,9 @@
 #pragma once
 
+// DIAGNOSTIC_TERMINATE throws this
+// This prevents heap allocation
+struct DiagnosticTermination {};
+
 // Basically, they prevent the name redefinition via generating a compile time name
 // They will be used with __LINE__ to generate names with line number
 // Used two macros to achieve this.
@@ -35,13 +39,13 @@
 
 // Jumps the end of the diagnostic logic (where we get the list of diagnostics), breaks the do while
 // must use DIAGNOSTIC_DEFINE_END()
-#define DIAGNOSTIC_TERMINATE() throw "termination"
+#define DIAGNOSTIC_TERMINATE() throw DiagnosticTermination{};
 
 // This macro completes the do while statement to directly terminate the diagnostic logic,
 // use with DIAGNOSTIC_TERMINATE()
 #define DIAGNOSTIC_DEFINE_END() \
     }                           \
-    catch (const std::string &) {}
+    catch (const DiagnosticTermination&) {}
 
 // This returns the diagnostics records, for better code reading
 #define DIAGNOSTIC_GET(global) global->GetDiagnostics()

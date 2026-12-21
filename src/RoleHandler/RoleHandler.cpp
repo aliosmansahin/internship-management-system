@@ -20,7 +20,7 @@ bool RoleHandler::IsQualified(StudentId studentId, std::string_view role)
 const RoleList* RoleHandler::GetRoleListOfMajor(std::string_view major)
 {
 	for (const auto& [byMajor, roles] : QualificationRoles::rolesByMajor) {
-		if (QualificationRoles::Helper::DeepCompare(major, byMajor))
+		if (Util::DeepCompare(major, byMajor))
 			return &roles;
 	}
 

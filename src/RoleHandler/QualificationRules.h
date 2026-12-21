@@ -1,43 +1,6 @@
-#include <cstddef>
 #include <string_view>
-#include <utility>
 
-namespace QualificationRoles::Helper
-{
-    /*
-        Ascii to lower
-        tolower function does not support for constexpr
-    */
-    constexpr char ToLowerAscii(char c) noexcept
-    {
-        if (c >= 'A' && c < 'Z')
-            return static_cast<char>(c + ('a' - 'A'));
-        return c;
-    }
-
-    /*
-        This function compares two strings without considering capitalization.
-        Return true if they equals, otherwise false
-
-        The common approach for this kind of method is that
-        locating it outside and wrapping it by an "util" namespace.
-        But we deep comparing strings only here so we are keeping it here.
-    */
-    constexpr bool DeepCompare(std::string_view a, std::string_view b) noexcept
-    {
-        if (a.length() != b.length())
-            return false;
-
-        std::size_t lengthOfControl = a.length();
-
-        for (std::size_t i = 0; i < lengthOfControl; ++i) {
-            if (ToLowerAscii(a[i]) != ToLowerAscii(b[i]))
-                return false;
-        }
-
-        return true;
-    }
-}
+#include "Util.h"
 
 /*
     A span-like container implementation on C++17
@@ -55,7 +18,7 @@ public:
     {
         for (std::size_t i = 0; i < size; ++i)
         {
-            if (QualificationRoles::Helper::DeepCompare(role, data[i]))
+            if (Util::DeepCompare(role, data[i]))
                 return true;
         }
         return false;

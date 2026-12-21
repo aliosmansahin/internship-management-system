@@ -59,6 +59,7 @@ include_directories(
     src/PhoneNumber
     src/FilePath
     src/RoleHandler
+    src/Util
 )
 
 file(GLOB_RECURSE SOURCES 

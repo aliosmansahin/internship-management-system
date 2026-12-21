@@ -218,3 +218,4 @@ template void FileHandler::WriteNext<PhoneNumber>(PhoneNumber data);
 template void FileHandler::WriteNext<unsigned long long>(unsigned long long data);
 template void FileHandler::WriteNext<char const*>(char const* data);
 template void FileHandler::WriteNext<std::string_view>(std::string_view data);
+template void FileHandler::WriteNext<unsigned int>(unsigned int data);

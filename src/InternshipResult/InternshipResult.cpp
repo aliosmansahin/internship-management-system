@@ -51,5 +51,13 @@ InternshipResult::InternshipResult(FileHandler &handler)
 
 void InternshipResult::SaveDataToFile(FileHandler& handler) const
 {
-    /* TODO: Implement this */
+    handler.WriteNext("basvuruNo");         handler.WriteNext(internshipId);
+    handler.WriteNext("ogrenciNo");         handler.WriteNext(studentId);
+    handler.WriteNext("ad");                handler.WriteNext(firstName);
+    handler.WriteNext("soyad");             handler.WriteNext(lastName);
+    handler.WriteNext("kurumAdi");          handler.WriteNext(firmName);
+    handler.WriteNext("basvurulanGun");     handler.WriteNext(appliedDays);
+    handler.WriteNext("hesaplananIsGunu");  handler.WriteNext(calculatedDays);
+    handler.WriteNext("fiiliStajGunu");     handler.WriteNext(actualDays);
+    handler.WriteNext("kabulEdilenGun");    handler.WriteNext(acceptedDays);
 }

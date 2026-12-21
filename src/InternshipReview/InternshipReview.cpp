@@ -58,5 +58,15 @@ InternshipReview::InternshipReview(FileHandler &handler)
 
 void InternshipReview::SaveDataToFile(FileHandler& handler) const
 {
-    /* TODO: Implement this */
+        /* Format: key=value */
+        handler.WriteNext("basvuruNo");       handler.WriteNext(internshipId);
+        handler.WriteNext("ogrenciNo");       handler.WriteNext(studentId);
+        handler.WriteNext("projePuani");      handler.WriteNext(projectScore);
+        handler.WriteNext("duzenPuani");      handler.WriteNext(designScore);
+        handler.WriteNext("sunumPuani");      handler.WriteNext(presentationScore);
+        handler.WriteNext("icerikPuani");     handler.WriteNext(contentScore);
+        handler.WriteNext("mulakatPuani");    handler.WriteNext(interviewScore);
+        handler.WriteNext("isYeriPuani");     handler.WriteNext(firmScore);
+        handler.WriteNext("toplamPuan");      handler.WriteNext(totalScore);
+        handler.WriteNext("kabulEdilenGun");  handler.WriteNext(acceptedDays);;
 }

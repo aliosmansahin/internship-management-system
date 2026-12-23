@@ -1,0 +1,11 @@
+basvuruNo=1009
+ogrenciNo=123456
+stajDefteriTeslim=1
+muhendisBelgesiTeslim=0
+imzalarTam=1
+sigortaUygun=1
+fiiliStajGunu=20
+projeAdi=Bulut Izleme Paneli
+projeAciklamasi=Sunucu metriklerini izleyen servis gelistirildi.
+raporAciklamasi=Log toplama ve alarm kurallari test edildi.
+isYeriPuani=80

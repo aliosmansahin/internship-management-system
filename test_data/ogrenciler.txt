@@ -2,3 +2,5 @@
 123457;Ayse;Demir;Bilgisayar Muhendisligi;6
 123458;Mehmet;Kaya;Bilgisayar Muhendisligi;2
 123459;Zeynep;Celik;Bilgisayar Muhendisligi;4
+123460;Emre;Sahin;Bilgisayar Muhendisligi;6
+123461;Elif;Aydin;Bilgisayar Muhendisligi;6

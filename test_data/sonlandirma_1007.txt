@@ -1,0 +1,11 @@
+basvuruNo=1007
+ogrenciNo=123461
+stajDefteriTeslim=1
+muhendisBelgesiTeslim=1
+imzalarTam=1
+sigortaUygun=1
+fiiliStajGunu=40
+projeAdi=Goruntu Isleme Prototipi
+projeAciklamasi=AR-GE kapsaminda nesne tespit modulu gelistirildi.
+raporAciklamasi=Veri hazirlama, model egitimi ve optimizasyon yapildi.
+isYeriPuani=100

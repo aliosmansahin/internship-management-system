@@ -7,3 +7,23 @@ basvurulanGun=20
 hesaplananIsGunu=20
 fiiliStajGunu=20
 kabulEdilenGun=15
+
+basvuruNo=1006
+ogrenciNo=123460
+ad=Emre
+soyad=Sahin
+kurumAdi=MNO Yazilim Ltd.
+basvurulanGun=30
+hesaplananIsGunu=30
+fiiliStajGunu=30
+kabulEdilenGun=30
+
+basvuruNo=1007
+ogrenciNo=123461
+ad=Elif
+soyad=Aydin
+kurumAdi=PQR Arge A.S.
+basvurulanGun=40
+hesaplananIsGunu=40
+fiiliStajGunu=40
+kabulEdilenGun=40

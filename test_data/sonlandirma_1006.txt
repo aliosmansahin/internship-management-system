@@ -1,0 +1,11 @@
+basvuruNo=1006
+ogrenciNo=123460
+stajDefteriTeslim=1
+muhendisBelgesiTeslim=1
+imzalarTam=1
+sigortaUygun=1
+fiiliStajGunu=30
+projeAdi=Kurumsal ERP Modulu
+projeAciklamasi=Siparis ve fatura yonetim modulu gelistirildi.
+raporAciklamasi=Analiz, kodlama ve birim testleri tamamlandi.
+isYeriPuani=100

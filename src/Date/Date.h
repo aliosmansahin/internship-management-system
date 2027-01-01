@@ -67,7 +67,7 @@ namespace std
             size_t h2 = std::hash<int>()(d.GetMonth());
             size_t h3 = std::hash<int>()(d.GetDay());
 
-            return h1 ^ (h2 << 1) ^ (h3 << 2);
+            return h1 ^ (h2 << 5) ^ (h3 << 9);
         }
     };
 }
